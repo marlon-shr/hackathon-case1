@@ -299,7 +299,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 /* ---------- Navigation oben: vier Segmente, ein gleitender Knopf (wie die Schalter) */
 .st-key-view [role="radiogroup"] {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0;
-  width: 560px !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
+  width: min(520px, 100%) !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
 .st-key-view [role="radiogroup"]::before {
   content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(20% - 1.2px);
   border-radius: 999px; background: var(--thumb); box-shadow: var(--thumb-shadow);
@@ -309,7 +309,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .st-key-view [role="radiogroup"]:has(button:nth-child(4)[aria-checked="true"])::before { transform: translateX(300%); }
 .st-key-view [role="radiogroup"]:has(button:nth-child(5)[aria-checked="true"])::before { transform: translateX(400%); }
 .st-key-view button {
-  position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 12px;
+  position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 8px; white-space: nowrap;
   border: none !important; border-radius: 999px !important; background: transparent !important; box-shadow: none;
   color: var(--muted) !important; transition: color 180ms var(--ease), transform 120ms var(--ease); }
 .st-key-view button p { font-size: 0.875rem; font-weight: 500; }
@@ -412,8 +412,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .st-key-kb-chat-head { justify-content: space-between; }
 
 /* ---------- Banner (Hinweis oben im Studio): getönte Fläche, Pille „Ausprobieren“, Schließen */
-.st-key-kb-banner { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-radius: 24px;
-  padding: 8px 8px 8px 16px; flex-wrap: nowrap; animation: kb-in 360ms var(--ease) both; }
+.st-key-kb-banner { position: relative; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-radius: 24px;
+  padding: 16px 16px 16px 16px; flex-wrap: wrap; row-gap: 12px; animation: kb-in 360ms var(--ease) both; }
+.st-key-kb-banner [data-testid="stElementContainer"]:has(.kb-banner-text) { flex: 1 1 100%; padding-right: 32px; }
+.st-key-kb-banner .st-key-banner_try { margin-left: 32px; }
+.st-key-kb-banner .st-key-banner_close { position: absolute; top: 8px; right: 8px; width: auto !important; }
 .kb-banner-text { display: flex; gap: 12px; align-items: center; }
 .kb-banner-text .kb-ms { color: var(--c-pink); }
 .kb-banner-text p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
@@ -428,11 +431,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 
 /* ---------- Werkzeug-Kacheln: runde Flächen, farbiges Symbol links, Zähler rechts */
 [class*="st-key-tool-"] { position: relative; animation: kb-in 380ms var(--ease) both; }
-[class*="st-key-tool-"] button { justify-content: flex-start; min-height: 64px; padding: 0 64px 0 16px !important;
+[class*="st-key-tool-"] button { justify-content: flex-start; align-items: flex-start; min-height: 88px; padding: 14px 16px !important;
   border: none !important; border-radius: 24px !important; background: var(--surface) !important; color: var(--text) !important;
   transition: background-color 180ms var(--ease), transform 120ms var(--ease); }
-[class*="st-key-tool-"] button > div { justify-content: flex-start; gap: 12px; }
-[class*="st-key-tool-"] button p { font-size: 0.95rem; font-weight: 500; }
+[class*="st-key-tool-"] button > div, [class*="st-key-tool-"] button > div > span {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; }
+[class*="st-key-tool-"] button [data-testid="stMarkdownContainer"] { max-width: 100%; }
+[class*="st-key-tool-"] button p { font-size: 0.95rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [class*="st-key-tool-"] button [data-testid="stIconMaterial"] { font-size: 1.45rem; }
 [class*="st-key-tool-"] button:hover { background: color-mix(in srgb, var(--text) 7%, var(--surface)) !important; }
 [class*="st-key-tool-"] button:active { transform: scale(0.97); }
@@ -441,7 +446,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 [class*="st-key-tool-green"] [data-testid="stIconMaterial"] { color: var(--c-green); }
 [class*="st-key-tool-purple"] [data-testid="stIconMaterial"] { color: var(--c-purple); }
 [class*="st-key-tool-"] [data-testid="stElementContainer"]:has(.kb-badge) {
-  position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: auto !important; pointer-events: none; }
+  position: absolute; right: 12px; top: 12px; width: auto !important; pointer-events: none; }
 .kb-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;
   color: var(--muted); background: var(--panel); font-variant-numeric: tabular-nums; }
 .kb-badge.new { color: var(--text); background: color-mix(in srgb, var(--text) 12%, var(--surface)); }
@@ -467,10 +472,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 /* Studio im Bereich Angebot: dieselben ruhigen Zeilen statt Karten mit Schatten */
 [class*="st-key-art-"] { box-shadow: none; border-radius: 18px; }
 [class*="st-key-art-on"]:hover { transform: none; box-shadow: none; background: var(--surface); }
-.st-key-art-A-on .kb-art-code, .st-key-art-A-off .kb-art-code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
-.st-key-art-B-on .kb-art-code, .st-key-art-B-off .kb-art-code { color: var(--c-blue); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
-.st-key-art-C-on .kb-art-code, .st-key-art-C-off .kb-art-code { color: var(--c-purple); background: color-mix(in srgb, var(--c-purple) 14%, transparent); }
-.st-key-art-D-on .kb-art-code, .st-key-art-D-off .kb-art-code { color: var(--c-yellow); background: color-mix(in srgb, var(--c-yellow) 14%, transparent); }
+.st-key-art-on-A .kb-art-code, .st-key-art-off-A .kb-art-code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
+.st-key-art-on-B .kb-art-code, .st-key-art-off-B .kb-art-code { color: var(--c-blue); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
+.st-key-art-on-C .kb-art-code, .st-key-art-off-C .kb-art-code { color: var(--c-purple); background: color-mix(in srgb, var(--c-purple) 14%, transparent); }
+.st-key-art-on-D .kb-art-code, .st-key-art-off-D .kb-art-code { color: var(--c-yellow); background: color-mix(in srgb, var(--c-yellow) 14%, transparent); }
 [class*="st-key-art-off"] { background: transparent; }
 
 /* Karten auf Panels: ohne Schatten, nur eine Stufe Fläche (wie NotebookLM) */
