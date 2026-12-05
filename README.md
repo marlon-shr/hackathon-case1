@@ -40,6 +40,8 @@ Nützlich:
 | `solution/.opencode/skills/` | Skill `bundles-kombinieren` |
 | `solution/evidence/T1–T5` | Nachweise je Aufgabe, aus echten Läufen erzeugt |
 | `solution/evidence/T4/zugriffsregel.md` | Zugriffsregel auf einer Seite |
+| `solution/evidence/fallen.md` | Fallen in den Daten und wie wir damit umgehen |
+| `pitch/scorecard.md` | eigene Scorecard und drei größte Schwächen |
 
 ## Quellen & Hilfsmittel
 Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender Code benannt.

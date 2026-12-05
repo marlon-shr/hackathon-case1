@@ -65,6 +65,6 @@ Eine Plattform, auf der 3C-Teams ihr Wissen als Bundle registrieren und Vertrieb
 Python · SQLite FTS5 (Standardbibliothek) · MCP Python SDK · Streamlit · PyYAML · OpenCode als Agent · Bundles und RfP vom Case-Partner (unverändert)
 
 ## Ehrliche Schwächen (Kandidaten für „3 größte Schwächen“)
-- Erlaubte interne Texte können Namen im Fließtext oder in Links enthalten – Schwärzen ist noch nicht umgesetzt.
+- ~~Erlaubte interne Texte können Namen im Fließtext oder in Links enthalten~~ → behoben: Schwärzung in `kb/redact.py`, 0 Namen (siehe `evidence/T4`).
 - Suche ist Stichwortsuche (BM25), keine Bedeutungssuche: Synonyme werden nicht gefunden.
 - Persona-Wahl ohne Login – im echten Betrieb käme die Identität aus dem Firmen-Login (SSO).
