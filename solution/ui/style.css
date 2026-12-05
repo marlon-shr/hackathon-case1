@@ -1,21 +1,23 @@
 /* Zentrale Styles (Apple-Look, Skill apple-design). Einzige Stelle für Design-Werte der Oberfläche.
-   Grundfarben kommen aus .streamlit/config.toml, hier nur Tokens für eigene Elemente. */
+   Grundfarben kommen aus .streamlit/config.toml, hier nur Tokens für eigene Elemente.
+   Dunkel gilt, wenn das gewählte Theme dunkel ist: app.py setzt dann den Marker .kb-theme-dark. */
 :root {
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --accent: #0966E8; --surface: #F5F5F7; --muted: #6E6E73; --line: #E5E5EA;
+  --accent: #0966E8; --surface: #F5F5F7; --muted: #6E6E73; --line: #E5E5EA; --text: #1D1D1F;
+  --thumb: #FFFFFF; --bg-card: #FFFFFF; --thumb-shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.08);
   --ok: #34C759; --warn: #FF9F0A; --bad: #FF3B30;
   --card-edge: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
   --card-edge-hover: 0 2px 4px rgba(0,0,0,.05), 0 10px 28px rgba(0,0,0,.08);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent: #0A84FF; --surface: #1C1C1E; --muted: #A1A1A6; --line: #2C2C2E;
-    --ok: #30D158; --warn: #FFD60A; --bad: #FF453A;
-    /* im Dunkeln keine Schatten, sondern feine helle Innenkante */
-    --card-edge: inset 0 0 0 1px rgba(255,255,255,.06);
-    --card-edge-hover: inset 0 0 0 1px rgba(255,255,255,.12);
-  }
+:root:has(.kb-theme-dark) {
+  --accent: #0A84FF; --surface: #1C1C1E; --muted: #A1A1A6; --line: #2C2C2E; --text: #F5F5F7;
+  --thumb: #3A3A3C; --bg-card: #111113; --thumb-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+  --ok: #30D158; --warn: #FFD60A; --bad: #FF453A;
+  /* im Dunkeln keine Schatten, sondern feine helle Innenkante */
+  --card-edge: inset 0 0 0 1px rgba(255,255,255,.06);
+  --card-edge-hover: inset 0 0 0 1px rgba(255,255,255,.12);
 }
+.kb-theme-dark { display: none; }
 
 /* ---------- Grundgerüst */
 .block-container { max-width: 1480px; padding-top: 2rem; padding-bottom: 4rem; }
@@ -26,9 +28,50 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .kb-divider { height: 1px; background: var(--line); margin: 16px 0 8px; }
 .kb-brand { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
 .kb-tagline { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
-.st-key-persona_pick { max-width: 360px; margin-left: auto; }
-.st-key-persona_pick label p { color: var(--muted); font-size: 0.78rem; }
-.kb-who { text-align: right; color: var(--muted); font-size: 0.8rem; margin-top: -8px; }
+.st-key-kb-head-right { flex-wrap: nowrap; }
+
+/* ---------- Zahnrad: runder Icon-Button, öffnet die Einstellungen */
+.st-key-kb-settings button {
+  width: 40px; height: 40px; min-height: 40px; padding: 0 !important; border-radius: 999px !important;
+  border: none !important; background: var(--surface) !important; color: var(--muted) !important;
+  transition: color 180ms var(--ease), background-color 180ms var(--ease), transform 120ms var(--ease); }
+.st-key-kb-settings button:hover { color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
+.st-key-kb-settings button:active { transform: scale(0.94); }
+.st-key-kb-settings button [data-testid="stIconMaterial"] { font-size: 1.25rem; transition: transform 240ms var(--ease); }
+.st-key-kb-settings button:hover [data-testid="stIconMaterial"] { transform: rotate(30deg); }
+/* Pfeil nach unten am Popover-Button ausblenden: das Zahnrad allein reicht */
+.st-key-kb-settings button > div > div[aria-hidden="true"] { display: none; }
+.st-key-kb-settings button > div { justify-content: center; }
+/* Inhalt des Menüs: Titel, zwei Zeilen „Beschriftung links, Schalter rechts" */
+.kb-pop-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+                color: var(--muted); margin: 0 0 8px; }
+.st-key-kb-set-lang, .st-key-kb-set-theme { justify-content: space-between; min-width: 232px; gap: 24px; }
+.kb-set-label { font-size: 0.9rem; }
+
+/* ---------- Schiebeschalter Hell/Dunkel und DE/EN (zwei Segmente, ein gleitender Knopf) */
+.st-key-theme_pick [role="radiogroup"], .st-key-lang [role="radiogroup"] { width: 104px !important; min-width: 104px; }
+.st-key-theme_pick [role="radiogroup"], .st-key-lang [role="radiogroup"] {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0;
+  padding: 3px; border-radius: 999px; background: var(--surface); }
+.st-key-theme_pick [role="radiogroup"]::before, .st-key-lang [role="radiogroup"]::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 999px; background: var(--thumb); box-shadow: var(--thumb-shadow);
+  transition: transform 240ms var(--ease); }
+.st-key-theme_pick [role="radiogroup"]:has(button:last-child[aria-checked="true"])::before,
+.st-key-lang [role="radiogroup"]:has(button:last-child[aria-checked="true"])::before { transform: translateX(100%); }
+.st-key-theme_pick button, .st-key-lang button {
+  position: relative; z-index: 1; margin: 0 !important; min-height: 28px; padding: 0 14px;
+  border: none !important; border-radius: 999px !important; background: transparent !important;
+  box-shadow: none; color: var(--muted) !important; transition: color 180ms var(--ease), transform 120ms var(--ease); }
+.st-key-theme_pick button p, .st-key-lang button p { font-size: 0.8rem; font-weight: 500; }
+/* Sonne/Mond: Symbol statt Wort, ruhig und in Textfarbe */
+.st-key-theme_pick button { padding: 0; }
+.st-key-theme_pick button [data-testid="stIconMaterial"] { font-size: 1.05rem; }
+.st-key-theme_pick button:hover, .st-key-lang button:hover { color: var(--text) !important; }
+.st-key-theme_pick button[aria-checked="true"], .st-key-lang button[aria-checked="true"] { color: var(--text) !important; }
+.st-key-theme_pick button[aria-checked="true"] p, .st-key-lang button[aria-checked="true"] p { font-weight: 600; }
+.st-key-theme_pick button:active, .st-key-lang button:active { transform: scale(0.96); }
 
 /* ---------- Logo (Quelle: assets/logo) */
 .kb-logo img { display: block; width: auto; max-width: 100%; }
@@ -58,7 +101,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .kb-col-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
                 color: var(--muted); margin: 24px 0 8px; }
 .kb-meta, .kb-label { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; line-height: 1.5; }
-.kb-count { color: var(--muted); font-size: 0.85rem; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+.kb-count { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
 .kb-count b { color: var(--accent); font-weight: 700; }
 .kb-empty { color: var(--muted); font-size: 0.9rem; line-height: 1.55; padding: 8px 0; max-width: 72ch; }
 .kb-desc { font-size: 0.875rem; line-height: 1.5; margin: 0 0 6px; max-width: 72ch;
@@ -69,21 +112,42 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .kb-pill.muted { background: var(--surface); color: inherit; }
 
 /* ---------- Karten: Bundles, Vorschläge, Ergebnisse (ein Mittel zur Abgrenzung: weicher Schatten) */
-[class*="st-key-card-"], [class*="st-key-sugg-"], [class*="st-key-art-"] {
+[class*="st-key-card-"], [class*="st-key-art-"] {
   border-radius: 16px; padding: 14px 16px 24px; box-shadow: var(--card-edge);
   transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
   animation: kb-in 350ms var(--ease) both;
 }
-[class*="st-key-card-"]:hover, [class*="st-key-sugg-"]:hover, [class*="st-key-art-on"]:hover {
+[class*="st-key-card-on"]:hover, [class*="st-key-art-on"]:hover {
   transform: translateY(-2px); box-shadow: var(--card-edge-hover);
 }
 [class*="st-key-card-"] { gap: 4px; }
-/* Auswahl: zarte Akzent-Tönung statt dickem Rahmen */
+
+/* Bundle-Karte als Ganzes klickbar: das Checkbox-Label wird unsichtbar über die ganze Karte gelegt */
+[class*="st-key-card-on"] { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[class*="st-key-card-on"] [data-testid="stElementContainer"],
+[class*="st-key-card-on"] [data-testid="stCheckbox"],
+[class*="st-key-card-on"] [data-testid="stCheckbox"] label { position: static; }
+[class*="st-key-card-on"] [data-testid="stCheckbox"] label::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 16px; cursor: pointer; }
+[class*="st-key-card-on"]:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+[class*="st-key-card-on"]:active { transform: scale(0.985); transition-duration: 120ms; }
+/* Tastatur: Fokus auf der Checkbox zeigt den Ring um die ganze Karte */
+[class*="st-key-card-on"]:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+/* Auswahl: zarte Akzent-Tönung + feine Akzent-Kante innen statt dickem Rahmen */
 [class*="st-key-card-"]:has(input[type="checkbox"]:checked) {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent);
 }
+[class*="st-key-card-on"]:has(input[type="checkbox"]:checked):hover {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent), var(--card-edge-hover);
+}
+/* Häkchen erscheint beim Auswählen weich (ohne Nachfedern) */
+[class*="st-key-card-"] label:has(input:checked) > div:first-of-type { animation: kb-pop 260ms var(--ease); }
 [class*="st-key-card-"] [data-testid="stCheckbox"] p { font-size: 1rem; }
+[class*="st-key-card-off"] { opacity: 0.55; }
+
 
 /* ---------- Studio: ruhige Listenzeilen */
 [class*="st-key-art-"] { padding: 12px 12px 20px; }
@@ -103,9 +167,9 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 /* ---------- Upload: englische Standardtexte durch deutsche ersetzen (eine Sprache in der Oberfläche) */
 [data-testid="stFileUploaderDropzoneInstructions"] span,
 [data-testid="stFileUploaderDropzoneInstructions"] small { font-size: 0 !important; }
-[data-testid="stFileUploaderDropzoneInstructions"] small::after { content: "Markdown oder Text, eine Datei"; font-size: 0.8rem; }
+[data-testid="stFileUploaderDropzoneInstructions"] small::after { content: var(--kb-up-hint); font-size: 0.8rem; }
 [data-testid="stFileUploaderDropzone"] button > * { display: none !important; }
-[data-testid="stFileUploaderDropzone"] button::after { content: "Datei wählen"; font-size: 0.875rem; }
+[data-testid="stFileUploaderDropzone"] button::after { content: var(--kb-up-btn); font-size: 0.875rem; }
 
 /* ---------- Buttons: eindrücken beim Klick, weicher Fokusring nur per Tastatur */
 .stButton button, .stDownloadButton button, [data-testid="stPopover"] button {
@@ -114,5 +178,33 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: none !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent) !important; }
 
+@keyframes kb-pop { from { transform: scale(0.85); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 @keyframes kb-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Ausklappbereiche: ruhige Fläche statt Rahmen, Pfeil dreht weich */
+[data-testid="stExpander"] details { border: none !important; border-radius: 12px; background: var(--surface);
+  overflow: hidden; }
+[data-testid="stExpander"] { margin-top: 8px; }
+[data-testid="stExpander"] summary { padding: 12px 16px; border-radius: 12px; background: transparent !important;
+  transition: color 180ms var(--ease), background-color 180ms var(--ease); }
+[data-testid="stExpander"] summary:hover { color: var(--accent); }
+[data-testid="stExpander"] summary p { font-size: 0.9rem; font-weight: 600; }
+[data-testid="stExpander"] summary svg, [data-testid="stExpander"] summary [data-testid="stIconMaterial"] {
+  transition: transform 240ms var(--ease); }
+[data-testid="stExpander"] details[open] > summary { color: inherit; }
+[data-testid="stExpanderDetails"] { padding: 4px 12px 16px; }
+/* Karten im Ausklappbereich heben sich auf der Fläche ab */
+[data-testid="stExpanderDetails"] [class*="st-key-card-"] { background: var(--bg-card); }
+[data-testid="stExpanderDetails"] [class*="st-key-card-"]:has(input[type="checkbox"]:checked) {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-card)); }
+[data-testid="stExpanderDetails"] [class*="st-key-card-on"]:has(input[type="checkbox"]:checked):hover {
+  background: color-mix(in srgb, var(--accent) 13%, var(--bg-card)); }
+[data-testid="stExpanderDetails"] .stButton button[kind="tertiary"] { justify-content: flex-start; text-align: left; }
+
+/* ---------- Tabs (Text / Datei): Unterstrich in Akzentfarbe, ruhiger Text */
+[data-baseweb="tab-list"] { gap: 24px; }
+[data-baseweb="tab"] { transition: color 180ms var(--ease); }
+[data-baseweb="tab"][aria-selected="false"] p { color: var(--muted); }
+[data-baseweb="tab"]:hover p { color: var(--accent); }
+[data-baseweb="tab-border"] { background: var(--line); }

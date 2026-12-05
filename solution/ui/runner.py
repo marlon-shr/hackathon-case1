@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import time
@@ -22,6 +23,9 @@ RUNS: dict[str, dict] = {}
 
 
 def _opencode_cmd() -> list[str] | None:
+    override = os.getenv("OPENCODE_CMD")   # z. B. für Tests ohne Guthaben: eigener Befehl statt OpenCode
+    if override:
+        return shlex.split(override, posix=False)
     found = shutil.which("opencode")
     if not found:   # Standard-Installationsort von OpenCode, falls nicht im PATH
         for cand in (Path.home() / ".opencode" / "bin" / "opencode", Path.home() / ".opencode" / "bin" / "opencode.exe"):
@@ -73,18 +77,20 @@ def model_label() -> str:
     return _model() or "Standardmodell von OpenCode"
 
 
-def start(key: str, prompt: str, out_dir: Path) -> str | None:
-    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None."""
+def start(key: str, prompt: str, out_dir: Path, extra_args: list[str] | None = None,
+          log_name: str = "lauf.log") -> str | None:
+    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None.
+    extra_args: z. B. ["--format", "json", "--session", id] für den Chat; log_name: eigene Logdatei."""
     if is_running(key):
         return "Es läuft bereits ein Agent für diese Persona."
     cmd = _opencode_cmd()
     if not cmd:
         return "OpenCode ist auf diesem Rechner nicht installiert (Befehl `opencode` fehlt)."
     model = _model()
-    args = cmd + ["run"] + (["-m", model] if model else []) + [prompt]
+    args = cmd + ["run"] + (["-m", model] if model else []) + list(extra_args or []) + [prompt]
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
-        log_path = out_dir / "lauf.log"
+        log_path = out_dir / log_name
         log = log_path.open("w", encoding="utf-8")
         log.write(f"Start {time.strftime('%H:%M:%S')} · Modell: {model or 'Standard'}\nAuftrag: {prompt}\n\n")
         log.flush()
