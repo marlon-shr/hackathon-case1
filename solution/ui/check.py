@@ -14,6 +14,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from . import preise
+
 UID_RE = re.compile(r"\b([a-z0-9-]+/[a-z0-9-]+):([A-Za-z0-9_./-]+[A-Za-z0-9_-])")
 REF_RE = re.compile(r"\[(\d{1,3})\]")
 ROW_NR_RE = re.compile(r"^\|\s*\[?(\d{1,3})\]?\s*\|")
@@ -113,6 +115,10 @@ def run(out_dir: Path, platform, persona: str | None, can_read) -> dict:
             findings.append(("fail", "Die Präsentation lädt externe Dateien oder Skripte."))
         if MONEY_RE.search(re.sub(r"<[^>]+>", " ", a)):
             findings.append(("warn", "A nennt Beträge: Herleitung aus den Spannen in B prüfen."))
+    # Preise gegen die dokumentierten Spannen und Freigabestufen (ui/preise.py, Werte aus den Bundles)
+    price_findings, price_stats = preise.check({"A": read("A"), "B": read("B")}, platform, persona, can_read)
+    findings += price_findings
+    stats.update(price_stats)
     if have["B"] and "intern" not in read("B")[:300].lower():
         findings.append(("warn", "Die Bid Note ist oben nicht als intern gekennzeichnet."))
     return {"files": have, "findings": findings, "stats": stats}

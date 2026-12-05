@@ -39,6 +39,7 @@ Nützlich:
 |---|---|
 | `solution/app.py` | Oberfläche (Katalog, Eingabe, Studio, Zugriffsprotokoll) |
 | `solution/ui/chat.py` | Chat mit dem Agenten (Fragen, Rückfragen, Quellen öffnen) |
+| `solution/ui/preise.py` | Preisprüfung: Tagessätze gegen die 3C-Spannen, Freigabestufe für den Vertragswert (Werte aus den Bundles) |
 | `solution/ui/rechte.py` | „Was darf ich sehen?“: Rechte der Persona je Bundle, gesperrte Konzepte nach Grund gezählt |
 | `solution/kb/` | Plattform: Bundles laden, Suche, Zugriffsprüfung, Schwärzung, MCP-Server |
 | `solution/policy.yaml` · `registry.yaml` · `synonyme.yaml` | Rollen und Regeln · registrierte Bundles · Glossar Deutsch→Englisch für die Suche |
