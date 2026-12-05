@@ -173,6 +173,21 @@ def notes(slide, speaker, body):
     slide.notes_slide.notes_text_frame.text = f"Sprecher: {speaker}\n\n{body}"
 
 
+def three_cards(slide, y, items, big_size=44, h=Inches(2.75)):
+    """Drei gleich breite Karten: große Akzent-Zeile, fette Aussage, kurzer Satz."""
+    cw, cg = Inches(3.6), Inches(0.36)
+    x0 = int((W - (3 * cw + 2 * cg)) / 2)
+    pad = Inches(0.35)
+    for i, (big, title, sub) in enumerate(items):
+        x = x0 + i * (cw + cg)
+        card(slide, x, y, cw, h, radius=0.08)
+        text(slide, x + pad, y + Inches(0.3), cw - 2 * pad, Inches(0.8), big, size=big_size,
+             color=ACCENT, bold=True, spacing=-60)
+        text(slide, x + pad, y + Inches(1.15), cw - 2 * pad, Inches(0.45), title, size=20, bold=True)
+        text(slide, x + pad, y + Inches(1.65), cw - 2 * pad, Inches(0.9), sub, size=15,
+             color=TEXT_2, line=1.2)
+
+
 def eyebrow(slide, label):
     text(slide, MARGIN, Inches(0.85), Inches(8), Inches(0.4), label.upper(), size=14,
          color=ACCENT, bold=True, spacing=150)
@@ -223,40 +238,45 @@ def build():
           f"Und das Heikle: Auch AluTech ist unser Kunde – der direkte Konkurrent von Ferrostahl. "
           f"Was Ferrostahl uns anvertraut, darf niemals im AluTech-Team landen.")
 
-    # 3 · Problem
+    # 3 · Problem (drei Karten statt Aufzählung)
     s = new_slide(prs)
-    eyebrow(s, "Problem")
-    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Gutes Wissen. Falscher Zugang.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Das Problem.",
          size=54, bold=True, spacing=-100)
-    bullets(s, MARGIN, Inches(3.0), Inches(10.5), [
-        "Experten sind rar – und das Wissen steckt in ihren Köpfen.",
-        "Die Frist ist kurz – Suchen kostet Tage.",
-        "Ein Zugriffsfehler ist ein Vertrauensbruch.",
-    ], size=28, gap=Pt(26))
+    three_cards(s, Inches(2.85), [
+        ("01", "Experten fehlen.", "Das Wissen steckt in wenigen Köpfen – und die sind ausgebucht."),
+        ("02", "Die Uhr tickt.", f"{n_c} Dateien durchsuchen kostet Tage, die Frist hat sie nicht."),
+        ("03", "Ein Klick zu viel.", "Schon landen Ferrostahl-Interna beim Konkurrenten AluTech."),
+    ])
     notes(s, "Marlon",
-          "Drei Dinge machen das schwer. Erstens: Die Leute, die wissen, was bei Ferrostahl wirklich los ist, "
-          "sind rar und stecken in anderen Projekten. Zweitens: Die Frist ist kurz, und Suchen in "
-          "hunderten Dateien kostet Tage. Drittens: Ein einziger Zugriffsfehler – und ein Kunde sieht "
-          "Interna eines anderen. Das ist kein Bug, das ist ein Vertrauensbruch.")
+          "Erstens: Experten fehlen – das Wissen über Ferrostahl steckt in wenigen Köpfen, und die sind ausgebucht. "
+          f"Zweitens: Die Uhr tickt. {n_c} Dateien durchsuchen kostet Tage. "
+          "Drittens: Ein Klick zu viel – und Ferrostahl-Interna landen bei AluTech. Das ist ein Vertrauensbruch.")
 
-    # 4 · Lösung
+    # 4 · Lösung: Enthüllung mit Logo
     s = new_slide(prs)
-    eyebrow(s, "Lösung")
-    text(s, MARGIN, Inches(2.0), content_w, Inches(2.6),
-         [("OpenBrain gibt jedem Bid‑Team einen KI‑Agenten, der ", TEXT),
-          ("alles Firmenwissen nutzt, das es sehen darf", ACCENT),
-          (" – und nichts darüber hinaus.", TEXT)],
-         size=40, bold=True, spacing=-80, line=1.12)
-    text(s, MARGIN, Inches(5.4), Inches(10.5), Inches(0.9),
-         "Bundles finden, verbinden und kombinieren – von der Ausschreibung zum belegten Angebot.",
-         size=22, color=TEXT_2, line=1.25)
+    text(s, MARGIN, Inches(2.0), content_w, Inches(0.8), "Unsere Lösung",
+         size=32, color=TEXT_2, bold=True, align=PP_ALIGN.CENTER, spacing=-40)
+    logo(s, LOGO_LIGHT, W / 2, Inches(3.05), Inches(1.75))
     notes(s, "Jona",
-          "Unsere Lösung: OpenBrain. Jedes Bid-Team bekommt einen KI-Agenten, der alles Firmenwissen "
-          "nutzt, das es sehen darf – und nichts darüber hinaus. Man findet Bundles, verbindet sie mit "
-          "einem Klick und kommt von der Ausschreibung zu einem Angebot, in dem jede Aussage eine Quelle hat. "
-          "Ohne Kommandozeile, ohne Konfiguration.")
+          "Deshalb haben wir OpenBrain gebaut – das Gehirn von Cumulus Cloud Consulting.")
 
-    # 5 · Architektur
+    # 5 · Lösung: was, für wen
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.6),
+         [("Jedes Bid‑Team bekommt einen KI‑Agenten, der ", TEXT),
+          ("alles Wissen nutzt, das es sehen darf.", ACCENT)],
+         size=40, bold=True, spacing=-80, line=1.12)
+    three_cards(s, Inches(3.35), [
+        ("Finden", "Bundles nach Thema", "Beschreibung, Team, Größe und Aktualität auf einen Blick."),
+        ("Verbinden", "Ein Klick, kein Setup", "Der Agent sieht nur, was ausgewählt und erlaubt ist."),
+        ("Kombinieren", "Angebot mit Quellen", "Ein Skill verbindet Account- und Portfolio-Wissen."),
+    ], big_size=32)
+    notes(s, "Jona",
+          "Jedes Bid-Team bekommt einen KI-Agenten, der alles Wissen nutzt, das es sehen darf – und nichts darüber "
+          "hinaus. Bundles finden, mit einem Klick verbinden, und ein Skill kombiniert sie zu einem Angebot, "
+          "in dem jede Aussage eine Quelle hat.")
+
+    # 6 · Architektur
     s = new_slide(prs)
     eyebrow(s, "Architektur")
     text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
@@ -290,7 +310,7 @@ def build():
           "bevor der Index antwortet. Jede Entscheidung landet im Access-Log. "
           "Deshalb hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der Datenschicht, nicht im Prompt.")
 
-    # 6 · Tech-Stack
+    # 7 · Tech-Stack
     s = new_slide(prs)
     eyebrow(s, "Tech-Stack")
     text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schlank gebaut, offen erweiterbar.",
@@ -322,7 +342,7 @@ def build():
           "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Claude Haiku über OpenRouter, "
           "jederzeit austauschbar.")
 
-    # 7 · Zahlen
+    # 8 · Zahlen
     s = new_slide(prs)
     eyebrow(s, "Wirkung")
     text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
@@ -347,7 +367,7 @@ def build():
           "Der Agent kombiniert [XX] Bundles aus Account- und Portfolio-Wissen. "
           "Und [XX] Prozent der Aussagen haben eine Quelle, die man mit einem Klick öffnen kann.")
 
-    # 8 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
+    # 9 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
     eyebrow(s, "Teil 2")
     text(s, MARGIN, Inches(2.75), content_w, Inches(1.4), "Video-Demo", size=88, bold=True,
@@ -360,7 +380,7 @@ def build():
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
 
-    # 9 · Schluss (nach dem Video)
+    # 10 · Schluss (nach dem Video)
     s = new_slide(prs)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
