@@ -1,28 +1,22 @@
-# Jury-Checkliste
+# Jury-Checkliste · Case 1 Proposal Intelligence
 
-Es gelten die Kriterien **unseres Cases** (Briefing). Vor dem Pitch: Wo zeigen wir jedes Kriterium?
+Vor dem Pitch: Wo zeigen wir jedes Kriterium? Stand 5.12., 14:55. Selbsteinschätzung und Schwächen: `scorecard.md`.
 
-## Case 1 · Proposal Intelligence
-- [ ] 30 % **Angebot:** mutig, nutzt das Portfolio gut – Angebot live erzeugen/zeigen
-- [ ] 30 % **Plattform:** Bundles registrieren, auswählen, mit Agent verbinden – einfach bedienbar
-- [ ] 10 % **Zugriff:** Sichtbarkeit wird kontrolliert *und durchgesetzt* – unbefugten Zugriff live scheitern lassen
-- [ ] 10 % **Skills:** Bundles werden im Chat sinnvoll kombiniert
-- [ ] 10 % **Pitch**
+| ✓ | Gewicht | Kriterium | Wo im Pitch | Beleg | Stand |
+|---|---|---|---|---|---|
+| [ ] | 30 % | **Angebot:** mutig, nutzt das Portfolio gut | Demo 0:50–1:35: A (Bold Commitment, Tabelle R1–R11 mit Abweichungen), B (Wissen über die Ausschreibung hinaus, Freigaben) | `evidence/T5` | Lauf als Delphine fertig (auf `marlon/studio`), Gegentest als Teodoro offen |
+| [ ] | 30 % | **Plattform:** Bundles anbieten, einfach nutzen | Demo 0:00–0:35: Persona, Thema eintippen, „Alle Vorschläge verbinden“ | `evidence/T1`, `evidence/T2` | fertig |
+| [ ] | 10 % | **Zugriff:** Sichtbarkeit kontrolliert *und durchgesetzt* | Demo 1:50–2:30: Teodoro sieht 152 von 300, gesperrte ID „nicht gefunden“, Zugriffsprotokoll | `evidence/T4`, `evidence/T4/zugriffsregel.md` | fertig, 10 Proben, 0 Funde |
+| [ ] | 10 % | **Skills:** Bundles im Chat kombinieren | Reiter „Fragen“ oder OpenCode: `Who owns 3C.RISEPath?` | `evidence/T3` | Lauf offen |
+| [ ] | 10 % | **Pitch** | 6 Minuten, beide sprechen | `pitch-vorlage.md`, `demo-skript.md` | Deck offen |
 
-## Case 2 · Agents Need a Harness
-- [ ] 30 % **Use-case-unabhängig:** A und B auf demselben Kern, Unterschied nur Konfiguration – Dateien zeigen
-- [ ] 30 % **Zuverlässigkeit:** Ergebnisse korrekt, **Fallen erkannt statt versteckt** – Liste der gefundenen Fallen
-- [ ] 20 % **Transparenz:** Was hat der Agent getan, warum, was ist offen – Übergabe-Dokument zeigen
-- [ ] 20 % **Einfachheit:** Wie schnell könnte ein anderes Team einen neuen Use Case anschließen?
-
-## Case 3 · Agentic AutoML
-- [ ] 30 % **Modellqualität:** Macro-F1, Balanced Accuracy, False-Positive-Rate – Zahlen groß zeigen
-- [ ] 25 % **Wiederverwendbarkeit & Autonomie:** mit anderem Datensatz laufen lassen, Anzahl menschlicher Eingriffe
-- [ ] 20 % **Zuverlässigkeit & Laufzeit:** mehrere Läufe konsistent, Laufzeit angeben
-- [ ] 15 % **Kosteneffizienz:** Tokens und Rechenzeit pro Lauf angeben
-- [ ] 10 % **Pitch**
+## Von der Aufgabe für die Abschlusspräsentation verlangt
+- [x] Architektur in einem Bild (`scorecard.md`, `bausteine-plattform.md`)
+- [x] Eigene Scorecard (`scorecard.md`)
+- [x] Drei größte Schwächen (`scorecard.md`)
 
 ## Immer
 - [ ] In der Zeit (6 Min.), beide sprechen
-- [ ] Quellen, Modelle, Daten benannt
-- [ ] Demo-Backup bereit
+- [ ] Quellen, Modelle, Daten benannt (README „Quellen & Hilfsmittel“, Modell: Claude Haiku 5.5 über OpenRouter)
+- [ ] Demo-Backup bereit (`pitch/demo-backup.mp4`)
+- [ ] Repo öffentlich vor 20:00

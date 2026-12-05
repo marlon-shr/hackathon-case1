@@ -1,16 +1,19 @@
 # T2 · Bundle wählen und mit dem Agenten verbinden
 
-Erzeugt am 05.12.2026 13:35 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
+Erzeugt am 05.12.2026 14:49 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
 
 ## So verbindet ein Vertriebler ein Bundle
 
-1. Katalog öffnen (`streamlit run solution/app.py`) und Persona wählen.
-2. Thema eintippen. Die Plattform schlägt passende Bundles vor.
-3. Auf **Verbinden** klicken oder einen Schalter umlegen. Das ist alles.
-4. In OpenCode fragen. Der Agent nutzt **ab dem nächsten Werkzeugaufruf** nur die verbundenen Bundles.
+1. Oberfläche öffnen (`streamlit run solution/app.py`) und als Persona anmelden.
+2. Thema eintippen, auch auf Deutsch. Die Plattform schlägt passende Bundles vor.
+3. **„Alle Vorschläge verbinden“** klicken oder einzelne Bundles per Schalter verbinden. Das ist alles.
+4. Fragen: im Reiter **„Fragen“** direkt in der Oberfläche (Antwort mit Quellen, Quelle per Klick öffnen) oder in OpenCode. Im Reiter **„Angebot“** startet der Agent das Angebot A–D.
+   Der Agent nutzt **ab dem nächsten Werkzeugaufruf** nur die verbundenen Bundles.
 
-Es braucht kein CLI, keine Config und keinen Neustart: Der Katalog schreibt die Auswahl in `session.json`, und jedes Werkzeug liest sie bei jedem Aufruf neu.
+Es braucht kein CLI, keine Config und keinen Neustart: Die Oberfläche schreibt die Auswahl in `session.json`, und jedes Werkzeug liest sie bei jedem Aufruf neu.
 Alternativ geht es auch per Zuruf im Chat, z. B. „Verbinde das SAP-Portfolio“. Dann ruft der Agent `connect_bundle` auf.
+**„Was darf ich sehen?“** (Kopfzeile) zeigt je Bundle, wie viel die Persona sieht und warum der Rest gesperrt ist.
+Solange eine Chat-Antwort läuft, ist der Persona-Wechsel gesperrt, damit eine Antwort nie mit fremden Rechten weiterläuft.
 
 ## 1 · Katalog: was die Persona zur Auswahl sieht
 
@@ -34,7 +37,7 @@ Eingabe: *„SAP HANA migration with fixed price and 24/7 operations afterwards�
 
 | Vorschlag | passende Inhalte | Beispiele |
 |---|---|---|
-| `account/ferrostahl` | 130 | SAP HANA Migration · Ferrostahl Account Risks · Ferrostahl Commercial Terms |
+| `account/ferrostahl` | 146 | SAP HANA Migration · Ferrostahl Account Risks · Ferrostahl Commercial Terms |
 | `portfolio/operations` | 37 | 3C.Operations Portfolio Overview · Reference: 24/7 managed detection for a European bank · Reference: Platform team as a service for an energy company |
 | `portfolio/commercial-models` | 23 | 3C.FixedScope – Fixed Price & Milestone Contracts · Reference: Fixed-price workload migration waves for a bank · 3C.FixedScope – Typical Use Cases |
 | `portfolio/web` | 16 | Reference: Headless commerce for a European retailer · 3C.Composable – Composable Commerce & DXP · Reference: Global DXP replatforming for an automotive manufacturer |
@@ -121,7 +124,7 @@ open_concept("portfolio/sap:items/rise-path") → Nicht gefunden oder kein Zugri
 13 Einträge. Genutzte Bundles laut Log: `portfolio/operations`, `portfolio/sap`. Der Zugriff auf das getrennte Bundle ist als verweigert protokolliert:
 
 ```
-13:35:34  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
+14:49:48  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
 ```
 
 ## Noch von Hand zu ergänzen
