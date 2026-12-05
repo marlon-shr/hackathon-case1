@@ -135,7 +135,8 @@ def model_chip() -> None:
     try:
         busy = model_busy()
         current = runner.chosen_key() or ""
-        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-model-row"):
+        with st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center", gap="small",
+                          key="kb-model-row"):
             with st.popover(runner.model_label(), icon=":material/neurology:", key="kb-model-chip",
                             disabled=busy, help=t("model_locked") if busy else t("model_chip_help")):
                 st.markdown(f'<p class="kb-pop-title">{t("model_pick_title")}</p>', unsafe_allow_html=True)
