@@ -27,3 +27,7 @@ data/demo_cache.json
 
 # Demo-Backup-Videos
 pitch/*.mp4
+
+# Laufzeit-Dateien der Plattform (pro Rechner verschieden)
+solution/session.json
+solution/logs/
