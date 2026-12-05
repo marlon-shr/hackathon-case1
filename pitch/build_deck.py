@@ -1,4 +1,4 @@
-"""Baut pitch/openbrain-pitch-teil1.pptx (Pitch Teil 1, ca. 2:45 Min.).
+"""Baut pitch/openbrain-pitch-teil1.pptx (Pitch Teil 1, ca. 3 Min.; Teil 2 ist eine Video-Demo).
 
 Zahlen auf den Folien werden beim Bauen aus bundles/ gezählt, nichts ist fest eingetragen.
 Noch nicht gemessene Werte stehen als Platzhalter [XX] auf den Folien.
@@ -21,7 +21,6 @@ from pptx.util import Emu, Inches, Pt
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUNDLES = ROOT / "bundles"
 LOGO_LIGHT = ROOT / "assets/logo/openbrain-logo-transparent.png"
-LOGO_DARK = ROOT / "assets/logo/openbrain-logo-dark.png"
 OUT = ROOT / "pitch/openbrain-pitch-teil1.pptx"
 
 # Design-Tokens (apple-design), Akzent aus dem Logo (assets/logo/README.md)
@@ -33,11 +32,6 @@ TEXT = RGBColor(0x1D, 0x1D, 0x1F)
 TEXT_2 = RGBColor(0x6E, 0x6E, 0x73)
 LINE = RGBColor(0xE5, 0xE5, 0xEA)
 ACCENT = RGBColor(0x09, 0x66, 0xE8)
-DARK_BG = RGBColor(0x11, 0x11, 0x13)
-DARK_SURFACE = RGBColor(0x1C, 0x1C, 0x1E)
-DARK_TEXT = RGBColor(0xF5, 0xF5, 0xF7)
-DARK_TEXT_2 = RGBColor(0xA1, 0xA1, 0xA6)
-DARK_ACCENT = RGBColor(0x0A, 0x84, 0xFF)
 
 W, H = Inches(13.333), Inches(7.5)
 MARGIN = Inches(0.9)
@@ -72,11 +66,11 @@ def count_bundles() -> dict:
 
 
 # ---------------------------------------------------------------- Bausteine
-def new_slide(prs, dark=False):
+def new_slide(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])  # leer
     bg = slide.background.fill
     bg.solid()
-    bg.fore_color.rgb = DARK_BG if dark else WHITE
+    bg.fore_color.rgb = WHITE  # alle Folien hell, einheitlicher Stil
     return slide
 
 
@@ -179,9 +173,9 @@ def notes(slide, speaker, body):
     slide.notes_slide.notes_text_frame.text = f"Sprecher: {speaker}\n\n{body}"
 
 
-def eyebrow(slide, label, dark=False):
+def eyebrow(slide, label):
     text(slide, MARGIN, Inches(0.85), Inches(8), Inches(0.4), label.upper(), size=14,
-         color=DARK_ACCENT if dark else ACCENT, bold=True, spacing=150)
+         color=ACCENT, bold=True, spacing=150)
 
 
 # ---------------------------------------------------------------- Folien
@@ -212,17 +206,17 @@ def build():
           "das Gehirn von Cumulus Cloud Consulting, offen für alle, die es brauchen, "
           "und verschlossen für alle anderen.")
 
-    # 2 · Hook (dunkel, eine große Zahl)
-    s = new_slide(prs, dark=True)
-    eyebrow(s, "Ausschreibung FS-IT-2026-117 · Ferrostahl", dark=True)
+    # 2 · Hook (eine große Zahl)
+    s = new_slide(prs)
+    eyebrow(s, "Ausschreibung FS-IT-2026-117 · Ferrostahl")
     text(s, MARGIN, Inches(1.55), content_w, Inches(2.6), str(n_conf), size=180,
-         color=DARK_ACCENT, bold=True, spacing=-400, line=0.9)
+         color=ACCENT, bold=True, spacing=-400, line=0.9)
     text(s, MARGIN, Inches(4.25), content_w, Inches(0.7), "vertrauliche Dateien.",
-         size=40, color=DARK_TEXT, bold=True, spacing=-50)
+         size=40, bold=True, spacing=-50)
     text(s, MARGIN, Inches(5.2), Inches(10.5), Inches(1.2),
          f"Das Wissen für ein Angebot liegt in {n_b} Bundles mit {n_c} Dateien. "
          f"Und AluTech, der Konkurrent von Ferrostahl, ist ebenfalls Kunde.",
-         size=22, color=DARK_TEXT_2, line=1.25)
+         size=22, color=TEXT_2, line=1.25)
     notes(s, "Jona",
           f"Ferrostahl schreibt ein SAP-Projekt aus. Um zu gewinnen, braucht 3C sein ganzes Wissen: "
           f"Es steckt in {n_b} Bundles mit {n_c} Dateien. {n_conf} davon sind vertraulich. "
@@ -241,7 +235,7 @@ def build():
     ], size=28, gap=Pt(26))
     notes(s, "Marlon",
           "Drei Dinge machen das schwer. Erstens: Die Leute, die wissen, was bei Ferrostahl wirklich los ist, "
-          "sind rar und sitzen in fünf anderen Projekten. Zweitens: Die Frist ist kurz, und Suchen in "
+          "sind rar und stecken in anderen Projekten. Zweitens: Die Frist ist kurz, und Suchen in "
           "hunderten Dateien kostet Tage. Drittens: Ein einziger Zugriffsfehler – und ein Kunde sieht "
           "Interna eines anderen. Das ist kein Bug, das ist ein Vertrauensbruch.")
 
@@ -260,7 +254,7 @@ def build():
           "Unsere Lösung: OpenBrain. Jedes Bid-Team bekommt einen KI-Agenten, der alles Firmenwissen "
           "nutzt, das es sehen darf – und nichts darüber hinaus. Man findet Bundles, verbindet sie mit "
           "einem Klick und kommt von der Ausschreibung zu einem Angebot, in dem jede Aussage eine Quelle hat. "
-          "Für Bid Manager ohne Technikwissen – ohne Kommandozeile, ohne Konfiguration.")
+          "Ohne Kommandozeile, ohne Konfiguration.")
 
     # 5 · Architektur
     s = new_slide(prs)
@@ -276,7 +270,7 @@ def build():
     ]
     nw, nh, gap = Inches(1.95), Inches(1.25), Inches(0.5)
     total_w = len(nodes) * nw + (len(nodes) - 1) * gap
-    x0, y0 = int((W - total_w) / 2), Inches(3.0)
+    x0, y0 = int((W - total_w) / 2), Inches(3.1)
     centers = []
     for i, (t, sub) in enumerate(nodes):
         x = x0 + i * (nw + gap)
@@ -289,10 +283,6 @@ def build():
     lx, ly = centers[3] - lw // 2, y0 + nh + Inches(0.55)
     node(s, lx, ly, lw, lh, "Access-Log", "jede Entscheidung")
     arrow(s, centers[3], y0 + nh + Inches(0.06), centers[3], ly - Inches(0.06), dashed=True)
-    text(s, MARGIN, Inches(6.6), content_w, Inches(0.4),
-         "Streamlit  ·  OpenCode  ·  MCP Python SDK  ·  SQLite FTS5  ·  "
-         "policy.yaml  ·  Claude Haiku 5.5 über OpenRouter",
-         size=14, color=TEXT_2, align=PP_ALIGN.CENTER)
     notes(s, "Marlon",
           "So funktioniert es. In der Oberfläche wählt man Persona und Bundles, das landet in der Sitzung. "
           "Der Agent läuft in OpenCode und hat keinen Dateizugriff. Er kommt nur über unseren MCP-Server "
@@ -300,7 +290,39 @@ def build():
           "bevor der Index antwortet. Jede Entscheidung landet im Access-Log. "
           "Deshalb hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der Datenschicht, nicht im Prompt.")
 
-    # 6 · Zahlen
+    # 6 · Tech-Stack
+    s = new_slide(prs)
+    eyebrow(s, "Tech-Stack")
+    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schlank gebaut, offen erweiterbar.",
+         size=44, bold=True, spacing=-80)
+    stack = [
+        ("Oberfläche", "Streamlit", "Katalog, Studio und Chat"),
+        ("Agent", "OpenCode", "Skill „bundles-kombinieren“"),
+        ("Schnittstelle", "MCP Python SDK", "eigener Bundle-Server"),
+        ("Suche", "SQLite FTS5", "Volltext mit Synonymen DE → EN"),
+        ("Zugriff", "policy.yaml", "Rollen als Daten, mit Access-Log"),
+        ("Modell", "Claude Haiku 5.5", "über OpenRouter, austauschbar"),
+    ]
+    tw, th, tgx, tgy = Inches(3.6), Inches(1.5), Inches(0.36), Inches(0.3)
+    tx0 = int((W - (3 * tw + 2 * tgx)) / 2)
+    for i, (cat, name, role) in enumerate(stack):
+        x = tx0 + (i % 3) * (tw + tgx)
+        y = Inches(2.85) + (i // 3) * (th + tgy)
+        card(s, x, y, tw, th, radius=0.1)
+        pad = Inches(0.3)
+        text(s, x + pad, y + Inches(0.22), tw - 2 * pad, Inches(0.3), cat.upper(), size=11,
+             color=ACCENT, bold=True, spacing=120)
+        text(s, x + pad, y + Inches(0.52), tw - 2 * pad, Inches(0.45), name, size=22, bold=True)
+        text(s, x + pad, y + Inches(0.98), tw - 2 * pad, Inches(0.35), role, size=14, color=TEXT_2)
+    notes(s, "Jona",
+          "Kurz zum Tech-Stack. Die Oberfläche ist Streamlit. Als Agent nutzen wir OpenCode mit einem "
+          "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
+          "Model Context Protocol mit unserem Bundle-Server, die Suche läuft über SQLite-Volltext mit einem "
+          "Glossar Deutsch–Englisch. Rollen und Regeln stehen als Daten in policy.yaml – ein neues Bundle "
+          "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Claude Haiku über OpenRouter, "
+          "jederzeit austauschbar.")
+
+    # 7 · Zahlen
     s = new_slide(prs)
     eyebrow(s, "Wirkung")
     text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
@@ -320,31 +342,33 @@ def build():
              color=ACCENT, bold=True, spacing=-100)
         text(s, x + pad, Inches(4.75), cw - 2 * pad, Inches(0.45), label, size=18, bold=True)
         text(s, x + pad, Inches(5.2), cw - 2 * pad, Inches(0.4), sub, size=15, color=TEXT_2)
-    notes(s, "Jona",
+    notes(s, "Marlon",
           "Was bringt das? Ein Angebotsentwurf in [XX] Minuten statt [XX] Tagen Suche. "
           "Der Agent kombiniert [XX] Bundles aus Account- und Portfolio-Wissen. "
-          "Und [XX] Prozent der Aussagen haben eine Quelle, die man mit einem Klick öffnen kann. "
-          "Kein Halluzinieren ins Blaue – jede Zusage ist prüfbar.")
+          "Und [XX] Prozent der Aussagen haben eine Quelle, die man mit einem Klick öffnen kann.")
 
-    # 7 · Überleitung
+    # 8 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(2.75), content_w, Inches(1.4), "Live-Demo", size=88, bold=True,
+    eyebrow(s, "Teil 2")
+    text(s, MARGIN, Inches(2.75), content_w, Inches(1.4), "Video-Demo", size=88, bold=True,
          align=PP_ALIGN.CENTER, spacing=-200)
     text(s, MARGIN, Inches(4.6), content_w, Inches(0.6),
          "Delphine schreibt das Angebot. Teodoro versucht, es zu lesen.",
          size=24, color=TEXT_2, align=PP_ALIGN.CENTER)
-    notes(s, "Marlon",
-          "Genug Folien. Wir zeigen es euch live: Delphine aus dem Ferrostahl-Team baut ihr Angebot – "
-          "und Teodoro aus dem AluTech-Team versucht, daran zu kommen.")
-
-    # 8 · Schluss (dunkel)
-    s = new_slide(prs, dark=True)
-    text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
-         [("Offenes Wissen, ", DARK_TEXT), ("geschützter Zugriff.", DARK_ACCENT)],
-         size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
-    logo(s, LOGO_DARK, W / 2, Inches(4.3), Inches(0.75))
     notes(s, "Jona",
-          "OpenBrain: offenes Wissen, geschützter Zugriff. Danke – wir freuen uns auf eure Fragen.")
+          "Genug Folien. Jetzt seht ihr OpenBrain in Aktion: Delphine aus dem Ferrostahl-Team baut ihr "
+          "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
+          "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
+
+    # 9 · Schluss (nach dem Video)
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
+         [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
+         size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
+    logo(s, LOGO_LIGHT, W / 2, Inches(4.3), Inches(0.75))
+    notes(s, "Marlon",
+          "(Nach dem Video) OpenBrain: offenes Wissen, geschützter Zugriff. "
+          "Danke – wir freuen uns auf eure Fragen.")
 
     prs.save(OUT)
     print(f"Gespeichert: {OUT.relative_to(ROOT)}")
