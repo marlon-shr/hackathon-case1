@@ -301,40 +301,7 @@ def build():
           "hinaus. Bundles finden, mit einem Klick verbinden, und ein Skill kombiniert sie zu einem Angebot, "
           "in dem jede Aussage eine Quelle hat.")
 
-    # 6 · Architektur
-    s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
-         size=38, bold=True, spacing=-80)
-    nodes = [
-        ("Oberfläche", "Katalog & Studio"),
-        ("Sitzung", "Persona + Bundles"),
-        ("OpenCode", "Agent + Skill"),
-        ("MCP-Bundle-Server", "Policy-Prüfung"),
-        ("Index", f"{n_b} Bundles · Volltext"),
-    ]
-    nw, nh, gap = Inches(1.95), Inches(1.25), Inches(0.5)
-    total_w = len(nodes) * nw + (len(nodes) - 1) * gap
-    x0, y0 = int((W - total_w) / 2), Inches(3.1)
-    centers = []
-    for i, (t, sub) in enumerate(nodes):
-        x = x0 + i * (nw + gap)
-        node(s, x, y0, nw, nh, t, sub, accent=(i == 3))
-        centers.append(x + nw // 2)
-        if i:
-            arrow(s, x - gap + Inches(0.08), y0 + nh // 2, x - Inches(0.08), y0 + nh // 2)
-    # Access-Log unter dem MCP-Server
-    lw, lh = Inches(1.95), Inches(0.85)
-    lx, ly = centers[3] - lw // 2, y0 + nh + Inches(0.55)
-    node(s, lx, ly, lw, lh, "Access-Log", "jede Entscheidung")
-    arrow(s, centers[3], y0 + nh + Inches(0.06), centers[3], ly - Inches(0.06), dashed=True)
-    notes(s, "Marlon",
-          "So funktioniert es. In der Oberfläche wählt man Persona und Bundles, das landet in der Sitzung. "
-          "Der Agent läuft in OpenCode und hat keinen Dateizugriff. Er kommt nur über unseren MCP-Server "
-          "an Wissen – und dort prüft eine Policy jede einzelne Anfrage gegen Rolle und Sensitivität, "
-          "bevor der Index antwortet. Jede Entscheidung landet im Access-Log. "
-          "Deshalb hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der Datenschicht, nicht im Prompt.")
-
-    # 7 · Tech-Stack
+    # 6 · Tech-Stack
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
          size=54, bold=True, spacing=-80)
@@ -362,10 +329,12 @@ def build():
           "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
           "Model Context Protocol mit unserem Bundle-Server, die Suche läuft über SQLite-Volltext mit einem "
           "Glossar Deutsch–Englisch. Rollen und Regeln stehen als Daten in policy.yaml – ein neues Bundle "
-          "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
+          "oder eine neue Rolle braucht keine Codeänderung. Und weil der Agent nur über diesen Server an Wissen "
+          "kommt und die Policy jede einzelne Anfrage prüft, hilft auch kein „Ignoriere deine Regeln“: Der Schutz "
+          "sitzt in der Datenschicht, nicht im Prompt. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
           "jederzeit austauschbar.")
 
-    # 8 · Zahlen (gemessen in solution/evidence/T5)
+    # 7 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
          size=54, bold=True, spacing=-100)
@@ -379,7 +348,7 @@ def build():
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
           f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
-    # 9 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
+    # 8 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Demo.",
          size=54, bold=True, spacing=-100)
@@ -393,7 +362,7 @@ def build():
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
 
-    # 10 · Schluss (nach dem Video)
+    # 9 · Schluss (nach dem Video)
     s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
