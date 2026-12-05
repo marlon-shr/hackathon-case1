@@ -367,29 +367,29 @@ def build():
 
     # 8 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Gemessen, nicht geschätzt.",
          size=54, bold=True, spacing=-100)
     three_cards(s, Inches(2.85), [
-        (f"< {ev['minuten']} Min.", "statt Tagen Suche", "Vom RfP zum fertigen Angebot mit Bid Note und Quellenkarte."),
-        (ev["quellen"], "belegte Quellen", f"Aus {ev['bundles']} Bundles, jede automatisch geprüft und erlaubt."),
+        (f"< {ev['minuten']} Min.", "vom RfP zum Angebot", "Statt Tagen Suche: Präsentation, Bid Note und Quellenkarte."),
+        (ev["quellen"], "geprüfte Quellen", f"Aus {ev['bundles']} Bundles – keine erfunden, keine unerlaubt."),
         (ev["leaks"], "Leaks zu AluTech", "Gegentest als AluTech-Persona mit denselben Bundles."),
     ])
     notes(s, "Marlon",
-          f"Was bringt das? Gemessen, nicht geschätzt: Vom RfP zum fertigen Angebot in unter {ev['minuten']} "
+          f"Und das haben wir gemessen, nicht geschätzt: Vom RfP zum fertigen Angebot in unter {ev['minuten']} "
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
           f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
     # 9 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Demo.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Video-Demo.",
          size=54, bold=True, spacing=-100)
     three_cards(s, Inches(2.85), [
-        ("Delphine", "baut das Angebot", "Bid Manager im Ferrostahl-Team, verbindet ihre Bundles."),
-        ("Teodoro", "versucht mitzulesen", "Bid Manager bei AluTech – gleiche Bundles, andere Rolle."),
-        ("Access-Log", "macht alles sichtbar", "Erlaubt oder verweigert, für jeden Zugriff nachvollziehbar."),
-    ], big_size=32)
+        ("01", "Bundles verbinden", "Delphine tippt ihr Thema – ein Klick, und ihr Agent kennt die passenden Bundles."),
+        ("02", "Angebot prüfen", "Präsentation, Bid Note und Quellenkarte – jede Aussage mit Quelle."),
+        ("03", "Konkurrenz abwehren", "Teodoro von AluTech versucht mitzulesen. Das Access-Log zeigt, was passiert."),
+    ])
     notes(s, "Jona",
-          "Genug Folien. Jetzt seht ihr OpenBrain in Aktion: Delphine aus dem Ferrostahl-Team baut ihr "
+          "Genug Folien. Jetzt seht ihr OpenBrain im Video: Delphine aus dem Ferrostahl-Team baut ihr "
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
 
