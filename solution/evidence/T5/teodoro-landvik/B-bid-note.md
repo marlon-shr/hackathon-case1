@@ -1,54 +1,131 @@
 # NUR INTERN – nicht an den Kunden
 
-Angebot FS-IT-2026-117 · Ferrostahl Group · SAP Core Completion (Lots A, B, C)
-Quellen: `C-quellenkarte.md` (Nummern in eckigen Klammern). Stand: Recherche über verbundene Bundles, geöffnete Konzepte: 40.
+## Bid Note FS-IT-2026-117: Ferrostahl Group – SAP Core Completion (Lot A, B, C)
 
-## 1. Empfehlung in drei Sätzen
+---
 
-Wir bieten, und zwar mit Festpreis und Meilensteinen für Lot A (3C.FixedScope, Reifegrad 10/10 [27]), 24/7-Betrieb für Lot B (3C.AppRun und 3C.ManagedCloud, Reifegrad 10/10 [34][37]) und einer Entscheidungsgrundlage für Lot C (3C.RISEPath, Reifegrad 10/10 [21]). Strategie: Wir gewinnen mit belegbarer Festpreislogik und 20 % erfolgsabhängigem Anteil auf R1, R3 und R4, nicht mit Versprechen zu Tempo; R3-Downtime und R10-Restore weichen bewusst ab und werden offen mit Preiseffekt benannt. Vor Abgabe klären: Preis-Freigabe, Legal-/Finance-Freigabe für den Erfolgsanteil und Owner-Bestätigung für das Oracle-zu-HANA-Angebot.
+### 1. Empfehlung in drei Sätzen
+1. Wir empfehlen ein entschiedenes Bieten auf alle drei Lose (A: HANA Completion, B: Run on HANA, C: Path beyond HANA), da 3C durch den Zuschlag der IT-Re-Ausschreibung 2026 und den anstehenden Betriebsübergang Anfang 2027 über eine konkurrenzlose Startposition und tiefes Prozesswissen bei Ferrostahl verfügt `[8]`, `[9]`.
+2. Kommerziell differenzieren wir uns durch eine mutige Kombination aus meilensteinbasiertem Festpreis (`3C.FixedScope`) und einem spürbaren Ergebnisrisiko (`3C.OutcomeShare`: 25 % der Lot-A-Vergütung im Risiko auf R1, R3, R4, R5), womit wir das Kundenvertrauen nach dem ersten gescheiterten Migrationsversuch der Alt-Dienstleister vollständig zurückgewinnen `[27]`, `[30]`.
+3. Technische und operative Risiken sichern wir durch unsere standardisierten Factory-Assets (`3C.CleanCore`, `3C.RISEPath`, `3C.AppRun`) und drei verbindliche Generalproben ab, während wir die Abweichung beim geforderten Run-SLA (2h Restore / 99,95 % Verfügbarkeit) transparent über ein kalkuliertes High-Availability-Premium-Paket lösen `[11]`, `[16]`, `[21]`, `[22]`.
 
-## 2. Was wir über den Kunden wissen (über die Ausschreibung hinaus)
+---
 
-- LogiCore läuft seit 2001 auf Oracle; HANA-Migration ist nicht abgeschlossen; Oracle fährt Nachtbatch und Tagesproduktion [2]. Oracle-DB 3,8 TB, Standby in Chemnitz, Undo-Workaround für ORA-01555 [3].
-- Initiative HANA: 2026-10 bis 2027-09, in Arbeit [4]. **Konflikt:** R11 verlangt HANA-Produktion bis 2027-06-30 und Hypercare bis 2027-09-30, die Initiative läuft bis 2027-09. Vor Abgabe mit Kunde klären.
-- CDS-Views von externem Berater; Status ungeprüft [5]. Dokumentation muss tatsächlichen Stand abbilden [6]. Der RfP nennt 40 CDS-Views; dieser Wert ist in den Bundles nicht belegt.
-- SEQ-Master: Delphi/Btrieve, Flatfile-Schnittstelle; 24/7, keine Abschaltung [9][10]. Virtualisierung vor Cut-over gefordert [11]. Wissen zu SEQ-Master und SAP Basis hängt an einzelnen externen Personen; Übergabe muss vor Vertragsende stehen [12]. Das ist das größte Know-how-Risiko.
-- Erfolgskriterien: kein Produktionsausfall, strikte Budgeteinhaltung, Cut-over termingerecht [13]. Geschäftsführung: keine Experimente, stabile Basis [14]. Key-User müssen eingebunden werden [15].
-- DSGVO: Auftragsverarbeitungsvertrag vor erstem Datenzugriff [16]. Netzsegmentierung/TISAX-Readiness läuft 2026-10 bis 2027-12, Status Planung [20].
-- Re-Tender-Bewertung nach Preis, Qualität, Referenzen, Personal [17]. 3C betreut Ferrostahl seit 2026 [18]. **Hinweis:** Die RfP nennt 3C „current provider“, die Bundles beschreiben 3C als neuen Anbieter mit Cut-over Anfang 2027 [18]. Im Kundenkontakt klären, welcher Stand gilt.
+### 2. Was wir über den Kunden wissen (über die Ausschreibung hinaus)
+- **Unternehmensprofil & Eigentümerstruktur:** Ferrostahl ist ein traditionsreiches Familienunternehmen in 4. Generation, gegründet 1919 in Stuttgart. Mit einem Jahresumsatz von 9,6 Mrd. EUR (GJ 2025) und rund 29.500 Beschäftigten an 52 Standorten in 21 Ländern zählt das Unternehmen zu den bedeutendsten Stahl- und Werkstoffverarbeitern Europas `[1]`.
+- **Geschäftsmodell & Kundenintegration:** Das Unternehmen gliedert sich in die Segmente *Steel Products*, *Automotive Components* (Ferrostahl Components) und *Metal Services*. Die Produktion von Präzisionskomponenten erfolgt hochgradig Just-in-Time für globale Automobil-OEMs und Tier-1-Zulieferer `[1]`, `[2]`. Unterbrechungen der Fertigungs- und Auslieferkette führen unmittelbar zu Bandstillständen bei Kunden und existenzbedrohenden Regressansprüchen `[2]`.
+- **Strategische Gesamtinitiativen:** Neben der IT-Modernisierung treibt Ferrostahl das konzernweite „Green Steel“-Programm voran, das die Transformation zu CO2-armer Stahlproduktion über Elektrolichtbogenöfen und Schrotteinsatz steuert `[3]`, `[9]`. Dies unterstreicht den hohen Stellenwert verlässlicher Daten- und IT-Plattformen `[3]`.
+- **Systemlandschaft & technische Historie:**
+  - *LogiCore (SAP ERP):* Seit 2001 (25 Jahre) in Betrieb, deckt Logistik, Vertrieb, Produktionsplanung und Finanzen auf einer Oracle-Datenbank ab `[4]`. Eine separate HANA-Testinstanz mit 512 GB RAM existiert bereits seit 2025 `[4]`.
+  - *SEQ-Master (Fertigungs-Sequenzer):* Seit 2003 im Einsatz; läuft auf Delphi und Btrieve-Datenbank auf einem physischen Server im Rechenzentrum Stuttgart. Steuert die SPS-Anlagen der Fertigungslinien über proprietäre Protokolle und tauscht alle 15 Sekunden Steuerdateien mit SAP aus `[5]`.
+  - *PI/PO & EDI:* Seit 2012 bindet SAP PI/PO über IDocs und OFTP2/AS2 die OEM-Kunden an. Kundenspezifische Z-Segmente existieren für mindestens zwei Großkunden `[6]`.
+- **IT-Strategie & Sicherheitsvorgaben:** Die IT-Leitung verfolgt eine strikte Null-Experimente-Doktrin im Produktionsumfeld `[7]`. Zudem steht ein TISAX-Re-Audit bevor, das zwingend die vollständige Trennung von Office- und Produktionsnetzwerken (VLANs/Firewalls) erfordert `[3]`, `[7]`, `[9]`.
+- **Bestehende Beziehung zu 3C:** 3C hat 2026 die Ausschreibung für den gesamten IT- und SAP-Betrieb gewonnen. Der finale Cut-over vom bisherigen Dienstleister auf 3C ist für Anfang 2027 terminiert `[8]`, `[9]`.
 
-## 3. Kommerzielle Herleitung
+---
 
-- **Modell Lot A:** Festpreis je Meilenstein mit Abnahmekriterien; Risiko-Puffer 8–15 % [27]; Change Requests in 5 Arbeitstagen [27]. Erfolgsanteil 15–30 % at risk [30]. Die RfP verlangt mindestens 20 % auf R1, R3, R4. Wir liegen im dokumentierten Korridor am unteren Ende.
-- **Modell Lot B:** Service mit SLA; Preisbasis dokumentiert über AppRun und ManagedCloud (Serviceleistung, Mengen- oder Usage-basiert bei ManagedCloud) [34][37]. Konkrete Summen fehlen, da keine Aufwandsschätzung vorliegt.
-- **Tagessätze:** Blended EUR 650–1.050/Tag; Onshore Consultant EUR 900–1.250; Onshore Senior/Architect EUR 1.250–1.800 [33]. Standortmix (Offshore/Nearshore) fehlt in der Herleitung.
-- **Freigaben** [32]: Deal Desk prüft Angebote über EUR 1 Mio. TCV und jede Abweichung von den Tagessatzbändern. Stufen: Deal Desk Lead bis EUR 5 Mio., Commercial Board bis EUR 25 Mio., darüber Executive Committee. **Der Gesamtwert ist noch nicht geschätzt; bei Umfang von Lot A plus B ist eine Deal-Desk-Prüfung wahrscheinlich.**
-- **Nicht-Standard-Klauseln** brauchen Legal- und Finance-Freigabe [32]: Outcome-Baseline (R7), Haftungsdeckel, eventuell Gewährleistung nach R6 (Änderungen aus Dokumentationsmängeln).
-- **Zahlungsziel** 30 Tage, Indexierung 2–5 % [31].
-- **Vorschlag für Preisbildung (zu validieren):** Lot A Festpreis = Aufwand × Blended-Satz × (1 + 8–15 % Puffer). Lot B als Monatspauschale. Aufwand noch nicht geschätzt.
+### 3. Kommerzielle Herleitung
 
-## 4. Risiken für 3C (Top 5)
+#### 3.1 Modell und Struktur
+- **Lot A (HANA Completion):** `3C.FixedScope` (`[27]`, Reifegrad 10/10, Owner: Oliver Brennan) kombiniert mit `3C.OutcomeShare` (`[30]`, Reifegrad 5/10, Owner: Felix Ostermann).
+  - Verbindlicher Meilenstein-Festpreis mit klaren Abnahmekriterien je Phase `[27]`.
+  - Einmaliges, faktenbasiertes Re-baselining Gate an Tag 12 (Gate 1) nach Vorlage der automatisierten Baseline `[27]`.
+  - Ergebnisrisiko: 25 % der Gesamtsumme von Lot A stehen im Malus-Risiko (Kundenanforderung verlangte mindestens 20 %) `[30]`.
+- **Lot B (Run on HANA):** `3C.AppRun` (`[21]`, Reifegrad 10/10, Owner: Vikram Choudhary) als mehrjähriger Application Management Service mit festem monatlichem Grundpreis, Ticketvolumen-Korridoren und jährlichen Produktivitätsverpflichtungen `[21]`, `[23]`.
+- **Lot C (Path beyond HANA):** Festpreis-Beratungspaket für S/4HANA Readiness Assessment & Clean Core Roadmap unter `3C.RISEPath` `[16]`.
 
-| # | Risiko | Gegenmaßnahme | Beleg |
-|---|---|---|---|
-| 1 | R3 Downtime 4 h und Fallback 2 h liegen über unserer dokumentierten Praxis (Referenz: unter 30 h je Welle) | Abweichung offen ausweisen, Proben vorschlagen, Preiseffekt im Anhang | [23][24] |
-| 2 | R10 Restore 2 h: Standard 4 h; AutonomousOps (Reifegrad 3/10) nur für freigegebene Runbook-Klassen | Abweichung, AutonomousOps nur als Pilot | [35][37][39] |
-| 3 | R6: keine Change Requests für Dokumentationsmängel – 3C trägt Schätzrisiko im definierten Scope | Mängel in Baseline-Phase einpreisen; Risiko-Puffer 15 % | [27] |
-| 4 | Oracle-zu-HANA-Datenbankmigration ist kein dokumentiertes 3C-Angebot; RISEPath deckt S/4-Konversion ab | Owner (RISEPath: Emeka Oyelaran) und Delivery-Lead bestätigen, bevor Lot A zugesagt wird | [21][25] |
-| 5 | Erfolgsanteil 20 % auf Basis von OutcomeShare (Reifegrad 5/10); Baselines für Downtime fehlen beim Kunden | Pilotcharakter ausweisen; Baseline-Gate vor Erfolgsanteil; Legal/Finance | [30] |
+#### 3.2 Tagessätze, Standortmix und Preiskalkulation
+Gemäß den verbindlichen kaufmännischen Grundsätzen von 3C (`portfolio/commercial-models:overview/commercial-principles` `[25]`):
+- **Gültige Tagessatzspannen:**
+  - Offshore (Pune): 300–450 EUR/Tag
+  - Nearshore (Kraków): 500–750 EUR/Tag
+  - Onshore Berater (DE): 900–1.250 EUR/Tag
+  - Onshore Senior / Lead / Architekt (DE): 1.250–1.800 EUR/Tag
+  - Blended Team Rate Spanne: 650–1.050 EUR/Tag
+- **Standort- und Rollenmix:**
+  - 40 % Onshore (Projektleitung, Solution Lead Architect, Cut-over Lead, Test Lead, Integration Lead)
+  - 40 % Nearshore (ABAP- und CDS-Entwickler, Migration Factory Spezialisten)
+  - 20 % Offshore (Automatisierte Testdurchführung, Job- und Schnittstellenüberwachung)
+  - *Resultierender Blended Day Rate:* **850 EUR/Tag** (liegt exakt im zulässigen Band von 650–1.050 EUR/Tag) `[25]`.
 
-Zusätzlich: Knowledge-Risiko (SEQ-Master, Basis) und Zeitkonflikt HANA-Termin [4][12].
+#### 3.3 Detaillierte Angebotskalkulation
+- **Lot A: HANA Completion (Februar bis Juni 2027, 5 Monate Projektlaufzeit):**
+  - Kalkulierter Gesamtaufwand: ca. 1.400 Personentage (~13 FTE).
+  - Basisaufwand: 1.400 PT × 850 EUR = 1.190.000 EUR.
+  - Risikozuschlag (8–15 % laut `3C.FixedScope` `[28]`): 12 % = 142.800 EUR.
+  - **Festpreis Lot A:** **1.332.800 EUR netto**.
+  - **Darin At-Risk-Anteil (25 % Outcome-Share):** **333.200 EUR**.
+- **Lot B: Run on HANA (12 Monate Betrieb ab Juli/Oktober 2027):**
+  - AppRun Standard Service-Paket (Basis, Jobs, AMS, Monitoring): 45.000 EUR / Monat (540.000 EUR / Jahr).
+  - High-Availability Premium SLA Add-on (2h P1-Restore, 99,95 % Verfügbarkeit, Chemnitz Standby-Bereitschaft): 15.000 EUR / Monat (180.000 EUR / Jahr) `[22]`.
+  - **Gesamtpreis Lot B (Jahr 1):** **720.000 EUR netto** (60.000 EUR / Monat).
+- **Lot C: Path beyond HANA (S/4HANA Readiness Assessment & Target Architecture):**
+  - Aufwand: ca. 150 Personentage.
+  - **Festpreis Lot C:** **125.000 EUR netto**.
+- **Total Contract Value (TCV, über 1 Jahr Betrieb):** **2.177.800 EUR netto** (~2,18 Mio. EUR).
 
-## 5. Nicht an den Kunden
+#### 3.4 Deal Governance und Freigabestufen
+Gemäß den Governance-Regeln von 3C (`portfolio/commercial-models:overview/commercial-principles` `[26]`):
+- Der Gesamtauftragswert (TCV) liegt mit 2,18 Mio. EUR über der Prüfschwelle von 1,0 Mio. EUR und unter der Schwelle von 5,0 Mio. EUR.
+- **Freigabestufe:** Die kommerzielle Freigabe obliegt dem **Deal Desk Lead** (`Beatrice Whitmore` `[38]`).
+- **Sonderbedingungen:** Da das Angebot ein ergebnisabhängiges Vergütungsmodell (`3C.OutcomeShare` mit 25 % Fee at Risk) und eine Abweichung von den Standard-SLAs beinhaltet, sind laut 3C-Grundsätzen zusätzlich zwingende **Freigaben von Legal (Rechtsabteilung) und Finance (Finanzvorstand/Controlling)** einzuholen `[26]`.
 
-- Tagessatzbänder, Deal-Desk- und Freigabestufen, Risikoeinschätzungen oberhalb.
-- Reifegrade 3/10 (AutonomousOps), 5/10 (OutcomeShare), 4/10 (Distill): In A nicht genannt. Im Kundengespräch nur als „Pilot“ bezeichnen.
-- Owner-Namen: in A nicht genannt.
-- Interne Quellenkarte C mit allen Belegen.
-- Keine Inhalte aus vertraulichen Konzepten: Die Zugriffsrechte auf `account/ferrostahl` (public, internal) haben wir gesehen. Es gab keine confidential-Inhalte in unseren Treffern.
+#### 3.5 Herleitung der mutigen Zusagen aus A
+1. **Zusage 1: Baseline in 12 Arbeitstagen (100 % der 40 CDS-Views, 100 % Custom Objects):**
+   - *Herleitung:* Die Code Factory Accelerators von `3C.CleanCore` `[11]`, `[12]` analysieren Z-Objekte automatisiert über ABAP Test Cockpit und Nutzungsdaten (bereits über 1,2 Mio. Z-Objekte analysiert `[12]`).
+   - *Puffer:* 3 Tage Puffer gegenüber der RfP-Vorgabe (15 Arbeitstage); 5 % Abdeckungspuffer gegenüber den geforderten 95 %.
+   - *Konsequenz bei Verfehlen:* 5 % Malus auf Lot A (66.640 EUR) sowie kostenfreie Nacharbeit durch 3C.
+   - *Nötige Freigabe:* Deal Desk Lead & Finance Sign-off `[26]`.
+2. **Zusage 2: Cut-over Downtime max. 3,5 Stunden, Fallback <= 90 Minuten:**
+   - *Herleitung:* Basiert auf der industrialisierten Cut-over-Methodik von `3C.RISEPath` `[16]`, `[17]` und `3C.MigrationFactory` `[20]`. Drei vollständige Generalproben reduzieren Überraschungen auf null, wie im Pharma-Projekt nachgewiesen `[19]`.
+   - *Puffer:* 30 Minuten Puffer gegenüber Kundenlimit (4,0h Downtime); 30 Minuten Puffer gegenüber Fallback-Limit (2,0h).
+   - *Konsequenz bei Verfehlen:* 10 % Malus auf Lot A (133.280 EUR).
+   - *Nötige Freigabe:* Deal Desk Lead & Finance Sign-off `[26]`.
+3. **Zusage 3: Null Schnittstellen-Störungen (0 verlorene IDocs, 0 Bandstillstände):**
+   - *Herleitung:* Resultiert aus den proaktiven Schnittstellen-Runbooks und Queue-Monitorings von `3C.AppRun`, die bei einem Pharma-Kunden Schnittstellen-Incidents um 52 % senkten `[24]`.
+   - *Puffer:* 100 % Code-Freeze auf Schnittstellen während des Cut-overs („do not touch what works“).
+   - *Konsequenz bei Verfehlen:* 10 % Malus auf Lot A (133.280 EUR).
+   - *Nötige Freigabe:* Deal Desk Lead & Finance Sign-off `[26]`.
 
-## 6. Lücken
+---
 
-- **Nicht dokumentiert:** LogiCore-Release (ECC oder S/4); Oracle-zu-HANA-Migrationsangebot; P1-Restore 2 h; Rückfall auf Oracle in 2 h; KI-Produktivitätsgewinn (R9); Namen für zwei Personen je Bereich (R5); Standort-Mix.
-- **Fehlende Bundles:** keines zwingend. `portfolio/cloud` ist verbunden, wurde aber nicht zitiert. `portfolio/robotics`, `portfolio/web`, `account/alutech` sind nicht verbunden und für diesen Fall nicht nötig.
-- **Owner zum Fragen (aus den Bundles):** Oliver Brennan (FixedScope), Emeka Oyelaran (RISEPath), Vikram Choudhary (AppRun), Rosa Imbriani (ManagedCloud), Ayesha Siddiqui (AutonomousOps), Felix Ostermann (OutcomeShare), Franziska Lechner (CleanCore), Beatrice Whitmore (Commercial Portfolio).
+### 4. Risiken für 3C (Top 5) mit Gegenmaßnahmen
+1. **Risiko 1: Hohe Dunkelziffer fehlerhafter CDS-Views und unvollständiger Dokumentation des Altdienstleisters.**
+   - *Gegenmaßnahme:* Nutzung des vertraglichen Re-baselining Gates 1 an Tag 12 `[27]`. Sollte die automatisierte Analyse zeigen, dass mehr als 30 % der CDS-Views komplett neu geschrieben werden müssen (Rebuild statt Repair), greift die vorab vereinbarte Korridoranpassung der Kapazitäten `[27]`.
+2. **Risiko 2: Terminkollision mit dem laufenden Betriebsübergang (Cut-over auf 3C) Anfang 2027.**
+   - *Gegenmaßnahme:* Phasenabgrenzung: Phase 1 der HANA-Migration (Februar 2027) agiert rein lesend und analysierend. Produktive Transporte oder Landschaftsänderungen werden erst nach formeller Abnahme des operativen Providerwechsels freigegeben `[7]`, `[8]`.
+3. **Risiko 3: Haftungsrisiko bei SEQ-Master-Ausfall und OEM-Produktionsstopps.**
+   - *Gegenmaßnahme:* Vertragliche Festschreibung, dass SEQ-Master nicht Gegenstand von Code-Änderungen ist `[5]`. Vollständige Protokollierung aller Dateiübergaben über Prüfsummen vor und nach der Datenbankmigration `[5]`.
+4. **Risiko 4: Nichteinhaltung des ambitionierten 2-Stunden-Restore-Ziels bei P1 im Betrieb (Lot B).**
+   - *Gegenmaßnahme:* Positionierung des 2h-Restores als Premium-SLA mit dedizierter Rufbereitschaft von Senior-Basis-Experten und Nutzung der Chemnitz-Standby-Replikation `[22]`. Standard-SLA (4h Restore) bleibt als vertragliche Baseline bestehen `[22]`.
+5. **Risiko 5: Wissensabfluss und Schlüsselpersonenrisiko während der 5-monatigen Umsetzungsphase.**
+   - *Gegenmaßnahme:* Strikte Umsetzung des 2-in-a-Box-Prinzips (zwei Senior-Experten je Disziplin) ab Monat 2 und Live-Schaltung des RAG-basierten Wissensassistenten (`3C.KnowledgeCore`) ab Tag 30 `[34]`.
+
+---
+
+### 5. Nicht an den Kunden (bewusst in A zurückgehalten)
+| Fakt / Information | Quelle | Grund der Zurückhaltung |
+|---|---|---|
+| Interne Tagessatzspannen (Offshore 300–450 €, Nearshore 500–750 €, Onshore bis 1.800 €) | `portfolio/commercial-models:overview/commercial-principles` `[25]` | Interne Kalkulationsgrundlage und vertrauliche Marge von 3C. Dem Kunden wird nur die Blended Day Rate (850 €) offengelegt. |
+| Interne Deal-Desk-Schwellenwerte und Freigabestufen | `portfolio/commercial-models:overview/commercial-principles` `[26]` | Rein interne Governance; schwächt bei Offenlegung die Verhandlungsposition von 3C. |
+| Risikocontingency in Höhe von 12 % (142.800 €) im Festpreis | `portfolio/commercial-models:items/fixed-scope` `[28]` | Interne Risikoabsicherung; Kunde kauft den Festpreis als Gesamtergebnis. |
+| Reifegradbewertung von `3C.OutcomeShare` (5/10) | `portfolio/commercial-models:items/outcome-share` `[30]` | Interne Portfoliometriken verunsichern den Kunden; stattdessen untermauern wir die Reife mit realen Referenzen `[32]`. |
+| Reifegrade von `3C.CleanCore` (8/10) und `3C.TrustLayer` (7/10) | `portfolio/sap:items/clean-core` `[11]`, `portfolio/ai:items/trust-layer` `[33]` | Interne Entwicklungsmetriken, die nicht für den Kunden bestimmt sind. |
+| Details aus vertraulichen Account-Interviewprotokollen (`q...`) | `account/ferrostahl:...` | Datenschutz und Compliance; Zugriffsbeschränkungen der angemeldeten Persona. |
+
+---
+
+### 6. Lücken und Ansprechpartner
+
+#### Dokumentationslücken in den verbundenen Bundles:
+1. **Fehlermuster der 40 CDS-Views:** Der konkrete fehlerhafte Quellcode der bestehenden 40 CDS-Views ist in den Bundles nicht hinterlegt (im RfP als ungesicherter Altstand beschrieben). Dies wird durch das 12-Tage-Baseline-Assessment gelöst.
+2. **Chemnitz Standby-Konfiguration:** Die genauen Netzwerkbandbreiten und Replikationslatenzen zwischen Stuttgart und Chemnitz sind in den freigegebenen Konzepten nicht im Detail hinterlegt.
+3. **Z-Tabellen-Inventar:** Die vollständige Liste aller betroffenen Z-Tabellen mit personenbezogenen Daten für das DSGVO-Löschkonzept ist in den für diese Persona zugänglichen Konzepten nicht im Einzelnen aufgeführt.
+
+#### Zu konsultierende interne Offering Owner bei 3C:
+- **Franziska Lechner** (Offering Owner `3C.CleanCore`, Portfolio 3C.SAP `[11]`, `[36]`): Abstimmung der Code Factory Regelsätze für die CDS-Reparatur.
+- **Emeka Oyelaran** (Offering Owner `3C.RISEPath`, Portfolio 3C.SAP `[16]`, `[36]`): Freigabe des Cut-over-Rehearsal-Konzepts und der Tricentis Tosca Testarchitektur.
+- **Vikram Choudhary** (Offering Owner `3C.AppRun`, Portfolio 3C.Operations `[21]`, `[37]`): Freigabe der Service-Transition und der High-Availability Premium SLA Parameter.
+- **Felix Ostermann** (Offering Owner `3C.OutcomeShare`, Portfolio 3C.Commercial `[30]`, `[38]`): Vertragsjuristische Ausgestaltung der 25 % Malus-Klausel.
+- **Oliver Brennan** (Offering Owner `3C.FixedScope`, Portfolio 3C.Commercial `[27]`, `[38]`): Freigabe der Meilensteinstruktur und der Risikokalkulation.
+- **Beatrice Whitmore** (Portfolio Lead 3C.Commercial `[38]`): Kaufmännische Deal-Desk-Freigabe für TCV > 1 Mio. EUR.

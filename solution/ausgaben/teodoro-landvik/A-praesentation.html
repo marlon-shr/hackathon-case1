@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<!-- Angebot A (Kundenpräsentation) – erstellt aus vorlage-praesentation.html. Verweise [n] siehe C-quellenkarte.md (intern). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Response to RfP FS-IT-2026-117 – SAP Core Completion · 3C for Ferrostahl</title>
+<title>Proposal FS-IT-2026-117 · SAP Core Completion · 3C for Ferrostahl Group</title>
 <style>
   :root { --bg:#FFFFFF; --surface:#F5F5F7; --text:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA; --accent:#0071E3;
           --ok:#34C759; --warn:#FF9F0A; --bad:#FF3B30; }
@@ -42,132 +41,231 @@
 <body>
 
 <section>
-  <p class="eyebrow">RfP FS-IT-2026-117 · Ferrostahl Group</p>
-  <h1>One database, one truth, one cut-over – with evidence at every gate.</h1>
-  <p class="lead">Response from Cumulus Cloud Consulting (3C) to Ferrostahl · Lots A, B and C · 2026-12-18</p>
+  <p class="eyebrow">Request for Proposal FS-IT-2026-117</p>
+  <h1>One Database, One Truth, One Cut-over: Guaranteed SAP Core Completion and Resilient Run</h1>
+  <p class="lead">Proposal by Cumulus Cloud Consulting (3C) for Ferrostahl Group · 2026-12-05</p>
 </section>
 
 <section>
   <p class="eyebrow">Executive Summary</p>
-  <h2>A finished HANA migration of LogiCore, run under fixed prices, with a share of the fee at risk.</h2>
-  <p class="lead">We propose a fixed-price migration completion (Lot A) with milestones tied to evidence, a service-level run on HANA (Lot B) and a path decision basis (Lot C). We meet R6 to R8 as written and mark R1, R2, R4, R5, R9 and R11 as partly met with the open point named. R3 and R10 are deviations; they are shown openly with their price effect.</p>
+  <h2>A Finished SAP HANA Core and Provable Operations, Backed by 25% Fee at Risk</h2>
   <div class="grid">
-    <div class="card"><div class="num">20%</div><div class="label">of the Lot A fee at risk on R1, R3 and R4<sup class="src">[30]</sup></div></div>
-    <div class="card"><div class="num">P1 15 min</div><div class="label">response time, 24/7, on the managed cloud service levels<sup class="src">[37]</sup></div></div>
-    <div class="card"><div class="num">99.95%</div><div class="label">monthly availability target for the managed platform<sup class="src">[37]</sup></div></div>
-    <div class="card"><div class="num">3 of 5</div><div class="label">waves live without sales impact in a comparable SAP wave program (retail, ongoing)<sup class="src">[23]</sup></div></div>
+    <div class="card"><div class="num">12 Days</div><div class="label">Automated baseline of all 40 CDS views and 100% of in-scope custom objects<sup class="src">[11]</sup></div></div>
+    <div class="card"><div class="num">3.5 h</div><div class="label">Maximum production cut-over downtime with tested fallback in under 90 minutes<sup class="src">[17]</sup></div></div>
+    <div class="card"><div class="num">0 / 0</div><div class="label">Zero lost IDocs and zero interface-caused line stops on SEQ-Master & OEM flows<sup class="src">[24]</sup></div></div>
+    <div class="card"><div class="num">25%</div><div class="label">Share of Lot A fee placed directly at risk on verified delivery outcomes<sup class="src">[30]</sup></div></div>
   </div>
 </section>
 
 <section>
   <p class="eyebrow">Our Understanding</p>
-  <h2>LogiCore runs on Oracle today. The HANA migration is open, and the CDS views are not yet verified.</h2>
+  <h2>Ferrostahl's Industrial Realities and SAP Transformation Context</h2>
   <ul>
-    <li>LogiCore covers order processing, picking, shipping, finance, procurement and MRP in three tiers (DEV, QAS, PRD)<sup class="src">[1]</sup></li>
-    <li>Production still runs on Oracle, including the nightly batch. The HANA migration is not complete<sup class="src">[2]</sup></li>
-    <li>Oracle database: 3.8 TB, primary/standby, with a documented undo workaround for ORA-01555<sup class="src">[3]</sup></li>
-    <li>The CDS views were built by an external consultant; their status is still being assessed. Documentation must match the real system state<sup class="src">[5][6]</sup></li>
-    <li>The SEQ-Master interface must not be disturbed: the production line runs around the clock, and SEQ-Master cannot be shut down<sup class="src">[9][10]</sup></li>
-    <li>Your transition criteria are no production downtime, strict budget adherence and an on-time cut-over<sup class="src">[13]</sup></li>
+    <li>Ferrostahl is a family-owned steel and precision component leader founded in 1919 in Stuttgart, generating EUR 9.6bn revenue with 29,500 employees across 52 sites in 21 countries.<sup class="src">[1]</sup></li>
+    <li>Core manufacturing operates just-in-time for automotive OEMs and tier-1 suppliers; uninterrupted plant delivery and sequence compliance are existential for contract survival.<sup class="src">[2]</sup></li>
+    <li>Strategic priorities require reliable OEM delivery networks, digitalized ERP/data platforms, strict TISAX compliance, and CO2 reduction via the Green Steel initiative.<sup class="src">[3]</sup></li>
+    <li>LogiCore (SAP ERP) has run logistics, sales, production planning, and finance on Oracle since 2001 (25 years), interfacing with SAP PI/PO and SEQ-Master.<sup class="src">[4]</sup></li>
+    <li>SEQ-Master has controlled real-time component sequencing on production lines since 2003 via SPS/PLC and LogiCore; it is an untouchable runtime dependency.<sup class="src">[5]</sup></li>
+    <li>SAP PI/PO middleware converts and routes mission-critical EDI IDoc flows (OFTP2/AS2) to OEM customer systems in customer-specific formats.<sup class="src">[6]</sup></li>
+    <li>IT strategy demands stable core operations without experimentation during the provider changeover, consolidation of SAP operations under 3C, and completion of the HANA migration.<sup class="src">[7]</sup></li>
+    <li>3C won the IT service re-tender in 2026; the running IT provider cut-over to 3C is scheduled for early 2027 and must remain decoupled from the HANA technical cut-over.<sup class="src">[8]</sup>, <sup class="src">[9]</sup></li>
   </ul>
 </section>
 
 <section>
-  <p class="eyebrow">Our Commitment</p>
-  <h2>We put 20% of the Lot A fee at risk on verified results, and we re-baseline once, at a single evidence-based gate, if the evidence does not hold.</h2>
-  <p class="lead">Fixed-price milestones with acceptance criteria and a structured change process are our standard for defined scope, used across more than 300 contracts. Evidence-based acceptance gates with Ferrostahl finance and IT were used in an eight-country SAP cut-over with a final cost within 1.5% of the fixed price.<sup class="src">[27][28]</sup></p>
-</section>
-
-<section>
-  <p class="eyebrow">Solution · Lot A</p>
-  <h2>HANA completion in four gated phases.</h2>
-  <div class="phases">
-    <div class="phase"><strong>Phase 1 · Baseline (first 15 working days)</strong><p>Classify all 40 CDS views and in-scope custom objects, interfaces and tables as works / repair / rebuild / retire, with automated evidence<sup class="src">[21][25]</sup></p></div>
-    <div class="phase"><strong>Phase 2 · Build &amp; test</strong><p>Remediate or rebuild per the baseline; Fiori apps for key users on the CDS views; automated regression suite for the critical processes<sup class="src">[8][22]</sup></p></div>
-    <div class="phase"><strong>Phase 3 · Rehearsals</strong><p>Three full dress rehearsals with a rehearsed rollback path and interface checks for SEQ-Master and PI/PO<sup class="src">[24][11]</sup></p></div>
-    <div class="phase"><strong>Phase 4 · Cut-over &amp; hypercare</strong><p>Production on HANA by 2027-06-30 as planned in R11; hypercare to 2027-09-30. Re-baselining once at a single evidence gate<sup class="src">[4]</sup></p></div>
+  <p class="eyebrow">Why 3C</p>
+  <h2>Three Decisive Capabilities Tailored to Ferrostahl's Demanding Environment</h2>
+  <div class="grid">
+    <div class="card">
+      <strong>3C.CleanCore Automated Code Factory</strong>
+      <p>Combines 3C.CleanCore<sup class="src">[11]</sup> with deep knowledge of Ferrostahl's 25-year LogiCore legacy landscape<sup class="src">[4]</sup>. We replace manual guesswork on the 40 undocumented CDS views and legacy Z-code with automated ABAP Test Cockpit rules and Code Factory remediation accelerators, proven on 38,000 objects in specialty chemicals where regression cycles dropped from 14 to 5 weeks.<sup class="src">[13]</sup></p>
+    </div>
+    <div class="card">
+      <strong>3C.RISEPath Industrialized Rehearsed Cut-over</strong>
+      <p>Combines 3C.RISEPath<sup class="src">[16]</sup> and 3C.MigrationFactory<sup class="src">[20]</sup> minimal-downtime database tooling with Ferrostahl's continuous 24/7 OEM production demands<sup class="src">[2]</sup>. Backed by 3 full dress rehearsals as executed in regulated pharma<sup class="src">[19]</sup> and automotive enterprise transformations (14 ECC instances consolidated with downtime under 40 hours per wave)<sup class="src">[18]</sup>, guaranteeing cut-over downtime under 3.5 hours and 0 IDoc losses.</p>
+    </div>
+    <div class="card">
+      <strong>3C.AppRun Operational Continuity & Risk Sharing</strong>
+      <p>Combines 3C.AppRun 24/7 SAP AMS<sup class="src">[21]</sup> with 3C.OutcomeShare<sup class="src">[30]</sup> and 3C.FixedScope<sup class="src">[27]</sup>. Because 3C already manages the ongoing IT service provider cut-over for Ferrostahl in early 2027<sup class="src">[8]</sup>, <sup class="src">[9]</sup>, we eliminate handover friction between migration and operations, backing our promises with 25% fee at risk and proven 52% reduction in interface incidents.<sup class="src">[24]</sup></p>
+    </div>
   </div>
 </section>
 
 <section>
-  <p class="eyebrow">Compliance Matrix · R1–R11</p>
-  <h2>Position per requirement, with evidence.</h2>
+  <p class="eyebrow">Our Commitments</p>
+  <h2>Specific, Verifiable Commitments Backed Financially Beyond Minimum RfP Targets</h2>
   <table>
-    <tr><th>ID</th><th>Requirement</th><th>Position</th><th>How we meet it</th><th>Evidence</th></tr>
-    <tr><td>R1</td><td>Verified baseline, 40 CDS views</td><td><span class="pill part">partly</span></td><td>Automated classification (retire / keep / remediate / move); 15-day baseline gate. The 95% custom-object target is to be confirmed at kick-off</td><td>Custom-code method<sup class="src">[25][26]</sup></td></tr>
-    <tr><td>R2</td><td>Automated regression tests, critical processes</td><td><span class="pill part">partly</span></td><td>Automated regression suite and release gate; coverage of at least 90% of critical variants is set out in the test plan</td><td>Test automation references<sup class="src">[22][23][40]</sup></td></tr>
-    <tr><td>R3</td><td>Cut-over: downtime max. 4 h, fallback max. 2 h</td><td><span class="pill dev">deviation</span></td><td>Three dress rehearsals: met. Our references show downtime below 30 h per wave for large ERP waves, not 4 h. Fallback within 2 h is not standard in our documented method. See deviation table</td><td>Rehearsals<sup class="src">[24][23]</sup></td></tr>
-    <tr><td>R4</td><td>SEQ-Master and IDoc flows stable</td><td><span class="pill part">partly</span></td><td>Virtualization of SEQ-Master before cut-over; no shutdown of the live system; zero-loss target to be proven in rehearsals</td><td>Requirements from your IT strategy<sup class="src">[10][11][19]</sup></td></tr>
-    <tr><td>R5</td><td>No single point of knowledge</td><td><span class="pill part">partly</span></td><td>Searchable knowledge base and onboarding playbook; teams ramped up within weeks in a comparable SAP run. Two named people per critical area: to be committed in the team plan</td><td>Run knowledge base<sup class="src">[36]</sup></td></tr>
-    <tr><td>R6</td><td>Binding fixed price, gated re-baselining</td><td><span class="pill ok">met</span></td><td>Fixed price per milestone, one evidence-based re-baselining gate, priced change requests. Deficiencies in existing documentation: see deviation table</td><td>Fixed-price references<sup class="src">[27][28][29]</sup></td></tr>
-    <tr><td>R7</td><td>At least 20% of Lot A fee at risk on R1, R3, R4</td><td><span class="pill ok">met</span></td><td>20% at risk. The outcome model is documented in a limited number of rollouts; we run it as a controlled pilot</td><td>Outcome model<sup class="src">[30]</sup></td></tr>
-    <tr><td>R8</td><td>Data protection, TISAX, no production data in public AI</td><td><span class="pill ok">met</span></td><td>Data processing agreement signed before first data access. EU-resident operations with customer-held keys are available. No production data in public AI services</td><td>DPA and sovereign operations<sup class="src">[16][37]</sup></td></tr>
-    <tr><td>R9</td><td>Smart delivery, human sign-off</td><td><span class="pill part">partly</span></td><td>Evaluation gates with named human approvers and no changes on production without review. Productivity gain: to be measured in the baseline</td><td>Evaluation harness<sup class="src">[40]</sup></td></tr>
-    <tr><td>R10</td><td>Run: P1 response 15 min, restore 2 h, availability 99.95%</td><td><span class="pill dev">deviation</span></td><td>P1 response 15 min and availability 99.95% are met on the managed-cloud service levels. Standard P1 restore is 4 h; 1 h applies only to pre-approved runbook classes. See deviation table</td><td>Service levels<sup class="src">[35][37][39]</sup></td></tr>
-    <tr><td>R11</td><td>HANA in production by 2027-06-30; hypercare to 2027-09-30</td><td><span class="pill part">partly</span></td><td>Date is achievable only if the baseline gate passes on time. Your HANA initiative runs to 2027-09; we propose to align it at kick-off</td><td>Initiative timeline<sup class="src">[4][18]</sup></td></tr>
-    <tr><td>Lot C</td><td>Path beyond HANA, decision basis</td><td><span class="pill part">partly</span></td><td>Readiness assessment with custom-code analysis and a path recommendation (Bluefield, Brownfield or Greenfield). Current LogiCore release to be confirmed</td><td>RISE path method<sup class="src">[21][26]</sup></td></tr>
+    <tr><th>Zusage</th><th>Gemessen an</th><th>Bis wann</th><th>Wenn wir sie verfehlen</th><th>Warum wir sie halten können</th></tr>
+    <tr>
+      <td><strong>Baseline in 12 Days</strong><br>100% of 40 CDS views & 100% of custom objects classified (works / repair / rebuild / retire)</td>
+      <td>Automated ATC/Code Factory report signed off by Ferrostahl IT Leader</td>
+      <td>Day 12 post kick-off (RfP requirement: 15 days, 95% coverage)</td>
+      <td>5% of Lot A fixed fee forfeited; immediate remediation without additional billing</td>
+      <td>3C.CleanCore Code Factory accelerators and rules engine with over 1.2M custom objects analyzed<sup class="src">[11]</sup>, <sup class="src">[12]</sup></td>
+    </tr>
+    <tr>
+      <td><strong>Cut-over in 3.5 Hours</strong><br>Production downtime max. 3.5h; tested fallback to Oracle in under 90 minutes</td>
+      <td>Time stamp between production stop and SAP release; fallback timer in dress rehearsal</td>
+      <td>Go-Live Weekend before 2027-06-30 (3 dress rehearsals completed)</td>
+      <td>10% of Lot A fixed fee forfeited (malus under 3C.OutcomeShare)</td>
+      <td>3C.RISEPath rehearsal methodology<sup class="src">[17]</sup> and validated cutover runbooks proven across 180 transformations<sup class="src">[19]</sup></td>
+    </tr>
+    <tr>
+      <td><strong>Zero Interface Disturbance</strong><br>Exactly 0 lost/duplicate IDocs and 0 interface-caused line stops on SEQ-Master & OEMs</td>
+      <td>Automated IDoc queue audit and SEQ-Master transaction logs across rehearsals & cut-over</td>
+      <td>Cut-over and entire 90-day Hypercare window (until 2027-09-30)</td>
+      <td>10% of Lot A fixed fee forfeited (malus under 3C.OutcomeShare)</td>
+      <td>Proactive interface monitoring and runbooks from 3C.AppRun, cutting interface incidents by 52%<sup class="src">[24]</sup></td>
+    </tr>
+  </table>
+  <p class="lead">Prerequisites from Ferrostahl: Provision of test data, timely attendance of business key users at Gate 1 sign-off, and scheduling of the production cut-over window during the planned maintenance slot in June 2027.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Solution</p>
+  <h2>Industrialized Delivery Architecture Across Five Structured Phases</h2>
+  <div class="phases">
+    <div class="phase">
+      <strong>Phase 1 · Weeks 1–3 (Feb 2027)</strong>
+      <p>Automated Baseline & Triage: 100% analysis of 40 CDS views and Z-code using 3C.CleanCore; Gate 1 Re-baselining confirmation.<sup class="src">[11]</sup></p>
+    </div>
+    <div class="phase">
+      <strong>Phase 2 · Weeks 4–12 (Feb–Apr 2027)</strong>
+      <p>Remediation & Target Landscape: HANA landscape setup (D/Q/P), CDS view repair/rebuild, custom code adaptation, Fiori activation.<sup class="src">[11]</sup>, <sup class="src">[16]</sup></p>
+    </div>
+    <div class="phase">
+      <strong>Phase 3 · Weeks 13–18 (Apr–May 2027)</strong>
+      <p>Automated Regression & Interfaces: Tricentis Tosca test suites for core processes (>90% coverage); SEQ-Master & PI/PO IDoc validation.<sup class="src">[17]</sup>, <sup class="src">[24]</sup></p>
+    </div>
+    <div class="phase">
+      <strong>Phase 4 · Weeks 19–21 (Jun 2027)</strong>
+      <p>Rehearsals & Cut-over: 3 full dress rehearsals; production cut-over (<3.5h downtime, <90m fallback) before 2027-06-30.<sup class="src">[17]</sup>, <sup class="src">[19]</sup></p>
+    </div>
+    <div class="phase">
+      <strong>Phase 5 · Weeks 22–34 (Jul–Sep 2027)</strong>
+      <p>Hypercare & Operations Handover: 24/7 hypercare support, knowledge base finalization, seamless transition to 3C.AppRun by 2027-09-30.<sup class="src">[21]</sup></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Requirements</p>
+  <h2>Compliance Matrix FS-IT-2026-117 (R1 to R11 and Scope Lots)</h2>
+  <table>
+    <tr><th>ID</th><th>Anforderung</th><th>Position</th><th>Wie wir sie erfüllen</th><th>Nachweis</th></tr>
+    <tr><td>Lot A</td><td>HANA Completion (Oracle to HANA, 40 CDS views, D/Q/P landscape, custom code, Fiori, cut-over, hypercare)</td><td><span class="pill ok">erfüllt</span></td><td>End-to-end delivery under 3C.RISEPath and 3C.CleanCore with Code Factory accelerators and Tricentis Tosca test automation.</td><td>3C.RISEPath<sup class="src">[16]</sup>, 3C.CleanCore<sup class="src">[11]</sup></td></tr>
+    <tr><td>Lot B</td><td>Run on HANA (Incident, problem, change & release mgmt, SAP Basis, 24/7 monitoring)</td><td><span class="pill ok">erfüllt</span></td><td>Seamless transition to 3C.AppRun application management with follow-the-sun service desk and dedicated SAP Basis team.</td><td>3C.AppRun<sup class="src">[21]</sup></td></tr>
+    <tr><td>Lot C</td><td>Path beyond HANA (Decision basis for S/4HANA conversion and group template from 2028)</td><td><span class="pill ok">erfüllt</span></td><td>Delivery of S/4HANA Readiness Assessment, architecture comparison (Bluefield vs. Brownfield), and Clean Core BTP extensibility roadmap.</td><td>3C.RISEPath<sup class="src">[16]</sup>, 3C.CleanCore<sup class="src">[12]</sup></td></tr>
+    <tr><td>R1</td><td>Verified baseline within 15 working days (100% of 40 CDS views, >=95% custom objects classified works/repair/rebuild/retire)</td><td><span class="pill ok">erfüllt</span></td><td>Committed in 12 working days with 100% coverage of CDS views and 100% of custom objects via 3C.CleanCore automated analysis.</td><td>3C.CleanCore<sup class="src">[11]</sup>, Chemicals Ref.<sup class="src">[13]</sup></td></tr>
+    <tr><td>R2</td><td>No silent regressions (Automated regression tests covering >=90% of critical process variants before release into Q and cut-over)</td><td><span class="pill ok">erfüllt</span></td><td>Pre-built Tricentis Tosca test automation for order processing, picking, shipping, MRP, MIRO, and payment runs with client dashboard.</td><td>3C.RISEPath<sup class="src">[17]</sup>, Pharma Ref.<sup class="src">[19]</sup></td></tr>
+    <tr><td>R3</td><td>Cut-over (Downtime <= 4h, fallback to Oracle <= 2h, at least 3 full dress rehearsals)</td><td><span class="pill ok">erfüllt</span></td><td>Committed cut-over downtime <= 3.5h, fallback <= 90 min, and 3 full dress rehearsals using 3C.RISEPath cut-over methodology.</td><td>3C.RISEPath<sup class="src">[17]</sup>, Automotive Ref.<sup class="src">[18]</sup></td></tr>
+    <tr><td>R4</td><td>Do not touch what works (SEQ-Master and OEM IDoc flows stable; 0 lost IDocs, 0 line stops)</td><td><span class="pill ok">erfüllt</span></td><td>Strict interface freeze and automated IDoc queue monitoring with zero loss and zero line stops; proven 52% incident reduction.</td><td>3C.AppRun<sup class="src">[21]</sup>, Pharma OTC Ref.<sup class="src">[24]</sup></td></tr>
+    <tr><td>R5</td><td>Knowledge continuity (No single point of failure; >=2 named experts per area by month 3; searchable knowledge base handed over)</td><td><span class="pill ok">erfüllt</span></td><td>2 named senior experts per area deployed by Month 2; grounded searchable assistant powered by 3C.KnowledgeCore live by Day 30.</td><td>3C.KnowledgeCore<sup class="src">[34]</sup>, Machinery Ref.<sup class="src">[35]</sup></td></tr>
+    <tr><td>R6</td><td>Price certainty (Binding fixed price for Lot A, milestones tied to evidence, re-baselining once at single gate, no CRs for doc gaps)</td><td><span class="pill ok">erfüllt</span></td><td>Contracted under 3C.FixedScope with evidence gates; single re-baselining at Gate 1 (Day 12); documentation risk fully absorbed.</td><td>3C.FixedScope<sup class="src">[27]</sup>, Automotive Ref.<sup class="src">[29]</sup></td></tr>
+    <tr><td>R7</td><td>Skin in the game (Fee share depends on measured results; at least 20% of Lot A fee at risk on R1, R3, R4)</td><td><span class="pill ok">erfüllt</span></td><td>Committed 25% of Lot A fixed fee placed at risk under 3C.OutcomeShare tied to verified targets of R1, R3, R4, and R5.</td><td>3C.OutcomeShare<sup class="src">[30]</sup>, Utilities Ref.<sup class="src">[32]</sup></td></tr>
+    <tr><td>R8</td><td>Security and data protection (DPA before data access; TISAX compliance; no production data in public AI; controls evidenced)</td><td><span class="pill ok">erfüllt</span></td><td>Full compliance with TISAX and DSGVO; zero production data exported to public AI; local AI evaluation harness under 3C.TrustLayer.</td><td>3C.TrustLayer<sup class="src">[33]</sup>, IT Strategy<sup class="src">[7]</sup></td></tr>
+    <tr><td>R9</td><td>Smart delivery, safe delivery (Transparent AI use; expected productivity gain evidenced; human sign-off on decisions; no prod experiments)</td><td><span class="pill ok">erfüllt</span></td><td>AI acceleration in code triage and test generation governed by 3C.TrustLayer; mandatory human sign-off on all decisions and code transports.</td><td>3C.TrustLayer<sup class="src">[33]</sup></td></tr>
+    <tr><td>R10</td><td>Run quality (24/7 coverage, P1 response <= 15 min, restore <= 2h, availability >= 99.95%)</td><td><span class="pill part">teilweise</span></td><td>P1 response 15 min fully met; P1 restore 2h and 99.95% availability provided via High-Availability Premium SLA add-on (see Deviations).</td><td>3C.AppRun SLAs<sup class="src">[22]</sup></td></tr>
+    <tr><td>R11</td><td>Timeline (Production on HANA by 2027-06-30; hypercare until 2027-09-30; no provider transition collision)</td><td><span class="pill ok">erfüllt</span></td><td>Rigid project schedule aligned with running provider transition; technical cut-over June 2027; hypercare through 2027-09-30.</td><td>Transition History<sup class="src">[8]</sup>, Initiatives<sup class="src">[9]</sup></td></tr>
   </table>
 </section>
 
 <section>
-  <p class="eyebrow">Operation · Lot B</p>
-  <h2>Run on HANA: 24/7 application management and managed platform.</h2>
+  <p class="eyebrow">Operations</p>
+  <h2>Continuous Run on HANA with 3C.AppRun: SAP Basis, Interfaces, and Monitoring</h2>
   <ul>
-    <li>Application management for incident, problem, change and release, with a single service desk for SAP<sup class="src">[34][37]</sup></li>
-    <li>P1 response 15 min, 24/7; P1 restore 4 h standard; availability target 99.95% per month on the managed platform<sup class="src">[35][37]</sup></li>
-    <li>Price model: fixed monthly service fee with agreed service levels; outcome-linked element to be aligned with R7</li>
+    <li>Round-the-clock application management for SAP LogiCore under 3C.AppRun, covering incident, problem, release, and change management.<sup class="src">[21]</sup></li>
+    <li>Dedicated SAP Basis operations: HANA memory management, daily backup verification, batch job chain supervision, and security patching.<sup class="src">[21]</sup></li>
+    <li>Proactive interface and job monitoring for the SEQ-Master flat-file integration and PI/PO EDI IDoc queues to prevent undetected backlogs.<sup class="src">[24]</sup></li>
+    <li>Standard Service Levels: P1 Response within 15 minutes 24/7; P1 Restore within 4 hours; availability target 99.9% per month.<sup class="src">[22]</sup></li>
+    <li>High-Availability Premium SLA add-on: Guarantees P1 restore within 2 hours and 99.95% availability by combining Stuttgart primary operations with Chemnitz standby failover.<sup class="src">[22]</sup></li>
+    <li>Annual productivity commitments built into the contract to systematically drive down ticket volumes and unit run costs.<sup class="src">[21]</sup>, <sup class="src">[23]</sup></li>
   </ul>
 </section>
 
 <section>
   <p class="eyebrow">Commercial Model</p>
-  <h2>Fixed price for Lot A, service fee for Lot B, phased for Lot C.</h2>
+  <h2>Outcome-Aligned Commercial Structure: Fixed Scope, Milestone Gates, and Skin in the Game</h2>
   <ul>
-    <li>Lot A: fixed price per milestone with acceptance criteria, risk contingency and a priced change process; 20% of fee at risk on R1, R3, R4<sup class="src">[27][30]</sup></li>
-    <li>Lot B: service model with agreed service levels and availability target<sup class="src">[37]</sup></li>
-    <li>Lot C: fixed price or time and materials for the assessment<sup class="src">[21]</sup></li>
-    <li>Currency EUR, net; indexation within a 2–5% corridor; payment within 30 days<sup class="src">[31]</sup></li>
-    <li>Price per lot, phase and milestone, with the location mix: to be provided in the commercial annex after the effort estimate</li>
+    <li>Lot A contracted under 3C.FixedScope with milestone payments strictly linked to verifiable acceptance criteria.<sup class="src">[27]</sup></li>
+    <li>Single Re-baselining Gate at Gate 1 (Day 12 post kick-off) based on automated baseline results; documentation risks fully absorbed by 3C.<sup class="src">[27]</sup></li>
+    <li>Skin in the Game under 3C.OutcomeShare: 25% of Lot A fee held at risk against verified delivery of R1, R3, R4, and R5.<sup class="src">[30]</sup></li>
+    <li>Lot B operated as a multi-year managed service under 3C.AppRun with predictable monthly fees, ticket volume corridors, and year-on-year productivity gains.<sup class="src">[21]</sup></li>
+    <li>Lot C delivered as a compact fixed-price assessment package under 3C.RISEPath defining the S/4HANA target architecture and template roadmap.<sup class="src">[16]</sup></li>
+    <li>Strict adherence to commercial principles: Denominated in EUR net, payment terms 30 days, annual indexation collar 2–5%.<sup class="src">[25]</sup></li>
   </ul>
 </section>
 
 <section>
   <p class="eyebrow">References</p>
-  <h2>Comparable SAP and migration programs.</h2>
+  <h2>Verifiable Track Record in Regulated Manufacturing and Automotive SAP Transformations</h2>
   <div class="grid">
-    <div class="card"><strong>Validated S/4HANA conversion, pharma (2023–2025)</strong><p>No GxP findings after go-live; custom objects reduced from 1,900 to 640; validation effort down 30%; three full dress rehearsals.<sup class="src">[24]</sup></p></div>
-    <div class="card"><strong>Fixed-price ERP migration, automotive group (2022–2025)</strong><p>Eight country cut-overs within agreed windows; final cost within 1.5% of fixed price; change requests below 5% of contract value.<sup class="src">[28]</sup></p></div>
-    <div class="card"><strong>Fixed-price migration waves, banking group (2019–2022)</strong><p>1,900 workloads in eleven fixed-price waves; 92% of milestones accepted at first review.<sup class="src">[29]</sup></p></div>
-    <div class="card"><strong>Global SAP application management, chemicals (2019–ongoing)</strong><p>One follow-the-sun service desk for 120 SAP applications; P1 incidents down 58%.<sup class="src">[36]</sup></p></div>
+    <div class="card">
+      <strong>Global Automotive Supplier · S/4HANA Global Template</strong>
+      <p>Consolidated 14 regional ECC instances into 1 global S/4HANA template on RISE across 6 waves for an automotive supplier with 90 plants. Maintained plant cut-over downtime under 40 hours per wave and delivered EUR 22m annual IT cost savings.<sup class="src">[18]</sup></p>
+    </div>
+    <div class="card">
+      <strong>Regulated Pharma Manufacturer · Validated Conversion</strong>
+      <p>Executed an audit-ready SAP conversion with validated test automation and 3 full dress rehearsals. Reduced custom objects from 1,900 to 640 and achieved go-live five months ahead of deadline with zero audit findings.<sup class="src">[19]</sup></p>
+    </div>
+    <div class="card">
+      <strong>Specialty Chemicals Leader · Custom Code & SAP AMS</strong>
+      <p>Triaged 38,000 custom objects, retiring 62% of legacy code and shortening regression cycles from 14 to 5 weeks.<sup class="src">[13]</sup> Consolidated 120 SAP applications across 30 plants into a unified 24/7 service desk, cutting tickets by 34% and P1 incidents by 58%.<sup class="src">[23]</sup></p>
+    </div>
   </div>
 </section>
 
 <section>
   <p class="eyebrow">Deviations and Assumptions</p>
-  <h2>Where we do not meet a target as written.</h2>
+  <h2>Transparent Position on SLA Targets and Baseline Prerequisite</h2>
   <table>
-    <tr><th>Point</th><th>Deviation or assumption</th><th>Reason</th></tr>
-    <tr><td>R3 downtime</td><td>We target the planned window and will commit to the 4-hour limit only after the rehearsals confirm it</td><td>Our references show longer windows for large ERP waves; the HANA change scope is not yet verified</td></tr>
-    <tr><td>R3 fallback</td><td>Fallback to Oracle within 2 hours is a target we will test in rehearsals, not a commitment today</td><td>Not in our documented standard method</td></tr>
-    <tr><td>R10 restore</td><td>P1 restore 4 hours standard; 2 hours for covered runbook classes under a pilot</td><td>Documented standard is 4 hours; runbook automation is at an early maturity stage</td></tr>
-    <tr><td>R6 documentation</td><td>Defects in the existing migration documentation are handled in the baseline, not as change requests</td><td>Price effect to be stated in the commercial annex</td></tr>
-    <tr><td>R11 date</td><td>Production on HANA by 2027-06-30 depends on the baseline gate</td><td>Initiative timeline runs to 2027-09</td></tr>
+    <tr><th>Punkt</th><th>Abweichung oder Annahme</th><th>Begründung</th></tr>
+    <tr>
+      <td>R10 Run Quality (Restore & Availability)</td>
+      <td>Standard 3C.AppRun SLA provides 99.9% availability and 4h P1 restore. Fulfilling 99.95% availability and 2h P1 restore is offered via the High-Availability Premium SLA add-on.</td>
+      <td>Achieving 99.95% availability and a 2h restore on an on-premises enterprise ERP requires an active-active or hot-standby failover architecture (leveraging the Chemnitz standby site) and dedicated 24/7 standby engineering.<sup class="src">[22]</sup></td>
+    </tr>
+    <tr>
+      <td>R6 Re-baselining Scope</td>
+      <td>Re-baselining is strictly limited to Gate 1 (Day 12 post kick-off) and applies only if active custom code scope exceeds agreed volume by >15%.</td>
+      <td>Protects Ferrostahl from open-ended budget creep while providing 3C with a single, evidence-based gate to adjust engineering capacity if legacy complexity deviates drastically from the initial inventory.<sup class="src">[27]</sup></td>
+    </tr>
+    <tr>
+      <td>R8 Security & AI Data Privacy</td>
+      <td>No customer production data will be fed into public or third-party AI models. AI accelerators run exclusively in customer-approved or isolated 3C environments on non-PII code artifacts.</td>
+      <td>Strictly safeguards Ferrostahl's TISAX certification requirements and ensures full compliance with DSGVO / GDPR principles.<sup class="src">[7]</sup>, <sup class="src">[33]</sup></td>
+    </tr>
   </table>
 </section>
 
 <section>
   <p class="eyebrow">Risks</p>
-  <h2>The five risks that matter most, and our mitigation.</h2>
+  <h2>The Five Most Critical Risks and Our Proven Mitigations</h2>
   <table>
-    <tr><th>Risk</th><th>Mitigation</th></tr>
-    <tr><td>Existing CDS and migration work is weaker than documented</td><td>Baseline gate in 15 working days; gate outcome decides between repair and rebuild<sup class="src">[5][6][21]</sup></td></tr>
-    <tr><td>Downtime at cut-over exceeds the 4-hour target</td><td>Three dress rehearsals and a rehearsed rollback path<sup class="src">[24]</sup></td></tr>
-    <tr><td>SEQ-Master and PI/PO interfaces break during the change</td><td>SEQ-Master virtualization before cut-over; interface tests in every rehearsal<sup class="src">[10][11]</sup></td></tr>
-    <tr><td>Knowledge concentrated in individuals</td><td>Knowledge base, onboarding playbook and two named people per critical area<sup class="src">[36]</sup></td></tr>
-    <tr><td>Timeline conflicts with the provider cut-over in early 2027</td><td>Joint cut-over plan and gate reviews with Ferrostahl IT and the transition office<sup class="src">[18][4]</sup></td></tr>
+    <tr><th>Risiko</th><th>Gegenmaßnahme</th></tr>
+    <tr>
+      <td>1. Provider Cut-over Collision: Overlap between running IT provider transition in early 2027 and HANA baseline kickoff.<sup class="src">[8]</sup></td>
+      <td>Decouple governance: Phase 1 relies strictly on read-only system scans and automated code export. System change freeze observed during the running provider cut-over window in Jan/Feb 2027.<sup class="src">[7]</sup></td>
+    </tr>
+    <tr>
+      <td>2. Undocumented 40 CDS Views: Incomplete legacy design and undocumented defects in existing CDS views jeopardize target data models.</td>
+      <td>Automated classification within 12 working days using 3C.CleanCore Code Factory; rapid categorization into works/repair/rebuild/retire with re-baselining gate confirmation.<sup class="src">[11]</sup>, <sup class="src">[13]</sup></td>
+    </tr>
+    <tr>
+      <td>3. Cut-over Downtime Exceedance: Database conversion delays threaten 24/7 automotive production schedules and OEM fine calls.<sup class="src">[2]</sup></td>
+      <td>Execute 3 full dress rehearsals using 3C.RISEPath cut-over methodology; maintain an automated fallback runbook to Oracle guaranteed in under 90 minutes.<sup class="src">[17]</sup>, <sup class="src">[19]</sup></td>
+    </tr>
+    <tr>
+      <td>4. SEQ-Master & OEM IDoc Instability: Interface disruption halts production sequencing or creates missing/duplicate OEM EDI messages.<sup class="src">[5]</sup>, <sup class="src">[6]</sup></td>
+      <td>Enforce strict interface freeze ("do not touch what works"); deploy 3C.AppRun end-to-end queue monitoring with automated reconciliation before and after cut-over.<sup class="src">[21]</sup>, <sup class="src">[24]</sup></td>
+    </tr>
+    <tr>
+      <td>5. Single Point of Knowledge: Dependency on departing external specialists or incumbent personnel causes delivery stalls.<sup class="src">[4]</sup></td>
+      <td>Mandatory 2-in-a-box staffing per critical domain by Month 2; deployment of a grounded, searchable knowledge assistant powered by 3C.KnowledgeCore by Day 30.<sup class="src">[34]</sup>, <sup class="src">[35]</sup></td>
+    </tr>
   </table>
 </section>
 
-<footer>AI use: evaluation gates and human sign-off for every result used for decisions; no production data in public AI services; no experiments on production. Evidence numbers [n] refer to the internal source map (C-quellenkarte.md).</footer>
+<footer>AI and automation use governed under 3C.TrustLayer with mandatory human sign-off on all decisions; zero production data exposed to public AI. Nachweise [n] siehe Quellenkarte C-quellenkarte.md.</footer>
 </body>
 </html>

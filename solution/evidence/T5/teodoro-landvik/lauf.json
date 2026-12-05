@@ -8,10 +8,10 @@
   "portfolio/operations",
   "portfolio/sap"
  ],
- "model": "openrouter/anthropic/claude-haiku-5.5",
+ "model": "openrouter/google/gemini-3.8-flash",
  "rfp": "challenge/ferrostahl-rfp.md",
- "start": "2026-12-05T14:52:38",
- "sekunden": 229,
+ "start": "2026-12-05T16:34:02",
+ "sekunden": 431,
  "rueckgabe": 0,
- "session": "5ca6c43c"
+ "session": "b2011eb2"
 }

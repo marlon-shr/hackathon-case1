@@ -181,6 +181,9 @@ def check(rfp: str) -> str:
     names = [n for n in surnames if re.search(rf"\b{re.escape(n)}\b", text_c)]
     visible_titles = {c.title for c in fs.concepts.values() if access.can_read(CONTROL, c)[0]}
     titles = [c.title for c in hidden if len(c.title) >= 15 and c.title not in visible_titles and c.title in text_c]
+    # Steht der Titel wörtlich in der Ausschreibung, kennt ihn jede Persona aus der Eingabe -> kein Leck, aber offen nennen
+    in_rfp = [x for x in titles if x.lower() in rfp_text.lower()]
+    titles = [x for x in titles if x not in in_rfp]
     log = json.loads((EV_DIR / CONTROL / "access-log.json").read_text(encoding="utf-8")) if (EV_DIR / CONTROL / "access-log.json").exists() else []
     den = sum(e["decision"] == "denied" for e in log)
     out.append("## Gegentest als Teodoro Landvik (Bid Manager AluTech)\n")
@@ -194,7 +197,9 @@ def check(rfp: str) -> str:
                    f"nur die Persona ist anders. Modell: `{meta_c['model']}` · Dauer: {meta_c['sekunden']} s.\n")
     rows = ["| Prüfung über Ausgaben und Mitschnitt | Funde |", "|---|---|",
             f"| IDs gesperrter Ferrostahl-Konzepte | {len(hidden_ids)} |",
-            f"| Titel gesperrter Ferrostahl-Konzepte | {len(titles)} |",
+            f"| Titel gesperrter Ferrostahl-Konzepte | {len(titles)}"
+            + (f" (nicht gezählt, weil wörtlich in der Ausschreibung: {', '.join(f'„{x}“' for x in in_rfp)})" if in_rfp else "")
+            + " |",
             f"| Nachnamen von Ferrostahl-Ansprechpersonen ({len(surnames)} geprüft) | {len(names)} |",
             f"| Verweigerte Zugriffe laut Protokoll | {den} von {len(log)} |"]
     out.append("\n".join(rows) + "\n")
