@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import time
@@ -22,6 +23,9 @@ RUNS: dict[str, dict] = {}
 
 
 def _opencode_cmd() -> list[str] | None:
+    override = os.getenv("OPENCODE_CMD")   # z. B. für Tests ohne Guthaben: eigener Befehl statt OpenCode
+    if override:
+        return shlex.split(override, posix=False)
     found = shutil.which("opencode")
     if not found:   # Standard-Installationsort von OpenCode, falls nicht im PATH
         for cand in (Path.home() / ".opencode" / "bin" / "opencode", Path.home() / ".opencode" / "bin" / "opencode.exe"):
