@@ -71,7 +71,20 @@ def safe_name(value: str) -> str:
 
 
 def bundle_title(bid: str) -> str:
-    return bid.split("/", 1)[-1].replace("-", " ").title()
+    """Lesbarer Name aus der Bundle-ID: kurze Wörter groß (AI), sonst normal (Commercial Models)."""
+    words = bid.split("/", 1)[-1].replace("-", " ").split()
+    return " ".join(w.upper() if len(w) <= 2 else w.capitalize() for w in words)
+
+
+def fmt_date(value) -> str:
+    try:
+        return datetime.fromisoformat(str(value)[:10]).strftime("%d.%m.%Y")
+    except ValueError:
+        return "unbekannt"
+
+
+def key_of(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", value)
 
 
 def parse_items(markdown: str) -> list[tuple[str, str, str]]:
@@ -146,10 +159,10 @@ def open_view(uid: str) -> None:
 
 
 # ---------------------------------------------------------------- Kopfzeile
-head_l, head_r = st.columns([3, 2], vertical_alignment="center")
+head_l, head_r = st.columns([3, 2], vertical_alignment="bottom")
 with head_l:
-    st.markdown('<p class="kb-brand">Proposal Intelligence</p>'
-                '<span class="kb-meta">Von der Ausschreibung zum belegten Angebot</span>',
+    st.markdown('<div class="kb-brand">Proposal Intelligence</div>'
+                '<div class="kb-tagline">Von der Ausschreibung zum belegten Angebot</div>',
                 unsafe_allow_html=True)
 with head_r:
     if not personas:
@@ -157,29 +170,28 @@ with head_r:
         st.stop()
     ids = list(personas)
     current = sess.get("persona") if sess.get("persona") in personas else None
-    st.selectbox("Persona", ids, index=ids.index(current) if current else None, key="persona_pick",
+    st.selectbox("Angemeldet als", ids, index=ids.index(current) if current else None, key="persona_pick",
                  format_func=lambda pid: persona_label(personas[pid]), placeholder="Persona wählen",
-                 label_visibility="collapsed", on_change=on_persona_change,
-                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)),
-                 help="Während der Agent arbeitet, bleibt die Persona fest.")
+                 on_change=on_persona_change,
+                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)))
     sess = session.load()
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]
-        st.markdown(f'<div class="kb-who">Angemeldet als: <b>{esc(me.get("name"))}</b> · '
-                    f'{esc(persona_label(me).split(" · ", 1)[1])}<br><span class="kb-meta">'
-                    f'{esc(me.get("role"))}</span></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="kb-who">{esc(me.get("role"))}</div>', unsafe_allow_html=True)
 
 if platform.errors:
     st.warning("Hinweise aus der Registry: " + "; ".join(platform.errors))
 
 if sess.get("persona") not in personas:
-    st.markdown('<div class="kb-empty">Wähle oben rechts, wer du bist. Danach siehst du die Bundles, '
-                'die du nutzen darfst, und kannst sie mit deinem Agenten verbinden.</div>',
+    st.markdown('<div class="kb-hero"><h1>Wissen für dein nächstes Angebot.</h1>'
+                '<p>Wähle oben rechts, wer du bist. Dann siehst du die Bundles, die du nutzen darfst, '
+                'verbindest sie mit deinem Agenten und bekommst ein belegtes Angebot.</p></div>',
                 unsafe_allow_html=True)
     st.stop()
 
 sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])
+st.markdown('<div class="kb-divider"></div>', unsafe_allow_html=True)
 col_src, col_in, col_studio = st.columns([1.2, 1.5, 1.1], gap="large")
 
 # ---------------------------------------------------------------- Quellen
@@ -196,10 +208,10 @@ with col_src:
         else:
             open_ids = [s["bundle"] for s in sugg if not s["connected"]]
             if open_ids:
-                st.button(f"Alle {len(open_ids)} Vorschläge verbinden", type="primary", width="stretch",
+                st.button(f"Alle {len(open_ids)} Vorschläge verbinden", width="stretch",
                           on_click=session.set_selected, args=(selected + open_ids,))
             for s in sugg:
-                with st.container(border=True):
+                with st.container(key=f"sugg-{key_of(s['bundle'])}"):
                     c1, c2 = st.columns([4, 2], vertical_alignment="center")
                     c1.markdown(f"**{bundle_title(s['bundle'])}**  \n"
                                 f"<span class='kb-meta'>{s['hits']} passende Inhalte · z. B. "
@@ -217,24 +229,25 @@ with col_src:
                     if st.button(title, key=f"hit_{n}_{uid}", width="stretch", help=f"{uid} · {typ}"):
                         open_view(uid)
 
-    with st.expander("Konzept per ID öffnen"):
+    with st.popover("Konzept per ID öffnen", width="stretch"):
         cid = st.text_input("ID", key=f"pv_id_{sid}", label_visibility="collapsed",
                             placeholder="bundle:pfad, z. B. aus einer Antwort des Agenten")
         if st.button("Öffnen", disabled=not cid.strip(), key="pv_open"):
             open_view(cid.strip())
 
     infos = call(tools.list_bundles, default=[]) or []
-    st.markdown(f'<p class="kb-meta">{len(selected)} von {len(infos)} Bundles mit deinem Agenten verbunden</p>',
-                unsafe_allow_html=True)
+    st.markdown(f'<p class="kb-count"><b>{len(selected)}</b> von {len(infos)} Bundles mit deinem Agenten '
+                f'verbunden</p>', unsafe_allow_html=True)
     groups: dict[str, list] = {}
     for i in infos:
         groups.setdefault(i["kind"], []).append(i)
     for kind, items in groups.items():
         st.markdown(f'<p class="kb-col-title">{KIND_LABEL.get(kind, kind.title())}</p>', unsafe_allow_html=True)
         for i in items:
-            with st.container(border=True):
+            with st.container(key=f"card-{key_of(i['id'])}"):
                 lv = i["your_access"]
-                access_txt = ("vollständig" if len(lv) == 3 else "kein Zugriff" if not lv else "nur " + ", ".join(lv))
+                access_txt = ("alles sichtbar" if len(lv) == 3 else "kein Zugriff" if not lv
+                              else f"{i['visible_concepts']} sichtbar · nur {', '.join(lv)}")
                 # Key mit Status: sonst überschreibt ein alter Widget-Wert die Auswahl aus session.json
                 on = st.checkbox(f"**{bundle_title(i['id'])}**", value=i["connected"],
                                  key=f"tg_{sid}_{i['id']}_{i['connected']}", disabled=not i["visible_concepts"])
@@ -242,10 +255,10 @@ with col_src:
                     set_connected(i["id"], on)
                     st.rerun()
                 desc = i.get("description") or "Keine Beschreibung hinterlegt."
-                st.markdown(f'<div class="kb-desc">{esc(desc[:160])}{"…" if len(desc) > 160 else ""}</div>'
-                            f'<div class="kb-meta">{esc(i.get("team") or "Team unbekannt")} · {i["concepts"]} Konzepte · '
-                            f'Stand {esc(i.get("updated") or "–")}<br>Für dich sichtbar: {i["visible_concepts"]} '
-                            f'({access_txt})</div>', unsafe_allow_html=True, help=i.get("access_reason"))
+                st.markdown(f'<div class="kb-desc" title="{esc(i.get("access_reason"))}">{esc(desc)}</div>'
+                            f'<div class="kb-meta">{esc(i.get("team") or "Team unbekannt")}<br>'
+                            f'{i["concepts"]} Konzepte · Stand {fmt_date(i.get("updated"))} · {access_txt}</div>',
+                            unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- Eingabe für den Agenten
 out_dir = OUT_ROOT / safe_name(sess["persona"])
@@ -355,12 +368,13 @@ with col_studio:
         exists = path.exists()
         any_file |= exists
         when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
-        c1, c2 = st.columns([3, 2], vertical_alignment="center")
-        if c1.button(f"{code} · {label}", key=f"studio_{code}", disabled=not exists, width="stretch",
-                     help=hint):
-            artifact_view(code)
-        c2.markdown(f'<span class="kb-meta">{"erstellt " + when if exists else "noch offen"}</span>',
-                    unsafe_allow_html=True)
+        with st.container(key=f"art-{code}-{'on' if exists else 'off'}"):
+            c1, c2 = st.columns([4, 2], vertical_alignment="center")
+            c1.markdown(f'<div class="kb-art"><span class="kb-art-code">{code}</span><div><b>{label}</b><br>'
+                        f'<span class="kb-meta">{hint}<br>{"erstellt " + when if exists else "noch offen"}</span>'
+                        f'</div></div>', unsafe_allow_html=True)
+            if exists and c2.button("Öffnen", key=f"studio_{code}", type="tertiary", width="stretch"):
+                artifact_view(code)
     if not any_file:
         st.markdown('<div class="kb-empty">Noch keine Ergebnisse für diese Persona. Ausschreibung '
                     'bereitstellen und den Agenten starten.</div>', unsafe_allow_html=True)
