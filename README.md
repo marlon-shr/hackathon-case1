@@ -10,6 +10,8 @@ streamlit run app.py
 ```
 Die Oberfläche liest die Personas aus `solution/config/policy.yaml` und schreibt die Auswahl (Persona, Bundles) nach `solution/session.json`. Diese Datei liest der MCP-Server bei jedem Aufruf. Solange `solution/core/api.py` fehlt, läuft die Oberfläche gegen die Attrappe `core/api_stub.py`. Ein Hinweis darauf steht dann oben in der App.
 
+**OpenCode im Ordner `solution/` starten.** Nur dann findet es den Skill `solution/.opencode/skills/bundles-kombinieren/` und den Befehl `/empfehlung <Situation oder Pfad zu .md/.txt>`.
+
 ## Was die Lösung macht
 _(am Tag eintragen: Kern-Workflow in 3–5 Schritten)_
 
@@ -20,6 +22,7 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
 - **Modelle in der Lösung:** _(z. B. über OpenRouter: anbieter/modell)_
+- **Agent:** OpenCode (MIT), Skill-Format laut opencode.ai/docs/skills
 - **Bibliotheken:** Streamlit (Oberfläche, Apache 2.0), PyYAML (Policy und Frontmatter lesen, MIT)
 - **Design:** Aufbau mit drei Spalten (Quellen | Chat | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.
 - **Daten:** Knowledge Bundles und RfP vom Case-Partner (`bundles/`, `challenge/`), unverändert. Format: Google Open Knowledge Format (OKF) 0.2
