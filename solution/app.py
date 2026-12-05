@@ -27,7 +27,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import chat, check, runner  # noqa: E402
+    from ui import chat, check, rechte, runner  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
     st.error("Die Bundles konnten nicht geladen werden.")
@@ -229,6 +229,8 @@ with head_r:
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]
         st.markdown(f'<div class="kb-who">{esc(me.get("role"))}</div>', unsafe_allow_html=True)
+        with st.container(key="rechte"), st.popover("Was darf ich sehen?"):
+            rechte.render(platform, sess["persona"], me)
 
 sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])

@@ -116,3 +116,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 @keyframes kb-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* „Was darf ich sehen?“ rechts unter der Persona-Auswahl */
+.st-key-rechte { align-items: flex-end; margin-top: -4px; }
+.st-key-rechte [data-testid="stPopover"] button { font-size: 0.8rem; }
