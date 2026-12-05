@@ -557,3 +557,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .st-key-kb-offer-edit { margin: 0 0 8px; }
 .st-key-kb-offer-edit > div:first-child { flex: 1; min-width: 0; }
 [class*="st-key-exp_group_"] { scroll-margin-top: 24px; }   /* Luft über der Gruppe beim automatischen Scrollen */
+
+/* Hinweis „Press Enter to submit/apply" unter allen Eingabefeldern ausblenden */
+[data-testid="InputInstructions"] { display: none !important; }

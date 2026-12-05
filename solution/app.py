@@ -846,12 +846,14 @@ def view_sources() -> None:
         open_group = st.session_state.pop("_open_group", None)
         if open_group in groups:   # vor dem Anlegen des Ausklappers setzen, sonst greift es nicht
             st.session_state[f"exp_group_{open_group}"] = True
+        if "portfolio" in groups:   # Portfolio-Bundles bleiben immer ausgeklappt
+            st.session_state["exp_group_portfolio"] = True
         for g, (kind, items) in enumerate(groups.items()):
             label = t(f"kind_{kind}")
             label = label if not label.startswith("kind_") else kind.title()
             n_on = sum(i["connected"] for i in items)
             # Ausklappbar; Zustand bleibt per key erhalten, auch wenn sich die Zahl im Titel ändert
-            group = st.expander(f'{label} · {t("group_meta", n=n_on, total=len(items))}', expanded=g == 0,
+            group = st.expander(f'{label} · {t("group_meta", n=n_on, total=len(items))}', expanded=g == 0 or kind == "portfolio",
                                 key=f"exp_group_{kind}", on_change="rerun")
             for i in items:
                 # ganze Karte ist klickbar (CSS legt das Checkbox-Label über die Karte)
