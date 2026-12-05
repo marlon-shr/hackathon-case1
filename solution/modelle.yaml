@@ -1,0 +1,19 @@
+# Modelle zur Auswahl in der Oberfläche (Zahnrad → Modell). Neues Modell = neuer Eintrag, kein Code.
+# Die Oberfläche nimmt nur Werte aus dieser Liste an; „Standard“ ist immer LLM_MODEL aus .env.
+#
+#   id:   OpenRouter-Format anbieter/modell (OpenCode bekommt "openrouter/" davor)
+#   name: Anzeigename
+#   art:  schnell (schnell/günstig) oder gruendlich (gründlich, teurer) – Text steht in ui/i18n.py
+#
+# Nur Modelle eintragen, die mit opencode.json laufen, ohne dort neue Optionen zu brauchen
+# (reasoning.effort UND reasoning.max_tokens zusammen bricht den Lauf ab).
+modelle:
+  - id: google/gemini-3.8-flash
+    name: Gemini 3.8 Flash
+    art: schnell
+  - id: anthropic/claude-haiku-5.5          # bewährt in T3/T5; Option reasoning.max_tokens steht schon in opencode.json
+    name: Claude Haiku 5.5
+    art: schnell
+  - id: anthropic/claude-sonnet-5.5
+    name: Claude Sonnet 5.5
+    art: gruendlich

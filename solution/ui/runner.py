@@ -2,7 +2,8 @@
 
 Ein Lauf = `opencode run "<Auftrag>"` im Repo-Ordner, Ausgabe in ausgaben/<persona>/lauf.log.
 Es gelten dieselben Rechte wie bei OpenCode im Terminal (opencode.json, MCP, Policy).
-Modell: LLM_MODEL aus der Umgebung oder .env; sonst der Standard von OpenCode.
+Modell: in der Oberfläche gewählt (solution/modelle.yaml, gemerkt in session.json), sonst LLM_MODEL
+aus der Umgebung oder .env; sonst der Standard von OpenCode.
 Jeder Lauf kostet Guthaben – deshalb startet nur ein Klick ihn, nie ein Rerun.
 """
 from __future__ import annotations
@@ -50,13 +51,112 @@ def _env_value(name: str) -> str | None:
     return None
 
 
+MODELS_FILE = REPO_DIR / "solution" / "modelle.yaml"
+_MODELS_CACHE: dict = {"mtime": None, "items": [], "error": None}
+
+
+def models() -> list[dict]:
+    """Feste Auswahl aus solution/modelle.yaml: [{id, name, art}], id im OpenRouter-Format anbieter/modell.
+    Neu gelesen, sobald sich die Datei ändert (neues Modell = Datenänderung, kein Neustart)."""
+    try:
+        mtime = MODELS_FILE.stat().st_mtime
+    except OSError:
+        _MODELS_CACHE.update(mtime=None, items=[], error="modelle.yaml fehlt")
+        return []
+    if mtime != _MODELS_CACHE["mtime"]:
+        items, error = [], None
+        try:
+            import yaml
+            raw = yaml.safe_load(MODELS_FILE.read_text(encoding="utf-8")) or {}
+            for e in raw.get("modelle") or []:
+                mid = str((e or {}).get("id") or "").strip().removeprefix("openrouter/")
+                if re.fullmatch(r"[a-z0-9][a-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._:-]*", mid) and mid not in {i["id"] for i in items}:
+                    items.append({"id": mid, "name": str(e.get("name") or mid), "art": str(e.get("art") or "")})
+        except Exception as exc:   # kaputte Datei: Oberfläche zeigt den Fehler, „Standard“ geht weiter
+            items, error = [], f"{type(exc).__name__}: {exc}"
+        _MODELS_CACHE.update(mtime=mtime, items=items, error=error)
+    return list(_MODELS_CACHE["items"])
+
+
+def models_error() -> str | None:
+    models()
+    return _MODELS_CACHE["error"]
+
+
+def chosen() -> str | None:
+    """In der Oberfläche gewähltes Modell ("model" in .state/session.json), roh – None = Standard aus .env.
+    Bewusst session.json statt st.session_state: gilt so für Chat, Agent-Start und Tokenvorhersage
+    gleichermaßen, überlebt Neuladen und braucht kein Streamlit (wie Persona und Bundle-Auswahl)."""
+    try:
+        from kb import session
+        value = session.load().get("model")
+    except Exception:
+        return None
+    return str(value).strip() if value else None
+
+
+def set_chosen(model_id: str | None) -> bool:
+    """Modell für Chat und Agent wählen. Nur ids aus modelle.yaml; None/"" = Standard aus .env."""
+    from kb import session
+    data = session.load()
+    if not model_id:
+        data.pop("model", None)
+    elif model_id in {m["id"] for m in models()}:
+        data["model"] = model_id
+    else:
+        return False
+    session.save(data)
+    return True
+
+
+def key_available() -> bool:
+    """OpenRouter-Key da? Aus Umgebung/.env oder aus OpenCodes eigener Anmeldung (opencode auth login)."""
+    if _env_value("OPENROUTER_API_KEY"):
+        return True
+    auth = Path(os.getenv("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "opencode" / "auth.json"
+    try:
+        import json
+        return "openrouter" in json.loads(auth.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def model(explicit: str | None = None) -> str | None:
-    """Modell für `opencode run -m`. LLM_MODEL steht laut Projektregel im OpenRouter-Format
-    (anbieter/modell). OpenCode braucht dafür den Anbieter davor: openrouter/anbieter/modell."""
+    """Modell für `opencode run -m`. Reihenfolge: ausdrücklich übergeben (Skripte) → in der Oberfläche
+    gewählt (nur aus modelle.yaml) → LLM_MODEL aus .env. LLM_MODEL steht laut Projektregel im
+    OpenRouter-Format (anbieter/modell). OpenCode braucht dafür den Anbieter davor: openrouter/anbieter/modell."""
+    if not explicit:
+        pick = chosen()
+        if pick and pick in {m["id"] for m in models()}:
+            return f"openrouter/{pick}"
     m = explicit or _env_value("LLM_MODEL")
-    if m and _env_value("OPENROUTER_API_KEY") and not m.startswith(("openrouter/", "opencode/")):
+    if m and not m.startswith(("openrouter/", "opencode/")) and key_available():
         m = f"openrouter/{m}"
     return m
+
+
+def model_problem() -> tuple[str, dict] | None:
+    """Warum mit dem gewählten Modell gerade kein Lauf geht – (i18n-Schlüssel, Werte) oder None."""
+    pick = chosen()
+    if pick and pick not in {m["id"] for m in models()}:
+        return "model_unknown", {"model": pick}
+    m = model() or ""
+    if m.startswith("openrouter/") and not key_available():
+        return "model_no_key", {}
+    return None
+
+
+def model_problem_text(lang: str = "DE") -> str | None:
+    """model_problem() als Satz (Texte aus ui/i18n.py), für Aufrufer ohne eigene Übersetzung."""
+    prob = model_problem()
+    if not prob:
+        return None
+    try:
+        from .i18n import T
+        de, en = T[prob[0]]
+        return (en if lang == "EN" else de).format(**prob[1])
+    except Exception:
+        return f"Modell nicht nutzbar: {prob[0]}"
 
 
 def run_env() -> dict:
@@ -78,10 +178,15 @@ def available() -> bool:
 
 
 def model_label() -> str:
-    return _model() or "Standardmodell von OpenCode"
+    """Anzeigename des Modells, das Chat und Agent gerade nutzen (Name aus modelle.yaml, sonst die ID)."""
+    m = _model()
+    if not m:
+        return "Standardmodell von OpenCode"
+    short = m.removeprefix("openrouter/")
+    return next((x["name"] for x in models() if x["id"] == short), short)
 
 
-def start(key: str, prompt: str, out_dir: Path, meta: dict | None = None) -> str | None:
+def start(key: str, prompt: str, out_dir: Path, meta: dict | None = None, lang: str = "DE") -> str | None:
     """Startet einen Lauf. Rückgabe: Fehlermeldung oder None.
     meta (persona, bundles, knowledge): damit wird der Lauf danach für die Tokenvorhersage nachgemessen."""
     if is_running(key):
@@ -89,6 +194,8 @@ def start(key: str, prompt: str, out_dir: Path, meta: dict | None = None) -> str
     cmd = _opencode_cmd()
     if not cmd:
         return "OpenCode ist auf diesem Rechner nicht installiert (Befehl `opencode` fehlt)."
+    if problem := model_problem_text(lang):
+        return problem
     model = _model()
     args = cmd + ["run"] + (["-m", model] if model else []) + [prompt]
     try:
