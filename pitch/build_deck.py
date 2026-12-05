@@ -291,11 +291,15 @@ def build():
 
     # 5 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(2.0),
+    # Kernsatz als breiter Block, so breit wie die drei Karten darunter
+    bw = 3 * Inches(3.6) + 2 * Inches(0.36)
+    bx, by, bh, bpad = int((W - bw) / 2), Inches(1.15), Inches(1.5), Inches(0.45)
+    card(s, bx, by, bw, bh, radius=0.08)
+    text(s, bx + bpad, by, bw - 2 * bpad, bh,
          [(f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot – mit OpenBrain: ", TEXT),
           ("schnell, sicher und nachvollziehbar belegt.", ACCENT)],
-         size=40, bold=True, spacing=-80, line=1.12)
-    three_cards(s, Inches(3.55), [
+         size=28, bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=-40, line=1.12)
+    three_cards(s, Inches(2.95), [
         (f"< {ev['minuten']} Min.", "Schnell.", "Von der Ausschreibung zum Angebot statt Tagen Suche."),
         (ev["leaks"], "Sicher.", "Leaks im Gegentest als AluTech – mit denselben Bundles."),
         (ev["quellen"], "Belegt.", f"Quellen aus {ev['bundles']} Bundles – jede Aussage nachvollziehbar."),
@@ -309,11 +313,27 @@ def build():
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
          size=54, bold=True, spacing=-100)
-    three_cards(s, Inches(2.85), [
-        ("Agent", "OpenCode + Gemini", "Eigener Skill, Oberfläche in Streamlit, Modell über OpenRouter austauschbar."),
-        ("Wissen", "MCP-Server + SQLite", "Eigener Bundle-Server, Volltextsuche mit Synonymen DE → EN."),
-        ("Schutz", "Policy + Access-Log", "Rollen als Daten in policy.yaml. Jede Anfrage geprüft und protokolliert."),
-    ], big_size=32)
+    stack = [
+        ("Oberfläche", "Streamlit", "Katalog, Studio und Chat"),
+        ("Agent", "OpenCode", "Skill „bundles-kombinieren“"),
+        ("Schnittstelle", "MCP Python SDK", "eigener Bundle-Server"),
+        ("Suche", "SQLite FTS5", "Volltext mit Synonymen DE → EN"),
+        ("Zugriff", "policy.yaml", "Rollen als Daten, mit Access-Log"),
+        ("Modell", "Gemini 3.8 Flash", "über OpenRouter, austauschbar"),
+    ]
+    # gleiche Karten wie three_cards, nur flacher, damit zwei Reihen passen
+    tw, th, tgx, tgy = Inches(3.6), Inches(1.85), Inches(0.36), Inches(0.3)
+    tx0 = int((W - (3 * tw + 2 * tgx)) / 2)
+    pad = Inches(0.35)
+    for i, (cat, name, role) in enumerate(stack):
+        x = tx0 + (i % 3) * (tw + tgx)
+        y = Inches(2.55) + (i // 3) * (th + tgy)
+        card(s, x, y, tw, th, radius=0.08)
+        text(s, x + pad, y + Inches(0.28), tw - 2 * pad, Inches(0.5), cat, size=26,
+             color=ACCENT, bold=True, spacing=-60)
+        text(s, x + pad, y + Inches(0.85), tw - 2 * pad, Inches(0.4), name, size=20, bold=True)
+        text(s, x + pad, y + Inches(1.25), tw - 2 * pad, Inches(0.45), role, size=15,
+             color=TEXT_2, line=1.2)
     notes(s, "Jona",
           "Kurz zum Tech-Stack. Die Oberfläche ist Streamlit. Als Agent nutzen wir OpenCode mit einem "
           "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
