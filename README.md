@@ -4,13 +4,18 @@
 
 ## Starten
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/streamlit run solution/app.py        # Bundle-Katalog (Persona wählen, Bundles verbinden)
-opencode                                         # im Repo-Ordner starten – nutzt die Bundles über MCP (opencode.json)
+# Mac/Linux:  python3 -m venv .venv && source .venv/bin/activate
+# Windows:    python -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run solution/app.py   # Oberfläche: Persona wählen, Bundles verbinden, Konzepte lesen, Zugriffslog
+opencode                        # Agent: nutzt die Bundles über MCP und den Skill bundles-kombinieren
 ```
+Alles im **Repo-Ordner** und mit aktivierter `.venv` starten. `opencode.json` ruft den MCP-Server mit `python` auf, und so zeigt `python` auf jedem Rechner auf die richtige Umgebung.
 
-Bundle registrieren (Betreiber, keine Codeänderung): `cd solution && ../.venv/bin/python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
-Prüfen: `../.venv/bin/python -m kb.cli list` · `../.venv/bin/python -m kb.cli search "clean core" --persona delphine-achterberg`
+Ausschreibung oder Situation: in der Oberfläche einfügen oder hochladen, dann die angezeigte Zeile in OpenCode einfügen. Der Agent sieht nur verbundene Bundles und nur, was die Persona darf. `opencode.json` sperrt außerdem für den Agenten: Lesen von `bundles/` und `solution/.state/` (Sitzung, Zugriffslog), Shell, Glob, Grep und Schreiben außerhalb von `solution/ausgaben/`. So kann er auch auf Anweisung weder Policy noch Persona ändern. Als Skill ist nur `bundles-kombinieren` erlaubt.
+
+Bundle registrieren (Betreiber, keine Codeänderung): `cd solution && python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
+Prüfen: `python -m kb.cli list` · `python -m kb.cli search "clean core" --persona <persona-id>`
 
 ## Was die Lösung macht
 _(am Tag eintragen: Kern-Workflow in 3–5 Schritten)_
@@ -23,7 +28,8 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
 - **Modelle in der Lösung:** _(z. B. über OpenRouter: anbieter/modell)_
 - **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit, SQLite FTS5 (Python-Standardbibliothek)
-- **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt)
+- **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt). Skill-Format und Rechte laut opencode.ai/docs
+- **Design:** Aufbau mit drei Spalten (Quellen | Eingabe | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.
 - **Daten:** Knowledge Bundles (OKF 0.2) und Ferrostahl-RfP vom Case-Partner Capgemini, unverändert in `bundles/` und `challenge/`
 
 ---

@@ -3,9 +3,42 @@
   "mcp": {
     "bundles": {
       "type": "local",
-      "command": ["./.venv/bin/python", "-m", "kb.mcp_server"],
-      "environment": { "PYTHONPATH": "solution" },
+      "command": [
+        "python",
+        "-m",
+        "kb.mcp_server"
+      ],
+      "environment": {
+        "PYTHONPATH": "solution"
+      },
       "enabled": true
+    }
+  },
+  "skills": {
+    "paths": [
+      "./solution/.opencode/skills"
+    ]
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*bundles/*": "deny",
+      "*bundles\\*": "deny",
+      "*.state/*": "deny",
+      "*.state\\*": "deny"
+    },
+    "edit": {
+      "*": "deny",
+      "*solution/ausgaben/*": "allow",
+      "*solution\\ausgaben\\*": "allow"
+    },
+    "glob": "deny",
+    "grep": "deny",
+    "list": "deny",
+    "bash": "deny",
+    "skill": {
+      "*": "deny",
+      "bundles-kombinieren": "allow"
     }
   }
 }
