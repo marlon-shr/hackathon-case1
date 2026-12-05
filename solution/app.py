@@ -678,7 +678,7 @@ def view_proposal() -> None:
             exists = path.exists()
             any_file |= exists
             when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
-            with st.container(key=f"art-{code}-{'on' if exists else 'off'}"):
+            with st.container(key=f"art-{'on' if exists else 'off'}-{code}"):
                 c1, c2 = st.columns([4, 2], vertical_alignment="center")
                 c1.markdown(f'<div class="kb-art"><span class="kb-art-code">{code}</span><div><b>{label}</b><br>'
                             f'<span class="kb-meta">{hint}<br>{t("created_at", t=when) if exists else t("still_open")}</span>'
