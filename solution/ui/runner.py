@@ -1,0 +1,100 @@
+"""OpenCode-Läufe aus der Oberfläche starten (ohne CLI für den Nutzer).
+
+Ein Lauf = `opencode run "<Auftrag>"` im Repo-Ordner, Ausgabe in ausgaben/<persona>/lauf.log.
+Es gelten dieselben Rechte wie bei OpenCode im Terminal (opencode.json, MCP, Policy).
+Modell: LLM_MODEL aus der Umgebung oder .env; sonst der Standard von OpenCode.
+Jeder Lauf kostet Guthaben – deshalb startet nur ein Klick ihn, nie ein Rerun.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+REPO_DIR = Path(__file__).resolve().parents[2]
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
+# Laufende Prozesse je Ausgabeordner – überlebt Reruns, weil das Modul im Speicher bleibt.
+RUNS: dict[str, dict] = {}
+
+
+def _opencode_cmd() -> list[str] | None:
+    found = shutil.which("opencode")
+    if not found:
+        return None
+    exe = Path(found).parent / "node_modules" / "opencode-ai" / "bin" / "opencode.exe"
+    return [str(exe)] if exe.exists() else [found]
+
+
+def _model() -> str | None:
+    if os.getenv("LLM_MODEL"):
+        return os.getenv("LLM_MODEL")
+    env = REPO_DIR / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.strip().startswith("LLM_MODEL="):
+                return line.split("=", 1)[1].strip().strip('"') or None
+    return None
+
+
+def available() -> bool:
+    return _opencode_cmd() is not None
+
+
+def model_label() -> str:
+    return _model() or "Standardmodell von OpenCode"
+
+
+def start(key: str, prompt: str, out_dir: Path) -> str | None:
+    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None."""
+    if is_running(key):
+        return "Es läuft bereits ein Agent für diese Persona."
+    cmd = _opencode_cmd()
+    if not cmd:
+        return "OpenCode ist auf diesem Rechner nicht installiert (Befehl `opencode` fehlt)."
+    model = _model()
+    args = cmd + ["run"] + (["-m", model] if model else []) + [prompt]
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        log_path = out_dir / "lauf.log"
+        log = log_path.open("w", encoding="utf-8")
+        log.write(f"Start {time.strftime('%H:%M:%S')} · Modell: {model or 'Standard'}\nAuftrag: {prompt}\n\n")
+        log.flush()
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        proc = subprocess.Popen(args, cwd=REPO_DIR, stdout=log, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, creationflags=flags)
+    except Exception as exc:
+        return f"Der Agent konnte nicht gestartet werden: {exc}"
+    RUNS[key] = {"proc": proc, "log": log, "log_path": log_path, "started": time.time()}
+    return None
+
+
+def is_running(key: str) -> bool:
+    run = RUNS.get(key)
+    return bool(run and run["proc"].poll() is None)
+
+
+def status(key: str) -> dict | None:
+    """{running, seconds, returncode, tail} oder None, wenn es keinen Lauf gab."""
+    run = RUNS.get(key)
+    if not run:
+        return None
+    code = run["proc"].poll()
+    if code is not None and not run["log"].closed:
+        run["log"].close()
+    try:
+        text = run["log_path"].read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    lines = [ln for ln in ANSI_RE.sub("", text).splitlines() if ln.strip()]
+    return {"running": code is None, "seconds": int(time.time() - run["started"]),
+            "returncode": code, "tail": "\n".join(lines[-12:])}
+
+
+def stop(key: str) -> None:
+    run = RUNS.get(key)
+    if run and run["proc"].poll() is None:
+        run["proc"].terminate()

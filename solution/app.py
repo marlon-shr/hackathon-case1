@@ -7,6 +7,7 @@ Alle Inhalte kommen über kb.tools, also mit denselben Rechten und demselben Log
 """
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -23,6 +24,7 @@ st.set_page_config(page_title="Proposal Intelligence", layout="wide", initial_si
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
+    from ui import runner  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
     st.error("Die Bundles konnten nicht geladen werden.")
@@ -35,6 +37,7 @@ if css.exists():
 
 KIND_LABEL = {"account": "Kunden", "portfolio": "Portfolios"}
 UPLOAD_DIR = SOLUTION_DIR / "eingaben"  # nicht in .state: das darf der Agent nicht lesen
+OUT_ROOT = SOLUTION_DIR / "ausgaben"     # einziger Ordner, in den der Agent schreiben darf
 UID_RE = re.compile(r"\*\*(.+?)\*\* `([^`]+:[^`]+)`(?: · ([^·\n]*))?")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
 
@@ -60,6 +63,11 @@ def masked(entry: dict) -> str:
     if entry.get("decision") == "allowed":
         return uid
     return (uid.split(":", 1)[0] + ":…") if ":" in uid else "…"
+
+
+def safe_name(value: str) -> str:
+    """Persona-ID als Ordnername (keine Pfadteile)."""
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", str(value or "ohne-persona")).strip("-") or "ohne-persona"
 
 
 def bundle_title(bid: str) -> str:
@@ -151,7 +159,9 @@ with head_r:
     current = sess.get("persona") if sess.get("persona") in personas else None
     st.selectbox("Persona", ids, index=ids.index(current) if current else None, key="persona_pick",
                  format_func=lambda pid: persona_label(personas[pid]), placeholder="Persona wählen",
-                 label_visibility="collapsed", on_change=on_persona_change)
+                 label_visibility="collapsed", on_change=on_persona_change,
+                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)),
+                 help="Während der Agent arbeitet, bleibt die Persona fest.")
     sess = session.load()
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]
@@ -238,6 +248,33 @@ with col_src:
                             f'({access_txt})</div>', unsafe_allow_html=True, help=i.get("access_reason"))
 
 # ---------------------------------------------------------------- Eingabe für den Agenten
+out_dir = OUT_ROOT / safe_name(sess["persona"])
+out_rel = out_dir.relative_to(REPO_DIR).as_posix()
+run_key = out_rel
+
+
+@st.fragment(run_every=3)
+def run_status() -> None:
+    """Fortschritt eines Agent-Laufs; lädt die Seite neu, sobald er fertig ist."""
+    stat = runner.status(run_key)
+    if not stat:
+        return
+    flag = f"run_seen_done_{run_key}"
+    if stat["running"]:
+        st.session_state[flag] = False
+        st.info(f"Der Agent arbeitet … {stat['seconds'] // 60}:{stat['seconds'] % 60:02d} min")
+        st.button("Abbrechen", key="run_stop", on_click=runner.stop, args=(run_key,))
+    elif stat["returncode"] == 0:
+        st.success(f"Fertig nach {stat['seconds'] // 60}:{stat['seconds'] % 60:02d} min. Ergebnisse im Studio.")
+    else:
+        st.warning(f"Der Agent wurde beendet (Code {stat['returncode']}). Details im Verlauf.")
+    with st.expander("Verlauf des Agenten"):
+        st.code(stat["tail"] or "Noch keine Ausgabe.", language=None)
+    if not stat["running"] and not st.session_state.get(flag):
+        st.session_state[flag] = True
+        st.rerun(scope="app")  # Studio zeigt die neuen Dateien
+
+
 with col_in:
     st.markdown('<p class="kb-col-title">Ausschreibung oder Situation</p>', unsafe_allow_html=True)
     if not selected:
@@ -260,33 +297,96 @@ with col_in:
             st.error(f"Die Eingabe konnte nicht gespeichert werden: {exc}")
     saved = st.session_state.get(f"chat_file_{sid}")
     if saved:
-        st.success("Bereit. Diese Zeile in OpenCode einfügen:")
-        st.code(f"Nutze den Skill bundles-kombinieren für {saved}", language=None)
-    st.markdown('<div class="kb-meta">OpenCode im Repo-Ordner starten. Der Agent sieht nur die verbundenen '
+        prompt = (f"Nutze den Skill bundles-kombinieren. Eingabe: {saved}. Erstelle das vollständige "
+                  f"Angebot (A, B, C, D) und lege die Dateien im Ordner {out_rel}/ ab.")
+        if runner.available():
+            running = runner.is_running(run_key)
+            if st.button("Agent starten", type="primary", disabled=running or not selected, key="run_start",
+                         help=f"Startet OpenCode mit {runner.model_label()}. Jeder Lauf kostet Guthaben."):
+                err = runner.start(run_key, prompt, out_dir)
+                if err:
+                    st.error(err)
+                else:
+                    st.toast("Agent gestartet.")
+            st.caption(f"Modell: {runner.model_label()} · jeder Lauf kostet Guthaben")
+        st.markdown('<div class="kb-meta">Oder selbst in OpenCode einfügen:</div>', unsafe_allow_html=True)
+        st.code(prompt, language=None)
+    run_status()
+    st.markdown('<div class="kb-meta">OpenCode läuft im Repo-Ordner. Der Agent sieht nur die verbundenen '
                 'Bundles und nur, was deine Persona darf. Änderungen hier gelten sofort.</div>',
                 unsafe_allow_html=True)
 
+
 # ---------------------------------------------------------------- Studio
+ARTIFACTS = [
+    ("A", "Angebotspräsentation", "A-praesentation.html", "für den Kunden"),
+    ("B", "Interne Bid Note", "B-bid-note.md", "nur intern"),
+    ("C", "Quellenkarte", "C-quellenkarte.md", "Aussage → Beleg"),
+    ("D", "Denkschritte", "D-denkschritte.md", "Weg zur Antwort"),
+]
+
+
+@st.dialog("Ergebnis", width="large")
+def artifact_view(code: str) -> None:
+    _, label, fname, _ = next(a for a in ARTIFACTS if a[0] == code)
+    path = out_dir / fname
+    try:
+        content = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        st.info("Diese Datei gibt es noch nicht.")
+        return
+    st.markdown(f"#### {code} · {label}")
+    st.caption(f"{out_rel}/{fname} · erstellt {datetime.fromtimestamp(path.stat().st_mtime):%d.%m. %H:%M}")
+    st.download_button("Herunterladen", content, file_name=fname, key=f"dl_{code}",
+                       mime="text/html" if fname.endswith(".html") else "text/markdown")
+    if fname.endswith(".html"):
+        # data:-URL = eigener, isolierter Ursprung: Agenten-HTML kommt nicht an die App heran
+        data = base64.b64encode(content.encode("utf-8")).decode("ascii")
+        st.iframe(f"data:text/html;charset=utf-8;base64,{data}", height=720)
+    else:
+        st.markdown(content)
+
+
 with col_studio:
     st.markdown('<p class="kb-col-title">Studio</p>', unsafe_allow_html=True)
-    for label in ("Angebotspräsentation", "Interne Bid Note", "Quellenkarte", "Anforderungs-Check"):
-        st.button(label, key=f"studio_{label}", disabled=True, width="stretch", help="Folgt in Runde 2")
+    any_file = False
+    for code, label, fname, hint in ARTIFACTS:
+        path = out_dir / fname
+        exists = path.exists()
+        any_file |= exists
+        when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
+        c1, c2 = st.columns([3, 2], vertical_alignment="center")
+        if c1.button(f"{code} · {label}", key=f"studio_{code}", disabled=not exists, width="stretch",
+                     help=hint):
+            artifact_view(code)
+        c2.markdown(f'<span class="kb-meta">{"erstellt " + when if exists else "noch offen"}</span>',
+                    unsafe_allow_html=True)
+    if not any_file:
+        st.markdown('<div class="kb-empty">Noch keine Ergebnisse für diese Persona. Ausschreibung '
+                    'bereitstellen und den Agenten starten.</div>', unsafe_allow_html=True)
 
-    st.markdown('<p class="kb-col-title" style="margin-top:24px">Zugriffsprotokoll</p>', unsafe_allow_html=True)
     entries = call(access.read_log, sess.get("session_id"), default=[]) or []
     allowed = sum(e.get("decision") == "allowed" for e in entries)
+    used = sorted({str(e.get("concept", "")).split(":", 1)[0] for e in entries
+                   if e.get("decision") == "allowed" and ":" in str(e.get("concept", ""))})
+    st.markdown('<p class="kb-col-title" style="margin-top:24px">Zugriffe in dieser Sitzung</p>',
+                unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3)
-    for col, num, label in ((c1, len(entries), "Zugriffe"), (c2, allowed, "erlaubt"),
+    for col, num, label in ((c1, len(used), "Bundles genutzt"), (c2, allowed, "erlaubt"),
                             (c3, len(entries) - allowed, "verweigert")):
         col.markdown(f"<div class='kb-num'>{num}</div><div class='kb-label'>{label}</div>", unsafe_allow_html=True)
+    if used:
+        st.markdown(" ".join(f"<span class='kb-pill muted'>{esc(b)}</span>" for b in used), unsafe_allow_html=True)
     if entries:
-        only_denied = st.toggle("Nur Verweigerungen", key=f"pv_denied_{sid}")
-        rows = [e for e in reversed(entries) if not only_denied or e.get("decision") == "denied"]
-        st.dataframe([{"Zeit": e.get("ts", "")[11:], "Aktion": e.get("action"), "Konzept": masked(e),
-                       "Entscheidung": "erlaubt" if e.get("decision") == "allowed" else "verweigert",
-                       "Grund": e.get("reason")} for e in rows], hide_index=True, width="stretch", height=260)
-        st.download_button("Protokoll exportieren (JSON)", json.dumps([dict(e, concept=masked(e)) for e in entries], ensure_ascii=False, indent=1),
-                           file_name=f"access-log-{sid}-{datetime.now():%H%M}.json", mime="application/json")
+        with st.expander("Zugriffsprotokoll"):
+            only_denied = st.toggle("Nur Verweigerungen", key=f"pv_denied_{sid}")
+            rows = [e for e in reversed(entries) if not only_denied or e.get("decision") == "denied"]
+            st.dataframe([{"Zeit": e.get("ts", "")[11:], "Aktion": e.get("action"), "Konzept": masked(e),
+                           "Entscheidung": "erlaubt" if e.get("decision") == "allowed" else "verweigert",
+                           "Grund": e.get("reason")} for e in rows], hide_index=True, width="stretch", height=260)
+            st.download_button("Protokoll exportieren (JSON)",
+                               json.dumps([dict(e, concept=masked(e)) for e in entries], ensure_ascii=False, indent=1),
+                               file_name=f"access-log-{sid}-{datetime.now():%H%M}.json", mime="application/json")
     else:
         st.markdown('<div class="kb-empty">Noch keine Zugriffe. Jede Suche und jedes Öffnen – von dir oder '
                     'deinem Agenten – erscheint hier mit Entscheidung und Grund.</div>', unsafe_allow_html=True)
