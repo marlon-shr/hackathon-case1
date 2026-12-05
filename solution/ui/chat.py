@@ -89,8 +89,8 @@ def new_id(sid: str) -> str:
 
 def active_id(out_dir: Path, sess: dict) -> str:
     """Offener Chat der Sitzung: "chat" aus session.json, wenn gültig, sonst die Session-ID (wie bisher)."""
-    cid = sess.get("chat")
-    if valid_id(cid) and (str(cid).startswith(str(sess.get("session_id") or "")) or _file(out_dir, cid).is_file()):
+    cid, sid = sess.get("chat"), str(sess.get("session_id") or "")
+    if valid_id(cid) and ((sid and str(cid).startswith(sid)) or _file(out_dir, cid).is_file()):
         return str(cid)
     return re.sub(r"[^A-Za-z0-9_-]+", "-", str(sess.get("session_id") or "-"))
 
