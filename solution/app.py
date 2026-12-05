@@ -28,7 +28,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import chat, check, rechte, runner  # noqa: E402
+    from ui import chat, check, rechte, runner, tokens  # noqa: E402
     from ui.i18n import LANG_KEY, lang, t  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
@@ -289,6 +289,8 @@ sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])
 me = personas[sess["persona"]]
 out_dir = OUT_ROOT / safe_name(sess["persona"])
+# Tokenvorhersage: sichtbarer Wissensumfang je Bundle für diese Persona (ui/tokens.py)
+KNOW = call(tokens.knowledge, platform, sess["persona"], access.can_read, default={}) or {}
 out_rel = out_dir.relative_to(REPO_DIR).as_posix()
 run_key = out_rel
 ARTIFACTS = [(code, t(f"art_{code}"), fname, t(f"art_{code}_h")) for code, fname in
@@ -305,6 +307,66 @@ def access_numbers() -> tuple[list[dict], int, list[str]]:
     return entries, allowed, used
 
 
+# ---------------------------------------------------------------- Tokenvorhersage
+def run_meta() -> dict:
+    """Was ein Lauf mitbekommt, damit er danach nachgemessen werden kann."""
+    return {"persona": sess["persona"], "bundles": list(selected), "knowledge": sum(KNOW.get(b, 0) for b in selected)}
+
+
+def forecast(task: str, knowledge: int) -> dict | None:
+    try:
+        return tokens.predict(task, knowledge, runner.model())
+    except Exception:
+        return None
+
+
+def forecast_line(f: dict, with_dur: bool = True) -> str:
+    lg = lang()
+    dur = t("fc_dur", m=max(1, round(f["seconds"] / 60))) if with_dur and f["seconds"] >= 60 else ""
+    return t("fc_line", tok=tokens.fmt(f["tokens"], lg), lo=tokens.fmt(f["lo"], lg), hi=tokens.fmt(f["hi"], lg),
+             usd=tokens.fmt_usd(f["cost"], lg), dur=dur)
+
+
+def forecast_box() -> None:
+    """Vorhersage für die aktuelle Auswahl + Tabelle „wie viele Bundles → wie viel“."""
+    kn = sum(KNOW.get(b, 0) for b in selected)
+    fc = {task: forecast(task, kn) for task in tokens.TASKS}
+    help_n = sum(f["n"] for f in fc.values() if f)
+    title = f'<p class="kb-col-title">{t("fc_title")}</p>'
+    if not selected:
+        st.markdown(title + f'<div class="kb-fc kb-meta">{t("fc_pick")}</div>', unsafe_allow_html=True)
+    elif not any(fc.values()):
+        st.markdown(title + f'<div class="kb-fc kb-meta">{t("fc_none")}</div>', unsafe_allow_html=True)
+    else:
+        rows = "".join(f'<div class="kb-fc-row"><span>{t(label)}</span><span>{forecast_line(f)}</span></div>'
+                       for label, f in (("fc_offer", fc["angebot"]), ("fc_question", fc["frage"])) if f)
+        note = t("fc_help", n=help_n) + ("" if all(f["same_model"] for f in fc.values() if f) else t("fc_other_model"))
+        st.markdown(title + f'<div class="kb-fc" title="{esc(note)}">{rows}<div class="kb-meta">'
+                    f'{t("fc_basis", n=len(selected), kn=tokens.fmt(kn, lang()))}</div></div>', unsafe_allow_html=True)
+    sizes = [v for v in KNOW.values() if v > 0]
+    if sizes and samples_exist():
+        avg = sum(sizes) / len(sizes)
+        head = "".join(f"<th>{t(x)}</th>" for x in ("fc_col_n", "fc_offer", "fc_question"))
+        body = ""
+        for k in range(1, len(sizes) + 1):
+            cells = []
+            for task in tokens.TASKS:
+                f = forecast(task, int(avg * k))
+                cells.append(f"≈ {tokens.fmt(f['tokens'], lang())} · {tokens.fmt_usd(f['cost'], lang())}" if f else "–")
+            body += (f'<tr class="{"on" if k == len(selected) else ""}"><td>{k}</td>'
+                     + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+        with st.expander(t("fc_table"), key="exp_fc_table"):
+            st.markdown(f'<table class="kb-fc-table"><tr>{head}</tr>{body}</table>'
+                        f'<div class="kb-meta">{t("fc_table_note")}</div>', unsafe_allow_html=True)
+
+
+def samples_exist() -> bool:
+    try:
+        return bool(tokens.samples())
+    except Exception:
+        return False
+
+
 # ---------------------------------------------------------------- Start: Chat mit dem Agenten + Kacheln
 def step_text(step) -> str:
     """Werkzeugaufruf des Agenten (aus ui/chat.py: (werkzeug, eingabe, status)) als verständlicher Satz."""
@@ -319,7 +381,7 @@ def ask(question: str) -> None:
     question = (question or "").strip()
     if not question:
         return
-    err = chat.ask(out_dir, sid, question)
+    err = chat.ask(out_dir, sid, question, run_meta())
     if err:
         st.session_state["_chat_err"] = err
 
@@ -410,8 +472,10 @@ def view_home() -> None:
                         unsafe_allow_html=True)
             st.button(t("change_sources"), key="go_sources_inline", type="tertiary", on_click=go, args=("sources",))
         if runner.available() and selected:
-            st.markdown(f'<div class="kb-meta kb-center-text">{t("chat_cost", model=esc(runner.model_label()))}</div>',
-                        unsafe_allow_html=True)
+            f = forecast("frage", run_meta()["knowledge"])
+            extra = f" · {t('fc_question')}: {forecast_line(f, with_dur=False)}" if f else ""
+            st.markdown(f'<div class="kb-meta kb-center-text">{t("chat_cost", model=esc(runner.model_label()))}'
+                        f'{extra}</div>', unsafe_allow_html=True)
 
     # Drei Kacheln: ganze Kachel ist ein (unsichtbarer) Button, der den Bereich öffnet
     infos = call(tools.list_bundles, default=[]) or []
@@ -473,6 +537,7 @@ def view_sources() -> None:
         infos = call(tools.list_bundles, default=[]) or []
         st.markdown(f'<p class="kb-col-title">{t("bundles_title")}</p>'
                     f'<p class="kb-count">{t("count", n=len(selected), total=len(infos))}</p>', unsafe_allow_html=True)
+        forecast_box()
         groups: dict[str, list] = {}
         for i in infos:
             groups.setdefault(i["kind"], []).append(i)
@@ -497,9 +562,15 @@ def view_sources() -> None:
                         st.rerun()
                     desc = i.get("description") or t("no_desc")
                     tip = t("card_tip", team=i.get("team") or t("team_unknown"), date=fmt_date(i.get("updated")))
+                    # Was dieses Bundle zusätzlich kostet (Grundlast des Skills zählt nicht doppelt)
+                    rest = sum(KNOW.get(b, 0) for b in selected if b != i["id"])
+                    f1, f0 = forecast("angebot", rest + KNOW.get(i["id"], 0)), forecast("angebot", rest)
+                    add = (f1["tokens"] - (f0["tokens"] if f0 else 0)) if f1 and i["visible_concepts"] else 0
+                    fc_txt = f' · {t("fc_card", tok=tokens.fmt(add, lang()))}' if add > 0 else ""
                     st.markdown(f'<div class="kb-desc" title="{esc(i.get("access_reason"))}">{esc(desc)}</div>'
                                 f'<div class="kb-meta" title="{esc(tip)}">'
-                                f'{t("card_meta_short", n=i["concepts"], acc=access_txt)}</div>', unsafe_allow_html=True)
+                                f'{t("card_meta_short", n=i["concepts"], acc=access_txt)}{fc_txt}</div>',
+                                unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- Angebot: Eingabe + Studio
@@ -516,6 +587,10 @@ def run_status() -> None:
         st.button(t("cancel"), key="run_stop", on_click=runner.stop, args=(run_key,))
     elif stat["returncode"] == 0:
         st.success(t("done", t=f"{stat['seconds'] // 60}:{stat['seconds'] % 60:02d}"))
+        m, pred = stat.get("tokens"), st.session_state.get(f"fc_pred_{run_key}")
+        if m:
+            st.markdown(f'<div class="kb-meta">{t("fc_measured", tok=tokens.fmt(m["total"], lang()), usd=tokens.fmt_usd(m["cost"], lang()), pred=tokens.fmt(pred, lang()) if pred else "–")}</div>',
+                        unsafe_allow_html=True)
     else:
         st.warning(t("ended", code=stat["returncode"]))
     with st.expander(t("agent_log")):
@@ -578,12 +653,17 @@ def view_proposal() -> None:
                 running = runner.is_running(run_key)
                 if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
                              help=t("start_help", model=runner.model_label())):
-                    err = runner.start(run_key, prompt, out_dir)
+                    st.session_state[f"fc_pred_{run_key}"] = (forecast("angebot", run_meta()["knowledge"]) or {}).get("tokens")
+                    err = runner.start(run_key, prompt, out_dir, run_meta())
                     if err:
                         st.error(err)
                     else:
                         st.toast(t("agent_started"))
                 st.caption(t("model_caption", model=runner.model_label()))
+                f = forecast("angebot", run_meta()["knowledge"]) if selected else None
+                if f:
+                    st.markdown(f'<div class="kb-meta" title="{esc(t("fc_help", n=f["n"]))}">{t("fc_title")}: '
+                                f'{forecast_line(f)}</div>', unsafe_allow_html=True)
             with st.expander(t("manual_start"), key="exp_manual"):
                 st.markdown(f'<div class="kb-meta">{t("paste_yourself")}</div>', unsafe_allow_html=True)
                 st.code(prompt, language=None)

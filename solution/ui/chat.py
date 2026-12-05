@@ -17,7 +17,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from . import runner
+from . import runner, tokens
 
 PROMPT = ("Nutze den Skill bundles-kombinieren. Beantworte die Frage direkt hier im Chat, so kurz wie "
           "möglich und so ausführlich wie nötig. Belege jede Aussage mit der Konzept-ID in Backticks "
@@ -128,8 +128,9 @@ def any_running() -> bool:
     return any(r["proc"].poll() is None for r in list(PROCS.values()))
 
 
-def ask(out_dir: Path, sid: str, question: str) -> str | None:
-    """Startet die Antwort im Hintergrund. Rückgabe: Fehlermeldung oder None."""
+def ask(out_dir: Path, sid: str, question: str, meta: dict | None = None) -> str | None:
+    """Startet die Antwort im Hintergrund. Rückgabe: Fehlermeldung oder None.
+    meta (persona, bundles, knowledge): Lauf wird danach für die Tokenvorhersage nachgemessen."""
     question = question.strip()
     if not question:
         return "Bitte eine Frage eingeben."
@@ -154,7 +155,7 @@ def ask(out_dir: Path, sid: str, question: str) -> str | None:
                                 stdin=subprocess.DEVNULL, creationflags=flags)
     except Exception as exc:
         return f"Der Agent konnte nicht gestartet werden: {exc}"
-    PROCS[str(events)] = {"proc": proc, "files": (out_f, err_f), "started": time.time()}
+    PROCS[str(events)] = {"proc": proc, "files": (out_f, err_f), "started": time.time(), "meta": meta}
     turns.append({"q": question, "ts": datetime.now().isoformat(timespec="seconds"), "status": "running",
                   "events": events.name, "model": model or "Standard", "answer": "", "steps": [],
                   "oc_session": prev, "seconds": 0})
@@ -196,6 +197,12 @@ def refresh(out_dir: Path, sid: str) -> tuple[list[dict], bool]:
                    -9: "Unterbrochen (Oberfläche wurde neu gestartet)."}.get(code, "Abgebrochen." if code < 0 else "") or _short(" ".join(tail[-3:]), 300) \
                 or f"OpenCode endete mit Code {code}."
         t["status"] = "done" if code == 0 and info["text"] else "failed"
+        if run and run.get("meta") and t["status"] == "done":   # Tokens nachmessen für die Vorhersage
+            try:
+                m = tokens.record("frage", run["meta"], run["started"], time.time())
+                t["tokens"] = m and {k: m[k] for k in ("total", "cost")}
+            except Exception:
+                pass
         t["error"] = "" if t["status"] == "done" else (err or "Keine Antwort erhalten.")
         changed = finished = True
     if changed or any(t.get("status") == "running" for t in turns):
