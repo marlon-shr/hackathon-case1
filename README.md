@@ -41,7 +41,7 @@ Nützlich:
 | `solution/ui/chat.py` | Chat mit dem Agenten (Fragen, Rückfragen, Quellen öffnen) |
 | `solution/ui/rechte.py` | „Was darf ich sehen?“: Rechte der Persona je Bundle, gesperrte Konzepte nach Grund gezählt |
 | `solution/kb/` | Plattform: Bundles laden, Suche, Zugriffsprüfung, Schwärzung, MCP-Server |
-| `solution/policy.yaml` · `registry.yaml` | Rollen und Regeln · registrierte Bundles |
+| `solution/policy.yaml` · `registry.yaml` · `synonyme.yaml` | Rollen und Regeln · registrierte Bundles · Glossar Deutsch→Englisch für die Suche |
 | `solution/.opencode/skills/` | Skill `bundles-kombinieren` |
 | `solution/evidence/T1–T5` | Nachweise je Aufgabe, aus echten Läufen erzeugt |
 | `solution/evidence/T4/zugriffsregel.md` | Zugriffsregel auf einer Seite |

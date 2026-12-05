@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from . import access, redact, session
 from .okf import Concept
-from .registry import get_platform
+from .registry import expand_query, get_platform
 
 NOT_AVAILABLE = "Nicht gefunden oder kein Zugriff (Policy)."
 SNIPPET_MAX = 300
@@ -98,7 +98,7 @@ def search(query: str, bundle: str | None = None, limit: int = 8) -> str:
         if not _visible(s, c, "search", query):
             continue
         meta, body = redact.concept(p, s.get("persona"), c)
-        sn = redact.snippet(query, meta, body)
+        sn = redact.snippet(expand_query(query), meta, body)   # dieselben Begriffe wie die Suche
         if sn is None:
             continue  # Treffer nur im geschwärzten Teil -> zählt nicht (kein Seitenkanal)
         n += 1
