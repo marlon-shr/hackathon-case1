@@ -1,4 +1,6 @@
-# Proposal Intelligence – Team Marlon & Jona
+<p align="center"><img src="assets/logo/openbrain-logo-transparent.png" alt="OpenBrain by Cumulus Cloud Consulting" width="520"></p>
+
+# OpenBrain – Team Marlon & Jona
 
 > **Case 1 · Capgemini.** Wissen von 3C liegt in vielen einzelnen „Knowledge Bundles“. Unsere Plattform macht daraus einen Katalog, aus dem jede:r per Klick die passenden Bundles mit dem eigenen KI-Agenten verbindet – und der Agent sieht dabei nur, was die Person sehen darf.
 
@@ -53,6 +55,7 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit, SQLite FTS5 (Python-Standardbibliothek)
 - **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt). Skill-Format und Rechte laut opencode.ai/docs
 - **Design:** Aufbau mit drei Spalten (Quellen | Eingabe | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.
+- **Logo und Name „OpenBrain“:** vom Team erstellt (`assets/logo/`)
 - **Daten:** Knowledge Bundles (OKF 0.2) und Ferrostahl-RfP vom Case-Partner Capgemini, unverändert in `bundles/` und `challenge/`
 
 ---

@@ -2,7 +2,7 @@
    Grundfarben kommen aus .streamlit/config.toml, hier nur Tokens für eigene Elemente. */
 :root {
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --accent: #0071E3; --surface: #F5F5F7; --muted: #6E6E73; --line: #E5E5EA;
+  --accent: #0966E8; --surface: #F5F5F7; --muted: #6E6E73; --line: #E5E5EA;
   --ok: #34C759; --warn: #FF9F0A; --bad: #FF3B30;
   --card-edge: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
   --card-edge-hover: 0 2px 4px rgba(0,0,0,.05), 0 10px 28px rgba(0,0,0,.08);
@@ -30,10 +30,29 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .st-key-persona_pick label p { color: var(--muted); font-size: 0.78rem; }
 .kb-who { text-align: right; color: var(--muted); font-size: 0.8rem; margin-top: -8px; }
 
-/* ---------- Leerer Zustand ohne Persona: eine klare Aussage */
-.kb-hero { max-width: 720px; margin: 12vh auto 0; text-align: center; animation: kb-in 400ms var(--ease) both; }
-.kb-hero h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 16px; }
-.kb-hero p { color: var(--muted); font-size: 1.15rem; line-height: 1.55; }
+/* ---------- Logo (Quelle: assets/logo) */
+.kb-logo img { display: block; width: auto; max-width: 100%; }
+
+/* ---------- Startseite: Logo, eine Aussage, drei Schritte, Persona wählen */
+.kb-hero { max-width: 760px; margin: 6vh auto 0; text-align: center; animation: kb-in 400ms var(--ease) both; }
+.kb-hero .kb-logo img { margin: 0 auto 40px; }
+.kb-hero h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 16px; }
+.kb-hero p { color: var(--muted); font-size: 1.15rem; line-height: 1.55; margin: 0 auto; max-width: 62ch; }
+.kb-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin: 48px auto 0;
+            animation: kb-in 450ms var(--ease) 80ms both; }
+.kb-steps > div { background: var(--surface); border-radius: 16px; padding: 24px; }
+.kb-steps span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+                 font-size: 0.8rem; font-weight: 700; color: var(--accent);
+                 background: color-mix(in srgb, var(--accent) 12%, transparent); margin-bottom: 12px; }
+.kb-steps b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.kb-steps p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin: 0; }
+.kb-center { text-align: center; margin-top: 48px !important; }
+[class*="st-key-persona-"] { border-radius: 16px; padding: 16px; box-shadow: var(--card-edge);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); animation: kb-in 400ms var(--ease) 120ms both; }
+[class*="st-key-persona-"]:hover { transform: translateY(-2px); box-shadow: var(--card-edge-hover); }
+.kb-persona { min-height: 88px; }
+.kb-persona b { display: block; font-size: 1rem; margin-bottom: 4px; }
+@media (max-width: 900px) { .kb-steps { grid-template-columns: 1fr; } }
 
 /* ---------- Spaltentitel, Texte, Zahlen */
 .kb-col-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
