@@ -78,7 +78,7 @@ Problem → Lösung (was, für wen) → Demo (wichtigster Workflow) → Impact �
 ---
 
 ## Unser Case (nach 10:45 ausfüllen)
-- **Gewählter Case:** —
+- **Gewählter Case:** Case 1 · Proposal Intelligence (Plan: `docs/plan.md`, Überblick: `docs/ueberblick.md`)
 - **Warum dieser Case:** —
 - **Notizen aus der Vorstellung (wörtlich, was die Partner betonen):**
   - —
@@ -87,14 +87,15 @@ Problem → Lösung (was, für wen) → Demo (wichtigster Workflow) → Impact �
 
 ## Offene Fragen an die Partner (bis 13:00 sammeln!)
 Case 1 (Details in `docs/ueberblick.md`):
-- Darf AluTech die **internal**-Inhalte von Ferrostahl sehen, oder nur **public**? Gilt „high-level“ als eigene Stufe?
+- ~~Darf AluTech die internal-Inhalte von Ferrostahl sehen?~~ Entschieden: Konkurrenz = public + internal ohne Personen- und Kontaktdaten, nie confidential (siehe `docs/plan.md`). Nur noch bestätigen lassen.
 - Was dürfen Claudia Mertens (SAP-Portfolio) und die neue Person aus den Account-Bundles sehen?
-- Muss die Verbindung zu OpenCode zwingend über MCP laufen, oder reicht ein anderer Weg (Skill und lokale API)?
+- ~~Muss es OpenCode sein?~~ Entschieden: Wir nutzen OpenCode (Key vorhanden) mit unserem MCP-Server.
 - Darf der Agent sagen „dazu gibt es vertrauliche Inhalte“, oder muss er verschweigen, dass es sie gibt?
 - Sollen Preise in der Präsentation konkrete Euro-Beträge enthalten, oder genügen Modell und Spanne?
 - Wie laufen die Live-Proben ab: auf unserem Rechner, mit Persona-Wechsel in der Oberfläche?
 - Welches OpenCode-Setup und welche Modelle werden gestellt, gibt es Limits?
 - Präsentation 5 Min. (Aufgabe) oder 6 Min. (Event), Demo inklusive?
+- Kommt der neue Fall in der Demo als Freitext oder als vollständige Ausschreibung, und in welchem Dateiformat?
 
 ## Notizen
 - —
