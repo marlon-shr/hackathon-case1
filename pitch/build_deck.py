@@ -338,13 +338,8 @@ def build():
 
     # 7 · Überleitung zur Live-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Live-Demo.",
-         size=54, bold=True, spacing=-100)
-    three_cards(s, Inches(2.85), [
-        ("01", "Bundles verbinden", "Delphine tippt ihr Thema – ein Klick, und ihr Agent kennt die passenden Bundles."),
-        ("02", "Angebot prüfen", "Präsentation, Bid Note und Quellenkarte – jede Aussage mit Quelle."),
-        ("03", "Konkurrenz abwehren", "Teodoro von AluTech versucht mitzulesen. Das Access-Log zeigt, was passiert."),
-    ])
+    text(s, MARGIN, Inches(3.0), content_w, Inches(1.2), "Die Live-Demo.",
+         size=54, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
     notes(s, "Jona",
           "Genug Folien. Jetzt zeigen wir euch OpenBrain live: Delphine aus dem Ferrostahl-Team baut ihr "
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
