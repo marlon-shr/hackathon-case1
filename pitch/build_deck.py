@@ -1,0 +1,354 @@
+"""Baut pitch/openbrain-pitch-teil1.pptx (Pitch Teil 1, ca. 2:45 Min.).
+
+Zahlen auf den Folien werden beim Bauen aus bundles/ gezählt, nichts ist fest eingetragen.
+Noch nicht gemessene Werte stehen als Platzhalter [XX] auf den Folien.
+
+Start:  python pitch/build_deck.py
+"""
+from __future__ import annotations
+
+import collections
+import pathlib
+import re
+
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BUNDLES = ROOT / "bundles"
+LOGO_LIGHT = ROOT / "assets/logo/openbrain-logo-transparent.png"
+LOGO_DARK = ROOT / "assets/logo/openbrain-logo-dark.png"
+OUT = ROOT / "pitch/openbrain-pitch-teil1.pptx"
+
+# Design-Tokens (apple-design), Akzent aus dem Logo (assets/logo/README.md)
+FONT = "Segoe UI"
+FONT_BOLD = "Segoe UI Semibold"
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+SURFACE = RGBColor(0xF5, 0xF5, 0xF7)
+TEXT = RGBColor(0x1D, 0x1D, 0x1F)
+TEXT_2 = RGBColor(0x6E, 0x6E, 0x73)
+LINE = RGBColor(0xE5, 0xE5, 0xEA)
+ACCENT = RGBColor(0x09, 0x66, 0xE8)
+DARK_BG = RGBColor(0x11, 0x11, 0x13)
+DARK_SURFACE = RGBColor(0x1C, 0x1C, 0x1E)
+DARK_TEXT = RGBColor(0xF5, 0xF5, 0xF7)
+DARK_TEXT_2 = RGBColor(0xA1, 0xA1, 0xA6)
+DARK_ACCENT = RGBColor(0x0A, 0x84, 0xFF)
+
+W, H = Inches(13.333), Inches(7.5)
+MARGIN = Inches(0.9)
+
+
+# ---------------------------------------------------------------- Zahlen
+def count_bundles() -> dict:
+    """Ein Bundle = ein Ordner unter bundles/account bzw. bundles/portfolio.
+    Konzepte = alle .md-Dateien außer index.md und log.md."""
+    per_bundle: dict[str, collections.Counter] = {}
+    for group in ("account", "portfolio"):
+        for bundle in sorted((BUNDLES / group).iterdir()):
+            if not bundle.is_dir():
+                continue
+            c: collections.Counter = collections.Counter()
+            for f in bundle.rglob("*.md"):
+                if f.name in ("index.md", "log.md"):
+                    continue
+                text = f.read_text(encoding="utf-8", errors="replace")
+                m = re.search(r"^sensitivity:\s*([\w-]+)", text, re.M)
+                c[m.group(1) if m else "ohne Angabe"] += 1
+            per_bundle[f"{group}/{bundle.name}"] = c
+    total: collections.Counter = collections.Counter()
+    for c in per_bundle.values():
+        total += c
+    return {
+        "bundles": len(per_bundle),
+        "concepts": sum(total.values()),
+        "sensitivity": dict(total),
+        "per_bundle": {k: dict(v) | {"_sum": sum(v.values())} for k, v in per_bundle.items()},
+    }
+
+
+# ---------------------------------------------------------------- Bausteine
+def new_slide(prs, dark=False):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])  # leer
+    bg = slide.background.fill
+    bg.solid()
+    bg.fore_color.rgb = DARK_BG if dark else WHITE
+    return slide
+
+
+def text(slide, x, y, w, h, content, size=20, color=TEXT, bold=False,
+         align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, spacing=None, line=1.1):
+    """content: str oder Liste von (text, farbe) Runs in einer Zeile."""
+    box = slide.shapes.add_textbox(x, y, w, h)
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = anchor
+    for side in ("left", "right", "top", "bottom"):
+        setattr(tf, f"margin_{side}", 0)
+    p = tf.paragraphs[0]
+    p.alignment = align
+    p.line_spacing = line
+    runs = content if isinstance(content, list) else [(content, color)]
+    for t, c in runs:
+        r = p.add_run()
+        r.text = t
+        r.font.size = Pt(size)
+        r.font.name = FONT_BOLD if bold else FONT
+        r.font.bold = False  # Semibold-Schnitt statt künstlichem Fett
+        r.font.color.rgb = c
+        if spacing is not None:  # Laufweite in 1/100 pt (eng gesetzte Headlines)
+            r.font._element.set("spc", str(spacing))
+    return box
+
+
+def bullets(slide, x, y, w, items, size=28, color=TEXT, gap=Pt(18), mark=ACCENT):
+    box = slide.shapes.add_textbox(x, y, w, Inches(3))
+    tf = box.text_frame
+    tf.word_wrap = True
+    for side in ("left", "right", "top", "bottom"):
+        setattr(tf, f"margin_{side}", 0)
+    for i, item in enumerate(items):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.space_after = gap
+        r0 = p.add_run()
+        r0.text = "—  "
+        r0.font.size, r0.font.name, r0.font.color.rgb = Pt(size), FONT, mark
+        r = p.add_run()
+        r.text = item
+        r.font.size, r.font.name, r.font.color.rgb = Pt(size), FONT, color
+    return box
+
+
+def card(slide, x, y, w, h, fill=SURFACE, radius=0.12):
+    shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h)
+    shp.adjustments[0] = radius
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = fill
+    shp.line.fill.background()
+    shp.shadow.inherit = False  # kein Standard-Schatten
+    return shp
+
+
+def node(slide, x, y, w, h, title, sub, accent=False):
+    shp = card(slide, x, y, w, h, fill=ACCENT if accent else SURFACE, radius=0.16)
+    tf = shp.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    for side in ("left", "right"):
+        setattr(tf, f"margin_{side}", Inches(0.12))
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.add_run()
+    r.text = title
+    r.font.size, r.font.name = Pt(18), FONT_BOLD
+    r.font.color.rgb = WHITE if accent else TEXT
+    p2 = tf.add_paragraph()
+    p2.alignment = PP_ALIGN.CENTER
+    p2.space_before = Pt(4)
+    r2 = p2.add_run()
+    r2.text = sub
+    r2.font.size, r2.font.name = Pt(13), FONT
+    r2.font.color.rgb = RGBColor(0xDC, 0xE8, 0xFC) if accent else TEXT_2
+    return shp
+
+
+def arrow(slide, x1, y1, x2, y2, color=TEXT_2, dashed=False):
+    conn = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, x1, y1, x2, y2)
+    conn.line.color.rgb = color
+    conn.line.width = Pt(1.75)
+    ln = conn.line._get_or_add_ln()
+    if dashed:
+        dash = ln.makeelement(qn("a:prstDash"), {"val": "dash"})
+        ln.append(dash)
+    tail = ln.makeelement(qn("a:tailEnd"), {"type": "triangle", "w": "med", "len": "med"})
+    ln.append(tail)
+    return conn
+
+
+def logo(slide, path, center_x, y, height):
+    pic = slide.shapes.add_picture(str(path), 0, y, height=height)
+    pic.left = int(center_x - pic.width / 2)
+    return pic
+
+
+def notes(slide, speaker, body):
+    slide.notes_slide.notes_text_frame.text = f"Sprecher: {speaker}\n\n{body}"
+
+
+def eyebrow(slide, label, dark=False):
+    text(slide, MARGIN, Inches(0.85), Inches(8), Inches(0.4), label.upper(), size=14,
+         color=DARK_ACCENT if dark else ACCENT, bold=True, spacing=150)
+
+
+# ---------------------------------------------------------------- Folien
+def build():
+    import sys
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    z = count_bundles()
+    n_b, n_c = z["bundles"], z["concepts"]
+    n_conf = z["sensitivity"].get("confidential", 0)
+    print(f"Gezählt: {n_b} Bundles, {n_c} Konzepte, je sensitivity: {z['sensitivity']}")
+    for k, v in z["per_bundle"].items():
+        print(f"  {k}: {v}")
+
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = W, H
+    content_w = W - 2 * MARGIN
+
+    # 1 · Titel
+    s = new_slide(prs)
+    # Logo enthält Wortmarke "OpenBrain" und Unterzeile "by Cumulus Cloud Consulting"
+    logo(s, LOGO_LIGHT, W / 2, Inches(2.7), Inches(1.75))
+    text(s, MARGIN, Inches(6.55), content_w, Inches(0.4),
+         "Marlon & Jona  ·  START Stuttgart AI Hackathon × Capgemini  ·  Case 1 Proposal Intelligence",
+         size=13, color=TEXT_2, align=PP_ALIGN.CENTER)
+    notes(s, "Marlon",
+          "Hallo, wir sind Marlon und Jona. Wir zeigen euch OpenBrain – "
+          "das Gehirn von Cumulus Cloud Consulting, offen für alle, die es brauchen, "
+          "und verschlossen für alle anderen.")
+
+    # 2 · Hook (dunkel, eine große Zahl)
+    s = new_slide(prs, dark=True)
+    eyebrow(s, "Ausschreibung FS-IT-2026-117 · Ferrostahl", dark=True)
+    text(s, MARGIN, Inches(1.55), content_w, Inches(2.6), str(n_conf), size=180,
+         color=DARK_ACCENT, bold=True, spacing=-400, line=0.9)
+    text(s, MARGIN, Inches(4.25), content_w, Inches(0.7), "vertrauliche Dateien.",
+         size=40, color=DARK_TEXT, bold=True, spacing=-50)
+    text(s, MARGIN, Inches(5.2), Inches(10.5), Inches(1.2),
+         f"Das Wissen für ein Angebot liegt in {n_b} Bundles mit {n_c} Dateien. "
+         f"Und AluTech, der Konkurrent von Ferrostahl, ist ebenfalls Kunde.",
+         size=22, color=DARK_TEXT_2, line=1.25)
+    notes(s, "Jona",
+          f"Ferrostahl schreibt ein SAP-Projekt aus. Um zu gewinnen, braucht 3C sein ganzes Wissen: "
+          f"Es steckt in {n_b} Bundles mit {n_c} Dateien. {n_conf} davon sind vertraulich. "
+          f"Und das Heikle: Auch AluTech ist unser Kunde – der direkte Konkurrent von Ferrostahl. "
+          f"Was Ferrostahl uns anvertraut, darf niemals im AluTech-Team landen.")
+
+    # 3 · Problem
+    s = new_slide(prs)
+    eyebrow(s, "Problem")
+    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Gutes Wissen. Falscher Zugang.",
+         size=54, bold=True, spacing=-100)
+    bullets(s, MARGIN, Inches(3.0), Inches(10.5), [
+        "Experten sind rar – und das Wissen steckt in ihren Köpfen.",
+        "Die Frist ist kurz – Suchen kostet Tage.",
+        "Ein Zugriffsfehler ist ein Vertrauensbruch.",
+    ], size=28, gap=Pt(26))
+    notes(s, "Marlon",
+          "Drei Dinge machen das schwer. Erstens: Die Leute, die wissen, was bei Ferrostahl wirklich los ist, "
+          "sind rar und sitzen in fünf anderen Projekten. Zweitens: Die Frist ist kurz, und Suchen in "
+          "hunderten Dateien kostet Tage. Drittens: Ein einziger Zugriffsfehler – und ein Kunde sieht "
+          "Interna eines anderen. Das ist kein Bug, das ist ein Vertrauensbruch.")
+
+    # 4 · Lösung
+    s = new_slide(prs)
+    eyebrow(s, "Lösung")
+    text(s, MARGIN, Inches(2.0), content_w, Inches(2.6),
+         [("OpenBrain gibt jedem Bid‑Team einen KI‑Agenten, der ", TEXT),
+          ("alles Firmenwissen nutzt, das es sehen darf", ACCENT),
+          (" – und nichts darüber hinaus.", TEXT)],
+         size=40, bold=True, spacing=-80, line=1.12)
+    text(s, MARGIN, Inches(5.4), Inches(10.5), Inches(0.9),
+         "Bundles finden, verbinden und kombinieren – von der Ausschreibung zum belegten Angebot.",
+         size=22, color=TEXT_2, line=1.25)
+    notes(s, "Jona",
+          "Unsere Lösung: OpenBrain. Jedes Bid-Team bekommt einen KI-Agenten, der alles Firmenwissen "
+          "nutzt, das es sehen darf – und nichts darüber hinaus. Man findet Bundles, verbindet sie mit "
+          "einem Klick und kommt von der Ausschreibung zu einem Angebot, in dem jede Aussage eine Quelle hat. "
+          "Für Bid Manager ohne Technikwissen – ohne Kommandozeile, ohne Konfiguration.")
+
+    # 5 · Architektur
+    s = new_slide(prs)
+    eyebrow(s, "Architektur")
+    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
+         size=38, bold=True, spacing=-80)
+    nodes = [
+        ("Oberfläche", "Katalog & Studio"),
+        ("Sitzung", "Persona + Bundles"),
+        ("OpenCode", "Agent + Skill"),
+        ("MCP-Bundle-Server", "Policy-Prüfung"),
+        ("Index", f"{n_b} Bundles · Volltext"),
+    ]
+    nw, nh, gap = Inches(1.95), Inches(1.25), Inches(0.5)
+    total_w = len(nodes) * nw + (len(nodes) - 1) * gap
+    x0, y0 = int((W - total_w) / 2), Inches(3.0)
+    centers = []
+    for i, (t, sub) in enumerate(nodes):
+        x = x0 + i * (nw + gap)
+        node(s, x, y0, nw, nh, t, sub, accent=(i == 3))
+        centers.append(x + nw // 2)
+        if i:
+            arrow(s, x - gap + Inches(0.08), y0 + nh // 2, x - Inches(0.08), y0 + nh // 2)
+    # Access-Log unter dem MCP-Server
+    lw, lh = Inches(1.95), Inches(0.85)
+    lx, ly = centers[3] - lw // 2, y0 + nh + Inches(0.55)
+    node(s, lx, ly, lw, lh, "Access-Log", "jede Entscheidung")
+    arrow(s, centers[3], y0 + nh + Inches(0.06), centers[3], ly - Inches(0.06), dashed=True)
+    text(s, MARGIN, Inches(6.6), content_w, Inches(0.4),
+         "Streamlit  ·  OpenCode  ·  MCP Python SDK  ·  SQLite FTS5  ·  "
+         "policy.yaml  ·  Claude Haiku 5.5 über OpenRouter",
+         size=14, color=TEXT_2, align=PP_ALIGN.CENTER)
+    notes(s, "Marlon",
+          "So funktioniert es. In der Oberfläche wählt man Persona und Bundles, das landet in der Sitzung. "
+          "Der Agent läuft in OpenCode und hat keinen Dateizugriff. Er kommt nur über unseren MCP-Server "
+          "an Wissen – und dort prüft eine Policy jede einzelne Anfrage gegen Rolle und Sensitivität, "
+          "bevor der Index antwortet. Jede Entscheidung landet im Access-Log. "
+          "Deshalb hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der Datenschicht, nicht im Prompt.")
+
+    # 6 · Zahlen
+    s = new_slide(prs)
+    eyebrow(s, "Wirkung")
+    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
+         size=54, bold=True, spacing=-100)
+    cards = [
+        ("[XX] Min.", "bis zum Entwurf", "statt [XX] Tagen Suche"),
+        ("[XX]", "Bundles kombiniert", "aus Account und Portfolio"),
+        ("[XX] %", "Aussagen mit Quelle", "jede Zusage nachprüfbar"),
+    ]
+    cw, ch, cg = Inches(3.55), Inches(2.6), Inches(0.38)
+    cx0 = int((W - (3 * cw + 2 * cg)) / 2)
+    for i, (big, label, sub) in enumerate(cards):
+        x = cx0 + i * (cw + cg)
+        card(s, x, Inches(3.25), cw, ch, radius=0.08)
+        pad = Inches(0.35)
+        text(s, x + pad, Inches(3.55), cw - 2 * pad, Inches(1.0), big, size=44,
+             color=ACCENT, bold=True, spacing=-100)
+        text(s, x + pad, Inches(4.75), cw - 2 * pad, Inches(0.45), label, size=18, bold=True)
+        text(s, x + pad, Inches(5.2), cw - 2 * pad, Inches(0.4), sub, size=15, color=TEXT_2)
+    notes(s, "Jona",
+          "Was bringt das? Ein Angebotsentwurf in [XX] Minuten statt [XX] Tagen Suche. "
+          "Der Agent kombiniert [XX] Bundles aus Account- und Portfolio-Wissen. "
+          "Und [XX] Prozent der Aussagen haben eine Quelle, die man mit einem Klick öffnen kann. "
+          "Kein Halluzinieren ins Blaue – jede Zusage ist prüfbar.")
+
+    # 7 · Überleitung
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(2.75), content_w, Inches(1.4), "Live-Demo", size=88, bold=True,
+         align=PP_ALIGN.CENTER, spacing=-200)
+    text(s, MARGIN, Inches(4.6), content_w, Inches(0.6),
+         "Delphine schreibt das Angebot. Teodoro versucht, es zu lesen.",
+         size=24, color=TEXT_2, align=PP_ALIGN.CENTER)
+    notes(s, "Marlon",
+          "Genug Folien. Wir zeigen es euch live: Delphine aus dem Ferrostahl-Team baut ihr Angebot – "
+          "und Teodoro aus dem AluTech-Team versucht, daran zu kommen.")
+
+    # 8 · Schluss (dunkel)
+    s = new_slide(prs, dark=True)
+    text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
+         [("Offenes Wissen, ", DARK_TEXT), ("geschützter Zugriff.", DARK_ACCENT)],
+         size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
+    logo(s, LOGO_DARK, W / 2, Inches(4.3), Inches(0.75))
+    notes(s, "Jona",
+          "OpenBrain: offenes Wissen, geschützter Zugriff. Danke – wir freuen uns auf eure Fragen.")
+
+    prs.save(OUT)
+    print(f"Gespeichert: {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    build()
