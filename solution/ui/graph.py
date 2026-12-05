@@ -63,9 +63,12 @@ def _esc(v) -> str:
     return html.escape(str(v or ""))
 
 
+ACRONYMS = {"sap"}   # Abkürzungen, die immer groß geschrieben werden
+
+
 def bundle_title(bid: str) -> str:
     words = bid.split("/", 1)[-1].replace("-", " ").split()
-    return " ".join(w.upper() if len(w) <= 2 else w.capitalize() for w in words)
+    return " ".join(w.upper() if len(w) <= 2 or w.lower() in ACRONYMS else w.capitalize() for w in words)
 
 
 def colors(bundle_ids: list[str]) -> dict[str, str]:

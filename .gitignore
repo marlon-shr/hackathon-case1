@@ -44,3 +44,7 @@ solution/ausgaben/*/chat/
 
 # Sicherungen alter Läufe (run_t5.py)
 solution/ausgaben/*-alt-*/
+
+# Angebots-Archiv und Namen aus der Oberfläche (können Kundendaten enthalten)
+solution/ausgaben/*/archiv/
+solution/ausgaben/*/angebot.json

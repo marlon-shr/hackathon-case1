@@ -28,7 +28,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import chat, check, graph, rechte, runner, tokens  # noqa: E402
+    from ui import angebote, chat, check, graph, rechte, runner, tokens  # noqa: E402
     from ui.i18n import LANG_KEY, lang, t  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
@@ -293,6 +293,8 @@ def set_connected(bid: str, on: bool) -> None:
     after = set((session.set_selected_ui(sorted(before | {bid})) if on else session.disconnect(bid))["selected"])
     for gone in sorted(before - after - {bid}):   # nur ein Kunde gleichzeitig: anderer Kunde wurde getrennt
         st.toast(t("account_swapped", old=bundle_title(gone), new=bundle_title(bid)), icon=":material/swap_horiz:")
+    if on and bid.startswith("account/"):   # Kunde gewählt → als Nächstes passende Portfolio-Bundles zeigen
+        st.session_state["_open_group"] = "portfolio"
 
 
 # ---------------------------------------------------------------- Nebenansicht (gefiltert)
@@ -749,7 +751,9 @@ def studio_panel() -> None:
                 if v in badge:   # Wissensnetz ohne Abzeichen
                     st.markdown(f'<span class="kb-badge">{esc(badge[v])}</span>', unsafe_allow_html=True)
 
-    st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>', unsafe_allow_html=True)
+    cur = call(angebote.current, out_dir, default=None)
+    st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>'
+                + (f'<p class="kb-offer-name">{esc(cur["name"])}</p>' if cur else ""), unsafe_allow_html=True)
     rows = [(code, label, fname, hint) for code, label, fname, hint in ARTIFACTS if (out_dir / fname).exists()]
     if not rows:
         st.markdown(f'<div class="kb-empty">{t("results_empty")}</div>', unsafe_allow_html=True)
@@ -812,13 +816,16 @@ def view_sources() -> None:
         groups: dict[str, list] = {}
         for i in infos:
             groups.setdefault(i["kind"], []).append(i)
+        open_group = st.session_state.pop("_open_group", None)
+        if open_group in groups:   # vor dem Anlegen des Ausklappers setzen, sonst greift es nicht
+            st.session_state[f"exp_group_{open_group}"] = True
         for g, (kind, items) in enumerate(groups.items()):
             label = t(f"kind_{kind}")
             label = label if not label.startswith("kind_") else kind.title()
             n_on = sum(i["connected"] for i in items)
             # Ausklappbar; Zustand bleibt per key erhalten, auch wenn sich die Zahl im Titel ändert
             group = st.expander(f'{label} · {t("group_meta", n=n_on, total=len(items))}', expanded=g == 0,
-                                key=f"exp_group_{kind}")
+                                key=f"exp_group_{kind}", on_change="rerun")
             for i in items:
                 # ganze Karte ist klickbar (CSS legt das Checkbox-Label über die Karte)
                 with group, st.container(key=f"card-{'on' if i['visible_concepts'] else 'off'}-{key_of(i['id'])}"):
@@ -842,6 +849,31 @@ def view_sources() -> None:
                                 f'<div class="kb-meta" title="{esc(tip)}">'
                                 f'{t("card_meta_short", n=i["concepts"], acc=access_txt)}{fc_txt}</div>',
                                 unsafe_allow_html=True)
+        if open_group in groups:
+            scroll_to(f"st-key-exp_group_{open_group}")
+
+
+def scroll_to(css_class: str) -> None:
+    """Ausklapper öffnen (falls zu) und sanft hinscrollen. Fester Klassenname aus dem Code, keine Nutzereingabe.
+    Öffnen per Klick, weil ein schon angezeigter Ausklapper einen neuen Wert aus Python nicht übernimmt."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", css_class):
+        return
+    nonce = datetime.now().strftime("%H%M%S%f")   # neues HTML → Skript läuft bei jedem Aufruf erneut
+    st.html(f"""<script data-n="{nonce}">
+(function () {{
+  let tries = 0;
+  const go = () => {{
+    const el = window.parent.document.querySelector(".{css_class}") || document.querySelector(".{css_class}");
+    if (el) {{
+      const d = el.querySelector("details");
+      if (d && !d.open) d.querySelector("summary").click();
+      setTimeout(() => el.scrollIntoView({{ behavior: "smooth", block: "start" }}), 150);
+    }}
+    else if (tries++ < 20) setTimeout(go, 100);
+  }};
+  setTimeout(go, 250);
+}})();
+</script>""", unsafe_allow_javascript=True)
 
 
 # ---------------------------------------------------------------- Angebot: Eingabe + Studio
@@ -892,6 +924,89 @@ def artifact_view(code: str) -> None:
         st.markdown(content)
 
 
+# ---------------------------------------------------------------- Angebote: benennen, archivieren, löschen
+def offer_name_from_input(fname: str | None) -> str:
+    """Startname eines neuen Angebots aus der Ausschreibung, z. B. „165255-ferrostahl-rfp.md“ → „Ferrostahl Rfp“."""
+    stem = Path(str(fname or "")).stem.split("-", 1)[-1].replace("-", " ").replace("_", " ").strip()
+    return stem.title() if stem and stem.lower() != "eingabe" else ""
+
+
+def offer_do(fn, ok_key: str, *args, icon: str = ":material/check:") -> None:
+    """Callback: Dateiaktion ausführen und verständlich melden (nie ein Traceback)."""
+    try:
+        res = fn(out_dir, *args)
+        st.toast(t(ok_key, name=res or ""), icon=icon)
+    except Exception as exc:
+        st.toast(t("offer_failed", err=exc), icon=":material/error:")
+
+
+def offer_edit(on: bool) -> None:
+    st.session_state["offer_editing"] = on
+    st.session_state.pop("offer_name_in", None)   # Feld startet immer mit dem aktuellen Namen
+
+
+def offer_rename() -> None:
+    if not st.session_state.get("offer_editing"):   # Enter und Klick zugleich: nur einmal speichern
+        return
+    offer_do(angebote.rename, "offer_renamed", st.session_state.get("offer_name_in", ""), icon=":material/edit:")
+    offer_edit(False)
+
+
+def offer_head(busy: bool) -> None:
+    """Name des aktuellen Angebots, darunter Umbenennen · Archivieren · Löschen (gelten für A–D zusammen).
+    Umbenennen direkt an Ort und Stelle: der Name wird zum Eingabefeld, kein Aufklappmenü."""
+    cur = call(angebote.current, out_dir, default=None)
+    if not cur:
+        return
+    if st.session_state.get("offer_editing") and not busy:
+        # Formular: Enter oder „Speichern“ speichert; „Abbrechen“ verwirft wirklich (kein Speichern beim Verlassen des Felds)
+        with st.form("offer_rename_form", border=False, enter_to_submit=True), \
+                st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-offer-edit"):
+            st.text_input(t("offer_name"), value=cur["name"], key="offer_name_in", max_chars=80,
+                          label_visibility="collapsed")
+            st.form_submit_button(t("save"), key="offer_rename_btn", type="primary", icon=":material/check:",
+                                  on_click=offer_rename)
+            st.form_submit_button(t("cancel_edit"), key="offer_rename_cancel", type="tertiary",
+                                  on_click=offer_edit, args=(False,))
+        return
+    st.markdown(f'<div class="kb-offer"><b>{esc(cur["name"])}</b><em>'
+                f'{t("created_at", t=cur["created"].strftime("%d.%m. %H:%M"))}</em></div>', unsafe_allow_html=True)
+    with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-offer-actions"):
+        st.button(t("offer_rename"), key="offer_edit_btn", icon=":material/edit:", disabled=busy,
+                  on_click=offer_edit, args=(True,))
+        st.button(t("offer_archive"), key="offer_archive_btn", icon=":material/archive:", disabled=busy,
+                  help=t("offer_archive_help"),
+                  on_click=offer_do, args=(angebote.archive, "offer_archived"), kwargs={"icon": ":material/archive:"})
+        with st.popover(t("offer_delete_short"), icon=":material/delete:", key="kb-offer-delete", disabled=busy):
+            st.markdown(f'<div class="kb-meta">{t("offer_delete_q", name=esc(cur["name"]))}</div>',
+                        unsafe_allow_html=True)
+            st.button(t("offer_delete"), key="offer_delete_btn", type="primary", icon=":material/delete:",
+                      width="stretch", on_click=offer_do, args=(angebote.delete_current, "offer_deleted"),
+                      kwargs={"icon": ":material/delete:"})
+
+
+def offer_archive(busy: bool) -> None:
+    """Archivierte Angebote: wiederherstellen oder endgültig löschen."""
+    items = call(angebote.archived, out_dir, default=[]) or []
+    st.markdown(f'<p class="kb-sub-title">{t("offer_archive_title")} · {len(items)}</p>', unsafe_allow_html=True)
+    with st.container(key="kb-arch-list"):
+        for it in items:
+            with st.container(horizontal=True, vertical_alignment="center", gap="small", key=f"kb-arch-{it['id']}"):
+                st.markdown(f'<div class="kb-offer"><b>{esc(it["name"])}</b><em>'
+                            f'{t("created_at", t=it["created"].strftime("%d.%m. %H:%M"))} · {it["n"]}/4</em></div>',
+                            unsafe_allow_html=True)
+                st.button(t("offer_restore_short"), key=f"arch_restore_{it['id']}", icon=":material/unarchive:",
+                          help=t("offer_restore"), disabled=busy,
+                          on_click=offer_do, args=(angebote.restore, "offer_restored", it["id"]),
+                          kwargs={"icon": ":material/unarchive:"})
+                with st.popover("", icon=":material/delete:", help=t("offer_delete"), key=f"kb-archdel-{it['id']}"):
+                    st.markdown(f'<div class="kb-meta">{t("offer_delete_q", name=esc(it["name"]))}</div>',
+                                unsafe_allow_html=True)
+                    st.button(t("offer_delete"), key=f"arch_del_{it['id']}", type="primary", icon=":material/delete:",
+                              on_click=offer_do, args=(angebote.delete_archived, "offer_deleted", it["id"]),
+                              kwargs={"icon": ":material/delete:"})
+
+
 def view_proposal() -> None:
     col_in, col_studio = st.columns([1.3, 1], gap="large")
     with col_in, st.container(key="kb-panel-input"):
@@ -911,12 +1026,14 @@ def view_proposal() -> None:
                 st.error(t("save_failed", err=exc))
         saved = input_bar("proposal")
         st.markdown(f'<p class="kb-col-title kb-step2">{t("make_title")}</p>', unsafe_allow_html=True)
-        if not selected:
-            with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-                st.markdown(f'<span class="kb-meta">{t("need_bundle")}</span>', unsafe_allow_html=True)
-                st.button(t("change_sources"), key="prop_go_sources", type="tertiary", on_click=go, args=("sources",))
-        if not saved:
-            st.markdown(f'<div class="kb-empty">{t("need_input")}</div>', unsafe_allow_html=True)
+        missing = ("need_both" if not selected and not saved else "need_bundle" if not selected
+                   else "need_input" if not saved else "")
+        if missing:
+            with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-need"):
+                st.markdown(f'<span class="kb-meta">{t(missing)}</span>', unsafe_allow_html=True)
+                if not selected:
+                    st.button(t("change_sources"), key="prop_go_sources", type="tertiary", on_click=go,
+                              args=("sources",))
         if saved:
             prompt = t("prompt")
             if runner.available():
@@ -924,6 +1041,12 @@ def view_proposal() -> None:
                 if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
                              help=t("start_help", model=runner.model_label())):
                     st.session_state[f"fc_pred_{run_key}"] = (forecast("angebot", run_meta()["knowledge"]) or {}).get("tokens")
+                    try:   # altes Angebot geht nicht verloren: es wandert ins Archiv
+                        old = angebote.start_new(out_dir, offer_name_from_input(saved))
+                        if old:
+                            st.toast(t("offer_auto_archived", name=old), icon=":material/archive:")
+                    except Exception as exc:
+                        st.error(t("offer_failed", err=exc))
                     err = runner.start(run_key, prompt, out_dir, run_meta(), lang())
                     if err:
                         st.error(err)
@@ -938,10 +1061,11 @@ def view_proposal() -> None:
                 st.markdown(f'<div class="kb-meta">{t("paste_yourself")}</div>', unsafe_allow_html=True)
                 st.code(prompt, language=None)
         run_status()
-        st.markdown(f'<div class="kb-meta">{t("input_footer")}</div>', unsafe_allow_html=True)
+        offer_archive(runner.is_running(run_key))
 
     with col_studio, st.container(key="kb-panel-results"):
         st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>', unsafe_allow_html=True)
+        offer_head(runner.is_running(run_key))
         any_file = False
         for code, label, fname, hint in ARTIFACTS:
             path = out_dir / fname

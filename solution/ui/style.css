@@ -231,7 +231,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 /* ---------- Buttons: Primär (Akzent), Sekundär (Fläche), Tertiär (Akzent-Text). Pill, kein Rand.
    Spezielle Knöpfe (Navigation, Chips, Zahnrad, Kacheln) haben weiter unten eigene Regeln mit Vorrang. */
 .stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"],
-  [data-testid="stBaseButton-tertiary"]) {
+  :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"])) {
   border: none; border-radius: 999px; font-weight: 500; box-shadow: none;
   transition: transform 120ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), opacity 180ms var(--ease); }
 .stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"]) { min-height: 40px; padding: 8px 20px; }
@@ -239,14 +239,14 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .stApp [data-testid="stBaseButton-primary"]:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 86%, white); color: var(--on-accent); }
 .stApp [data-testid="stBaseButton-secondary"] { background: var(--surface); color: var(--text); }
 .stApp [data-testid="stBaseButton-secondary"]:hover:not(:disabled) { background: var(--tint-strong); color: var(--accent); }
-.stApp [data-testid="stBaseButton-tertiary"] { min-height: 32px; padding: 4px 12px; background: transparent; color: var(--accent); }
-.stApp [data-testid="stBaseButton-tertiary"]:hover:not(:disabled) { background: var(--tint); color: var(--accent); }
-.stApp [data-testid="stBaseButton-tertiary"] p { font-weight: 500; }
+.stApp :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"]) { min-height: 32px; padding: 4px 12px; background: transparent; color: var(--accent); }
+.stApp :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"]):hover:not(:disabled) { background: var(--tint); color: var(--accent); }
+.stApp :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"]) p { font-weight: 500; }
 .stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"],
-  [data-testid="stBaseButton-tertiary"]):active:not(:disabled) { transform: scale(0.97); }
+  :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"])):active:not(:disabled) { transform: scale(0.97); }
 /* Gesperrt: gleiche Form, nur blasser – kein Rahmen, kein Hover */
 .stApp [data-testid="stBaseButton-primary"]:disabled { background: var(--accent); color: var(--on-accent); opacity: 0.35; cursor: not-allowed; }
-.stApp :is([data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-tertiary"]):disabled {
+.stApp :is([data-testid="stBaseButton-secondary"], :is([data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiaryFormSubmit"])):disabled {
   color: var(--muted); opacity: 0.6; cursor: not-allowed; }
 /* Eingabefelder: gefüllte Fläche ohne Rand, beim Fokus weicher Ring um das ganze Feld (Streamlit 1.68) */
 .stApp :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]) {
@@ -545,3 +545,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .st-key-kb-logo .stButton button:focus-visible { opacity: 1; background: transparent !important; color: transparent !important; }
 .st-key-kb-logo:hover img, .st-key-kb-logo:hover svg { opacity: 0.8; transition: opacity 180ms var(--ease); }
 .kb-col-title.kb-step2 { margin-top: 24px; }
+/* Angebot: Name mit Menü, Archivzeilen */
+.st-key-kb-offer-actions { margin: 4px 0 8px; flex-wrap: wrap; }
+[class*="st-key-kb-arch-"]:not(.st-key-kb-arch-list) > div:first-child { flex: 1; min-width: 0; }
+.kb-offer b { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-offer em { display: block; font-style: normal; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.kb-offer-name { margin: -6px 0 8px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[class*="st-key-kb-arch-"]:not(.st-key-kb-arch-list) { padding: 6px 0; border-bottom: 1px solid var(--g-edge, rgba(128,128,128,.15)); }
+.kb-sub-title { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 20px 0 4px; }
+.kb-meta.kb-foot { margin-top: 20px; }
+.st-key-kb-offer-edit { margin: 0 0 8px; }
+.st-key-kb-offer-edit > div:first-child { flex: 1; min-width: 0; }
+[class*="st-key-exp_group_"] { scroll-margin-top: 24px; }   /* Luft über der Gruppe beim automatischen Scrollen */

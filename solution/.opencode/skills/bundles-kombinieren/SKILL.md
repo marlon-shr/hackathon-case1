@@ -91,7 +91,7 @@ Speichere jede Datei mit `save_result(name, content)`, genau mit diesen Namen. D
 **Schreib sofort, plane nicht alles im Kopf.** Sobald die Recherche reicht, rufst du für jede Datei einzeln `save_result` auf: C, dann A, dann B, dann D. Denk vor jeder Datei nur kurz nach (wenige Sätze), formuliere nicht alle vier Dateien vorab. Wird eine Datei zu lang, schreib sie knapper statt gar nicht.
 
 ### A · Kundenpräsentation (`A-praesentation.html`)
-- Lies `vorlage-praesentation.html` aus dem Ordner dieses Skills und fülle sie aus: alle `{{…}}` ersetzen, Folien je nach Fall weglassen oder verdoppeln. Design, Farben und Aufbau nicht ändern. Ein einzelnes HTML ohne externe Dateien, Schriften, Bilder oder Skripte.
+- Lies `vorlage-praesentation.html` aus dem Ordner dieses Skills und fülle sie aus: alle `{{…}}` ersetzen, Folien je nach Fall weglassen oder verdoppeln. Design, Farben und Aufbau nicht ändern; die Präsentation ist immer hell, keinen Dunkelmodus ergänzen. Ein einzelnes HTML ohne externe Dateien, Schriften, Bilder oder Skripte.
 - Sprache wie die Ausschreibung. Ton: klar, selbstbewusst, konkret. Zahlen statt Adjektive.
 - **Jede** Anforderung aus Schritt 2 steht in der Anforderungstabelle mit Position (erfüllt / teilweise / Abweichung), dem Wie und einem Nachweis `[n]`.
 - Echte Kundenkenntnis über den Ausschreibungstext hinaus zeigen, aber **nur aus Konzepten, die nicht `confidential` sind**.
