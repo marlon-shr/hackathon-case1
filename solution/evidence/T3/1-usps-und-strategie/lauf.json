@@ -1,13 +1,13 @@
 {
- "model": "openrouter/anthropic/claude-haiku-5.5",
- "sekunden": 48,
+ "model": "openrouter/google/gemini-3.8-flash",
+ "sekunden": 219,
  "rueckgabe": 0,
  "bundles": [
   "account/ferrostahl",
   "portfolio/ai",
+  "portfolio/cloud",
   "portfolio/commercial-models",
   "portfolio/operations",
-  "portfolio/sap",
-  "portfolio/web"
+  "portfolio/sap"
  ]
 }

@@ -1,0 +1,372 @@
+[
+ {
+  "ts": "2026-12-05T16:22:18",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "input",
+  "concept": "161556-ferrostahl-rfp.md",
+  "decision": "allowed",
+  "reason": "eigene Eingabe der Persona"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernisation"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernisation"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernisation"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/seq-master-modernization",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/24-7-production-uptime",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/api-gateway",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:references/migration-factory-logistics-application-modernization",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/insight-grid-industrial-machinery-bw-modernization",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/ci-cd-pipeline",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/rest",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:platforms/google-cloud",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "modernization"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/delphi",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/strict-process-adherence",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/btrieve-database",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:references/migration-factory-insurance-data-center-exit",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/seq-master",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/self-fund-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/data-ready-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:commercial/risks",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "legacy"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/vmware-vsphere-cluster",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/data-center-operator",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/seq-master-server",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:references/migration-factory-logistics-application-modernization",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/btrieve-database",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-landscape-suppliers",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:commercial/competitors",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:25",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:references/migration-factory-consumer-goods-container-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "host"
+ },
+ {
+  "ts": "2026-12-05T16:22:37",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "portfolio/cloud/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ },
+ {
+  "ts": "2026-12-05T16:22:40",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/cloud:items/migration-factory",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:22:44",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/cloud:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:22:47",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/cloud:references/migration-factory-insurance-data-center-exit",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:22:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/cloud:references/migration-factory-logistics-application-modernization",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:22:54",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "portfolio/operations/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ },
+ {
+  "ts": "2026-12-05T16:22:56",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "portfolio/sap/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ },
+ {
+  "ts": "2026-12-05T16:22:59",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "portfolio/ai/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ },
+ {
+  "ts": "2026-12-05T16:23:05",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/trust-layer",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "IBM"
+ },
+ {
+  "ts": "2026-12-05T16:23:09",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "portfolio/commercial-models/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ }
+]

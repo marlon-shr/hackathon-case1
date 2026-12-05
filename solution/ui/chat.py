@@ -67,6 +67,82 @@ def reset(out_dir: Path, sid: str) -> None:
         f.rename(f.with_name(f"{f.stem}-{datetime.now():%H%M%S}.alt.json"))
 
 
+# ---------------------------------------------------------------- Frühere Chats (je Persona)
+# Ein Chat = eine Datei chat/<chat-id>.json im Ordner der AKTIVEN Persona. Welcher Chat offen ist,
+# steht als "chat" in .state/session.json; ein Persona-Wechsel startet eine neue Sitzung und damit
+# einen neuen Chat. „Neuer Chat“ lässt den alten Verlauf liegen (archiviert) und beginnt eine neue Datei.
+
+CHAT_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}")
+_EVENT_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\.jsonl")
+
+
+def valid_id(cid: str | None) -> bool:
+    """Nur einfache Dateinamen ohne Pfadteile (kein /, \\, ..)."""
+    cid = str(cid or "")
+    return bool(CHAT_ID_RE.fullmatch(cid)) and ".." not in cid and Path(cid).name == cid
+
+
+def new_id(sid: str) -> str:
+    base = re.sub(r"[^A-Za-z0-9_-]+", "-", sid or "chat").strip("-") or "chat"
+    return f"{base}-{datetime.now():%H%M%S}"
+
+
+def active_id(out_dir: Path, sess: dict) -> str:
+    """Offener Chat der Sitzung: "chat" aus session.json, wenn gültig, sonst die Session-ID (wie bisher)."""
+    cid, sid = sess.get("chat"), str(sess.get("session_id") or "")
+    if valid_id(cid) and ((sid and str(cid).startswith(sid)) or _file(out_dir, cid).is_file()):
+        return str(cid)
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", str(sess.get("session_id") or "-"))
+
+
+def history(out_dir: Path) -> list[dict]:
+    """Alle Chats der Persona mit mindestens einer Frage, neueste zuerst:
+    {id, title, ts, questions, running}."""
+    items = []
+    try:
+        files = list(_dir(out_dir).glob("*.json"))
+    except OSError:
+        return []
+    for f in files:
+        cid = f.name.removesuffix(".json")
+        if not valid_id(cid):
+            continue
+        turns = load(out_dir, cid)
+        if not turns:
+            continue
+        first = turns[0]
+        try:
+            ts = datetime.fromisoformat(str(first.get("ts")))
+        except ValueError:
+            ts = datetime.fromtimestamp(f.stat().st_mtime)
+        title = " ".join(str(first.get("q") or "").split())
+        items.append({"id": cid, "title": title if len(title) <= 60 else title[:59] + "…", "ts": ts,
+                      "questions": len(turns), "running": any(t.get("status") == "running" for t in turns)})
+    return sorted(items, key=lambda x: x["ts"], reverse=True)
+
+
+def delete(out_dir: Path, cid: str) -> bool:
+    """Chat der Persona löschen (Verlauf + eigene Ereignisdateien). Laufende Chats nie."""
+    if not valid_id(cid):
+        return False
+    f = _file(out_dir, cid)
+    if not f.is_file() or f.parent != _dir(out_dir):
+        return False
+    turns = load(out_dir, cid)
+    if any(t.get("status") == "running" for t in turns):
+        return False
+    # Ereignisdateien, die ein anderer Chat noch nennt (alte Archive teilten sich Namen), bleiben liegen
+    others = {t.get("events") for x in _dir(out_dir).glob("*.json") if x != f
+              for t in load(out_dir, x.name.removesuffix(".json"))}
+    for t in turns:
+        ev = str(t.get("events") or "")
+        if _EVENT_RE.fullmatch(ev) and ev not in others:
+            for p in (_dir(out_dir) / ev, (_dir(out_dir) / ev).with_suffix(".err")):
+                p.unlink(missing_ok=True)
+    f.unlink(missing_ok=True)
+    return True
+
+
 # ---------------------------------------------------------------- Ereignisse von OpenCode lesen
 
 def _short(value, n: int = 60) -> str:
@@ -130,7 +206,7 @@ def any_running() -> bool:
     return any(r["proc"].poll() is None for r in list(PROCS.values()))
 
 
-def ask(out_dir: Path, sid: str, question: str, meta: dict | None = None) -> str | None:
+def ask(out_dir: Path, sid: str, question: str, meta: dict | None = None, lang: str = "DE") -> str | None:
     """Startet die Antwort im Hintergrund. Rückgabe: Fehlermeldung oder None.
     meta (persona, bundles, knowledge): Lauf wird danach für die Tokenvorhersage nachgemessen."""
     question = question.strip()
@@ -142,6 +218,8 @@ def ask(out_dir: Path, sid: str, question: str, meta: dict | None = None) -> str
     cmd = runner._opencode_cmd()
     if not cmd:
         return "OpenCode ist auf diesem Rechner nicht installiert (Befehl `opencode` fehlt)."
+    if problem := runner.model_problem_text(lang):
+        return problem
     prev = next((t.get("oc_session") for t in reversed(turns) if t.get("oc_session")), None)
     model = runner.model()
     args = cmd + ["run", "--format", "json"] + (["-m", model] if model else []) + (["-s", prev] if prev else [])

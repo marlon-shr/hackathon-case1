@@ -71,6 +71,54 @@ def settings() -> None:
                                  format_func=lambda v: ":material/light_mode:" if v == "light" else ":material/dark_mode:",
                                  default="dark" if IS_DARK else "light", key="theme_pick",
                                  on_change=on_theme_change, label_visibility="collapsed")
+        model_setting()
+
+
+def model_option_label(mid: str) -> str:
+    if not mid:
+        env = runner._env_value("LLM_MODEL")
+        return t("model_default", model=env.removeprefix("openrouter/")) if env else t("model_default_none")
+    m = next((x for x in runner.models() if x["id"] == mid), None)
+    if not m:
+        return mid
+    art = t(f"model_art_{m['art']}") if m["art"] in ("schnell", "gruendlich") else m["art"]
+    return f"{m['name']} · {art}" if art else m["name"]
+
+
+def on_model_change() -> None:
+    """Nur Werte aus solution/modelle.yaml annehmen; gemerkt in session.json (gilt für Chat und Agent-Start)."""
+    pick = st.session_state.get("model_pick") or ""
+    try:
+        ok = runner.set_chosen(pick or None)
+    except Exception as exc:
+        st.session_state["_model_err"] = f"{type(exc).__name__}: {exc}"
+        return
+    if not ok:
+        st.session_state["_model_err"] = t("model_rejected")
+        return
+    st.toast(t("model_set", model=runner.model_label()))
+
+
+def model_setting() -> None:
+    """Auswahl „Modell“: Standard aus .env + feste Liste aus solution/modelle.yaml."""
+    try:
+        options = [""] + [m["id"] for m in runner.models()]
+        pick = runner.chosen() or ""
+        busy = chat.any_running() or any(runner.is_running(k) for k in list(runner.RUNS))
+        with st.container(horizontal=True, vertical_alignment="center", key="kb-set-model"):
+            st.markdown(f'<span class="kb-set-label">{t("model_label")}</span>', unsafe_allow_html=True)
+            st.selectbox(t("model_label"), options, index=options.index(pick) if pick in options else 0,
+                         format_func=model_option_label, key="model_pick", on_change=on_model_change,
+                         label_visibility="collapsed", width=230, disabled=busy,
+                         help=t("model_locked") if busy else t("model_help"))
+        if err := runner.models_error():
+            st.caption(t("model_list_error", err=err))
+        if prob := runner.model_problem():
+            st.warning(t(prob[0], **prob[1]))
+        if err := st.session_state.pop("_model_err", None):
+            st.error(err)
+    except Exception as exc:  # Einstellungsmenü darf die Kopfzeile nie mitreißen
+        st.caption(f"{t('model_label')}: {type(exc).__name__}: {exc}")
 
 
 OUT_ROOT = SOLUTION_DIR / "ausgaben"     # einziger Ordner, in den der Agent schreiben darf
@@ -151,7 +199,10 @@ def on_persona_change() -> None:
         st.toast(t("wait_for_answer"))
         return
     if pick:
+        keep = session.load().get("model")   # Modellwahl gilt über den Persona-Wechsel hinweg
         session.start(pick)
+        if keep:
+            runner.set_chosen(keep)
         for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_", "g_", "_last_view"))]:
             del st.session_state[k]
         st.toast(t("session_started", name=personas[pick]["name"]))
@@ -299,7 +350,8 @@ view = view if view in VIEWS else "home"
 sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])
 me = personas[sess["persona"]]
-out_dir = OUT_ROOT / safe_name(sess["persona"])
+out_dir = OUT_ROOT / safe_name(sess["persona"])   # Persona nur aus session.json, nie aus einem Parameter
+cid = chat.active_id(out_dir, sess)               # offener Chat der Persona (ui/chat.py)
 # Tokenvorhersage: sichtbarer Wissensumfang je Bundle für diese Persona (ui/tokens.py)
 KNOW = call(tokens.knowledge, platform, sess["persona"], access.can_read, default={}) or {}
 out_rel = out_dir.relative_to(REPO_DIR).as_posix()
@@ -376,13 +428,13 @@ def ask(question: str) -> None:
     question = (question or "").strip()
     if not question:
         return
-    err = chat.ask(out_dir, sid, question, run_meta())
+    err = chat.ask(out_dir, cid, question, run_meta(), lang())
     if err:
         st.session_state["_chat_err"] = err
 
 
 def on_chat_submit() -> None:
-    ask(st.session_state.get(f"chat_in_{sid}") or "")
+    ask(st.session_state.get(f"chat_in_{cid}") or "")
 
 
 def render_answer(n: int, turn: dict) -> None:
@@ -401,7 +453,7 @@ def render_answer(n: int, turn: dict) -> None:
                         open_view(uid)
         steps = turn.get("steps") or []
         if steps:
-            with st.expander(t("steps_title", n=len(steps), s=turn.get("seconds", 0)), key=f"exp_steps_{sid}_{n}"):
+            with st.expander(t("steps_title", n=len(steps), s=turn.get("seconds", 0)), key=f"exp_steps_{cid}_{n}"):
                 st.markdown("".join(f'<div class="kb-step done">{step_text(s)}</div>' for s in steps),
                             unsafe_allow_html=True)
 
@@ -409,7 +461,7 @@ def render_answer(n: int, turn: dict) -> None:
 @st.fragment(run_every=1.5)
 def chat_live() -> None:
     """Laufende Frage: Denk-Animation, Schritte und Zwischentext des Agenten, live."""
-    turns, finished = chat.refresh(out_dir, sid)
+    turns, finished = chat.refresh(out_dir, cid)
     if finished:
         st.rerun(scope="app")   # fertige Antwort + Zugriffszahlen anzeigen
     for turn in (x for x in turns if x.get("status") == "running"):
@@ -421,7 +473,7 @@ def chat_live() -> None:
                         unsafe_allow_html=True)
             if turn.get("answer"):
                 st.markdown(MD_LINK_RE.sub(r"\1", turn["answer"]))
-            st.button(t("stop"), key="chat_stop", on_click=chat.stop, args=(out_dir, sid), type="tertiary",
+            st.button(t("stop"), key="chat_stop", on_click=chat.stop, args=(out_dir, cid), type="tertiary",
                       icon=":material/stop_circle:")
 
 
@@ -447,14 +499,86 @@ def input_bar(where: str) -> str | None:
     return f.name
 
 
+def set_chat(new_cid: str) -> None:
+    """Chat öffnen bzw. neuen beginnen: nur gültige Namen, nur im Ordner der aktiven Persona."""
+    if chat.any_running():
+        st.toast(t("wait_for_answer"))
+        return
+    data = session.load()
+    if data.get("persona") not in personas or not chat.valid_id(new_cid):
+        st.toast(t("hist_not_found"))
+        return
+    data["chat"] = new_cid
+    session.save(data)
+
+
+def new_chat() -> None:
+    """„Neuer Chat“: alter Verlauf bleibt als Datei liegen (in „Frühere Chats“), neuer beginnt leer."""
+    set_chat(chat.new_id(session.load().get("session_id") or sid))
+
+
+def open_chat(old_cid: str) -> None:
+    if not chat.valid_id(old_cid) or not (out_dir / "chat" / f"{old_cid}.json").is_file():
+        st.toast(t("hist_not_found"))
+        return
+    set_chat(old_cid)
+
+
+def delete_chat(old_cid: str) -> None:
+    if chat.any_running():
+        st.toast(t("wait_for_answer"))
+        return
+    if not chat.delete(out_dir, old_cid):
+        st.toast(t("hist_delete_failed"))
+        return
+    st.toast(t("hist_deleted"))
+    if old_cid == cid:
+        new_chat()
+
+
+def chat_history_menu(busy: bool) -> None:
+    """Popover „Frühere Chats“: nur Chats der angemeldeten Persona, öffnen und löschen."""
+    items = call(chat.history, out_dir, default=[]) or []
+    with st.popover(t("hist_title"), icon=":material/history:", key="kb-chat-hist", help=t("hist_note")):
+        st.markdown(f'<p class="kb-pop-title">{t("hist_title")}</p>', unsafe_allow_html=True)
+        if busy:
+            st.caption(t("wait_for_answer"))
+        if not items:
+            st.markdown(f'<div class="kb-meta">{t("hist_empty")}</div>', unsafe_allow_html=True)
+        for n, it in enumerate(items[:40]):
+            is_open = it["id"] == cid
+            meta = t("hist_meta_one" if it["questions"] == 1 else "hist_meta", date=f"{it['ts']:%d.%m. %H:%M}",
+                     n=it["questions"])
+            meta += f" · {t('hist_open_now')}" if is_open else ""
+            meta += f" · {t('hist_running')}" if it["running"] else ""
+            with st.container(horizontal=True, vertical_alignment="center", gap="small",
+                              key=f"kb-hist-{'on' if is_open else 'off'}-{n}"):
+                with st.container(gap=None):
+                    st.button(md_plain(it["title"]) or "…", key=f"hist_open_{n}", type="tertiary",
+                              on_click=open_chat, args=(it["id"],), disabled=busy or is_open)
+                    st.markdown(f'<div class="kb-meta">{esc(meta)}</div>', unsafe_allow_html=True)
+                st.button("", icon=":material/delete:", key=f"hist_del_{n}", type="tertiary",
+                          help=t("hist_delete"), on_click=delete_chat, args=(it["id"],),
+                          disabled=busy or it["running"])
+        st.markdown(f'<div class="kb-meta">{t("hist_note")}</div>', unsafe_allow_html=True)
+
+
+def md_plain(text: str) -> str:
+    """Nutzertext als Button-Beschriftung: Markdown-Zeichen entschärfen."""
+    return re.sub(r"([\\`*_\[\]<>#|~$:])", r"\\\1", str(text or ""))
+
+
 def chat_panel() -> None:
-    turns = chat.load(out_dir, sid)
-    busy = any(x.get("status") == "running" for x in turns)
+    turns = chat.load(out_dir, cid)
+    busy = chat.any_running() or any(x.get("status") == "running" for x in turns)
     with st.container(horizontal=True, vertical_alignment="center", key="kb-chat-head"):
         st.markdown(f'<div class="kb-panel-head"><span>{t("chat_title")}</span></div>', unsafe_allow_html=True)
-        if turns:
-            st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
-                      on_click=chat.reset, args=(out_dir, sid), disabled=busy)
+        with st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center",
+                          gap="small", key="kb-chat-actions"):
+            chat_history_menu(busy)
+            if turns:
+                st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
+                          on_click=new_chat, disabled=busy)
     _, mid, _ = st.columns([0.08, 1, 0.08])
     with mid:
         if not turns:
@@ -474,7 +598,7 @@ def chat_panel() -> None:
             st.error(err)
         blocked = t("ask_no_opencode") if not runner.available() else t("ask_need_bundle") if not selected else ""
         with st.container(key="kb-ask"):
-            st.chat_input(t("ask_ph"), key=f"chat_in_{sid}", on_submit=on_chat_submit,
+            st.chat_input(t("ask_ph"), key=f"chat_in_{cid}", on_submit=on_chat_submit,
                           disabled=bool(blocked) or busy)
         if blocked:
             st.markdown(f'<div class="kb-empty kb-center-text">{blocked}</div>', unsafe_allow_html=True)
@@ -702,7 +826,7 @@ def view_proposal() -> None:
                 if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
                              help=t("start_help", model=runner.model_label())):
                     st.session_state[f"fc_pred_{run_key}"] = (forecast("angebot", run_meta()["knowledge"]) or {}).get("tokens")
-                    err = runner.start(run_key, prompt, out_dir, run_meta())
+                    err = runner.start(run_key, prompt, out_dir, run_meta(), lang())
                     if err:
                         st.error(err)
                     else:

@@ -411,6 +411,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .kb-panel-head span { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
 .kb-panel-head em { font-style: normal; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .st-key-kb-chat-head { justify-content: space-between; }
+.st-key-kb-chat-actions { width: auto !important; flex: 0 0 auto; }
+/* „Frühere Chats“: schlichter Text-Button wie „Neuer Chat“, Liste im Popover */
+.st-key-kb-chat-hist button { border: none !important; background: transparent !important; color: var(--muted) !important;
+  border-radius: 999px !important; transition: color 180ms var(--ease), background-color 180ms var(--ease); }
+.st-key-kb-chat-hist button:hover { color: var(--accent) !important; background: var(--tint) !important; }
+.st-key-kb-chat-hist button > div > div[aria-hidden="true"] { display: none; }
+[class*="st-key-kb-hist-"] { min-width: 300px; max-width: 380px; justify-content: space-between; flex-wrap: nowrap;
+  border-radius: 14px; padding: 4px 6px; transition: background-color 180ms var(--ease); }
+[class*="st-key-kb-hist-"]:hover { background: var(--tint); }
+[class*="st-key-kb-hist-on-"] { background: var(--tint-strong); }
+[class*="st-key-kb-hist-"] button p { text-align: left; }
+.st-key-kb-set-model { justify-content: space-between; min-width: 232px; gap: 24px; flex-wrap: nowrap; }
 
 /* ---------- Hinweis-Fläche (z. B. im Wissensnetz) */
 .kb-banner { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--accent) 12%, var(--panel));

@@ -1,0 +1,297 @@
+[
+ {
+  "ts": "2026-12-05T16:23:39",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "input",
+  "concept": "161556-ferrostahl-rfp.md",
+  "decision": "allowed",
+  "reason": "eigene Eingabe der Persona"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/factory-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "humanoid"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/factory-run-electronics-robot-cell-monitoring",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/pay-per-use-logistics-robot-hours",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/factory-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/factory-run-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/pay-per-use-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/factory-run-food-beverage-packaging-fleet-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/pay-per-use",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:45",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "robot"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/factory-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/delivery-issue-escalation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/dennis-wolf-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-dennis-wolf",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/dennis-wolf",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:23:48",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-delivery-monitoring-tools",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/delivery-issue-escalation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/oem-labeling-requirements",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/aylin-demir",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/production-planning-and-control",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/andreas-richter",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-delivery-monitoring-tools",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/delivery-date-monitoring",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:23:51",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-aylin-demir",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:24:03",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/insight-grid",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "warehouse"
+ },
+ {
+  "ts": "2026-12-05T16:24:03",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/clean-core-logistics-governance",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:24:03",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "logistics"
+ },
+ {
+  "ts": "2026-12-05T16:24:06",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:references/pay-per-use-logistics-robot-hours",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:24:09",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:interviews/2026-07-15-aylin-demir",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T16:24:12",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/factory-run-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ }
+]
