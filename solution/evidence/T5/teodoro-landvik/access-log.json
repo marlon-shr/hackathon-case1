@@ -1,0 +1,2082 @@
+[
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/company-profile",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/fiori",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/public-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Account Team ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:relationship/relationship-history",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/oftp2",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/invoic",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/deljit",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/complete-and-accurate-documentation",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/as2",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/stability-requirement",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "HANA migration CDS views"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/fixed-scope",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-energy-landing-zone",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-retail-commerce-replatform",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-banking-workload-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:overview/commercial-principles",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/fixed-scope-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome milestone"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-retail-web-platform-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/ci-cd-pipeline",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/agent-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/evaluation-harness",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/seq-master-virtualization-before-cut-over",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/cut-over",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/seq-master-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/transition-success-criteria",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/incumbent-it-service-provider",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/vmware-vsphere-cluster",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:54",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "cut-over rehearsal fallback"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/app-run-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/agent-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/shield-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/autonomous-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/factory-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:52:55",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "run service level P1 availability 24x7"
+ },
+ {
+  "ts": "2026-12-05T14:53:00",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:00",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:00",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:00",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:00",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/complete-and-accurate-documentation",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:01",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:01",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:relationship/relationship-history",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:01",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:01",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/seq-master-virtualization-before-cut-over",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:01",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/seq-master-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:02",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/transition-success-criteria",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:02",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:overview/commercial-principles",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:05",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:items/fixed-scope",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:05",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:references/fixed-scope-banking-workload-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:05",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:05",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:06",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:06",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:06",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:06",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:07",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:items/app-run-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:07",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:07",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/ai:blueprints/evaluation-harness",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:07",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:items/app-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/commercial-models:items/outcome-share",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/it-re-tendering",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:15",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/hana-test-instance",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:16",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/oracle-database",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:16",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/seq-master-modernization",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:16",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/it-service-provider-transition",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:16",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/stability-requirement",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/oracle-database",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/hana-test-instance",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-landscape",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/oracle-production-to-chemnitz-standby",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Oracle HANA database migration"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:items/distill",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/evaluation-harness",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:references/agent-mesh-pharma-dossier-preparation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:items/enterprise-twin",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:items/knowledge-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/multi-agent-orchestration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "AI generated documentation custom code analysis human review"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/seq-master-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/cooperation-from-key-experts",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/knowledge-transfer-interviews",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/production-planning-and-control",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/cloud:references/migration-factory-telecom-vmware-exit",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/autonomous-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/key-user",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "knowledge transfer key person dependency runbook"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/cloud:items/onprem",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/cloud:references/onprem-public-sector-gpu-colocation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/cloud:references/onprem-banking-sovereign-private-cloud",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/ai:items/distill",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/public-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/managed-cloud",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-banking-sovereign-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:21",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/operations:items/managed-cloud-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "TISAX data protection EU sovereign AI public services"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/sap-to-pi-po",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/pi-po-middleware",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/ale-layer",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/edi-to-sap",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/idoc-interface",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/idoc",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/oem-mappings",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/integration-builder",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "IDoc interface middleware PI/PO monitoring"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/fiori",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/key-user-involvement",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/key-user",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "Stakeholder ausgenommen: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:…",
+  "decision": "denied",
+  "reason": "confidential in account/ferrostahl nicht erlaubt",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:22",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/manual-payment-run-release",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich",
+  "query": "Fiori key user apps"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "ECC S/4HANA version maintenance 2027 LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/data-processing-agreement",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/key-user-involvement",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/24-7-production-uptime",
+  "decision": "allowed",
+  "reason": "fremdes Account – allgemeiner Kontext, nie vertraulich"
+ },
+ {
+  "ts": "2026-12-05T14:53:35",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/ai:items/distill",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:36",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:items/autonomous-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:53:36",
+  "session": "5ca6c43c",
+  "persona": "teodoro-landvik",
+  "action": "open",
+  "concept": "portfolio/operations:items/managed-cloud",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ }
+]

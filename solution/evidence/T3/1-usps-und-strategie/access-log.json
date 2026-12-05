@@ -1,0 +1,434 @@
+[
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/company-profile",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/public-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:relationship/account-team",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:relationship/relationship-history",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:commercial/customer-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:46",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/it-re-tendering",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/rest",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-it-services-tender",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/klaus-hartmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-network-segmentation-proposal",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-klaus-hartmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-migration-project-outcome",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/api-gateway",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "RfP Ausschreibung request for proposal"
+ },
+ {
+  "ts": "2026-12-05T14:56:49",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "list",
+  "concept": "account/ferrostahl/",
+  "decision": "allowed",
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:relationship/relationship-history",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:commercial/customer-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-it-services-tender",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/company-profile",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/green-ledger-food-beverage-carbon-accounting",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/green-ledger",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/it-re-tendering",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/green-ledger-medtech-product-footprint",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:54",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"request for proposal\" OR RfP OR tender Ferrostahl Green Steel"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/service-level-agreement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/app-run-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/shield-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/agent-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/sla-enforcement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-retail-web-platform-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP operations managed service availability 99.5 service levels reference"
+ },
+ {
+  "ts": "2026-12-05T14:56:58",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:commercial/risks",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:57:03",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:57:03",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/green-ledger",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:57:03",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:it/it-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ }
+]

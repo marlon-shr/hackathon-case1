@@ -1,0 +1,180 @@
+[
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:overview/portfolio-team",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "3C.RISEPath"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:overview/portfolio-team",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:24",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:overview/portfolio-team",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"RISE Path\" owner"
+ },
+ {
+  "ts": "2026-12-05T14:58:26",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:58:26",
+  "session": "4bf3c552",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:overview/portfolio-team",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ }
+]
