@@ -55,7 +55,7 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben.
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
-- **Modelle in der Lösung:** _(z. B. über OpenRouter: anbieter/modell)_
+- **Modelle in der Lösung:** Anthropic Claude Haiku 5.5 über OpenRouter (`anthropic/claude-haiku-5.5`), aufgerufen von OpenCode, für Chat, Angebot (T5) und Skill-Fragen (T3)
 - **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit, SQLite FTS5 (Python-Standardbibliothek)
 - **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt). Skill-Format und Rechte laut opencode.ai/docs
 - **Design:** Aufbau mit drei Spalten (Quellen | Eingabe | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.

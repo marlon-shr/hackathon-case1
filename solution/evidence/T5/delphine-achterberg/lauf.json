@@ -10,8 +10,8 @@
  ],
  "model": "openrouter/anthropic/claude-haiku-5.5",
  "rfp": "challenge/ferrostahl-rfp.md",
- "start": "2026-12-05T14:19:52",
- "sekunden": 408,
+ "start": "2026-12-05T14:47:26",
+ "sekunden": 312,
  "rueckgabe": 0,
- "session": "fb5a5e3f"
+ "session": "1381fc00"
 }
