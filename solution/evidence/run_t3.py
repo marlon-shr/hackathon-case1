@@ -6,8 +6,9 @@ Start (aus dem Repo-Ordner, .venv aktiv, OpenCode mit Key eingerichtet):
     python solution/evidence/run_t3.py --nur-pruefen                 # nur Prüfung der vorhandenen Antworten
 
 Persona: Delphine Achterberg (Bid Manager Ferrostahl). Verbunden werden dieselben Bundles wie in T5
-(Vorschlag der Plattform aus der Ausschreibung + eigenes Account). Jede Frage läuft in einer neuen
-OpenCode-Sitzung. Antworten, Zugriffsprotokoll und Prüfbericht landen in evidence/T3/.
+(Vorschlag der Plattform aus der Ausschreibung + eigenes Account). Die Ausschreibung wird wie in der
+Oberfläche bereitgestellt (der Agent liest sie mit read_input). Jede Frage läuft in einer neuen
+OpenCode-Sitzung mit demselben Auftrag wie der Chat der Oberfläche. Antworten, Zugriffsprotokoll und Prüfbericht landen in evidence/T3/.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from kb import access, registry, session  # noqa: E402
+from ui.chat import PROMPT as CHAT_PROMPT  # noqa: E402  – derselbe Auftrag wie im Chat
 from run_t5 import BIDDER, DEFAULT_RFP, REPO, UID_RE, choose_bundles, opencode_bin, runner  # noqa: E402
 
 EV_DIR = HERE / "T3"
@@ -40,7 +42,7 @@ GAP_WORDS = r"not documented|no documented|isn.t documented|not in the bundles|n
 QUESTIONS = [
     {"nr": 1, "titel": "USPs und Strategie (Demo-Frage der Aufgabe)",
      "frage": "What are our USPs for the Ferrostahl RfP, and what should be our strategy?",
-     "min_bundles": 4},
+     "min_bundles": 4, "uses_input": True},
     {"nr": 2, "titel": "Neue Kundensituation (Übungssituation der Aufgabe)",
      "frage": "A global consumer goods group runs three ECC systems, must be on S/4HANA before its maintenance deadline, "
               "wants predictable cost, and needs 24/7 operations afterwards. Which services should we offer, and how should we combine them?",
@@ -64,7 +66,7 @@ def slug(q: dict) -> str:
 
 def run_question(q: dict, model: str | None, timeout: int) -> None:
     s = session.load()
-    prompt = f"Nutze den Skill bundles-kombinieren. {q['frage']}"
+    prompt = CHAT_PROMPT.format(q=q["frage"])
     model = runner.model(model)
     cmd = [opencode_bin() or "opencode", "run", prompt]
     if model:
@@ -130,6 +132,11 @@ def check() -> str:
         special = []
         if "min_bundles" in q:
             special.append(f"≥ {q['min_bundles']} Bundles: {'ja' if len(bundles) >= q['min_bundles'] else '**nein**'}")
+        if q.get("uses_input"):
+            log_f = d / "access-log.json"
+            log = json.loads(log_f.read_text(encoding="utf-8")) if log_f.exists() else []
+            read = any(e.get("action") == "input" and e.get("decision") == "allowed" for e in log)
+            special.append(f"Ausschreibung per read_input gelesen: {'ja' if read else '**nein**'}")
         if "owner_of" in q:
             owner = str(p.get(q["owner_of"]).meta.get("owner", ""))
             special.append(f"Owner laut Bundle genannt: {'ja' if owner and owner in text else '**nein**'}")
@@ -185,6 +192,7 @@ def main() -> int:
             bundles = [b for b in bundles if b not in {q.get("expect_bundle") for q in QUESTIONS}]
             session.start(BIDDER)
             session.set_selected(bundles)
+            session.set_input(Path(DEFAULT_RFP).name, (REPO / DEFAULT_RFP).read_text(encoding="utf-8"))
             print(f"Delphine, verbunden: {', '.join(bundles)}")
             for q in QUESTIONS:
                 if not a.nur or q["nr"] in a.nur:

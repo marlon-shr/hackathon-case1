@@ -10,9 +10,9 @@ Ablauf je Persona:
   1. Sitzung setzen (wie der Katalog): Persona + Bundles. Die Auswahl schlägt die Plattform
      selbst aus dem Text der Ausschreibung vor (suggest_bundles) + das eigene Account-Bundle.
      Der Gegentest nutzt GENAU dieselbe Auswahl – nur die Persona ist eine andere.
-  2. OpenCode ohne Fenster mit dem Skill `bundles-kombinieren` starten. Der Skill legt
-     A-praesentation.html, B-bid-note.md, C-quellenkarte.md, D-denkschritte.md in
-     solution/ausgaben/<persona-id>/ ab.
+  2. Ausschreibung wie in der Oberfläche bereitstellen (session.set_input) und OpenCode ohne Fenster
+     mit dem Skill `bundles-kombinieren` starten. Der Agent liest sie mit read_input und speichert
+     A–D mit save_result – die Plattform legt sie in solution/ausgaben/<persona-id>/ ab.
   3. Ausgaben, Mitschnitt und Zugriffsprotokoll nach evidence/T5/<persona-id>/ kopieren.
   4. Automatische Prüfung -> evidence/T5/README.md
 """
@@ -65,14 +65,15 @@ def choose_bundles(persona: str, rfp_text: str, k: int = 6) -> list[str]:
 def run_persona(persona: str, bundles: list[str], rfp: str, model: str | None, timeout: int) -> dict:
     s = session.start(persona)
     session.set_selected(bundles)
+    session.set_input(Path(rfp).name, (REPO / rfp).read_text(encoding="utf-8"))
     target = OUT_DIR / persona
     if target.exists():
         shutil.move(str(target), str(OUT_DIR / f"{persona}-alt-{datetime.now():%H%M%S}"))
     target.mkdir(parents=True, exist_ok=True)
 
-    prompt = (f"Nutze den Skill bundles-kombinieren für die Ausschreibung in {rfp}. "
-              f"Erstelle das vollständige Angebot mit A, B, C und D wie im Skill beschrieben "
-              f"und lege die Dateien in solution/ausgaben/{persona}/ ab.")
+    # derselbe Auftrag wie der Button im Studio (kein Pfad: Eingabe über read_input, Ablage über save_result)
+    from ui.i18n import T
+    prompt = T["prompt"][0]
     model = runner.model(model)
     cmd = [opencode_bin() or "opencode", "run", prompt]
     if model:

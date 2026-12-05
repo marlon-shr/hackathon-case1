@@ -21,12 +21,14 @@ from . import runner, tokens
 
 PROMPT = ("Nutze den Skill bundles-kombinieren. Beantworte die Frage direkt hier im Chat, so kurz wie "
           "möglich und so ausführlich wie nötig. Belege jede Aussage mit der Konzept-ID in Backticks "
-          "(`bundle:pfad`). Schreibe keine Dateien.\n\nFrage: {q}")
+          "(`bundle:pfad`). Schreibe keine Dateien (kein save_result). Bezieht sich die Frage auf eine "
+          "Ausschreibung oder RfP, lies sie zuerst mit read_input.\n\nFrage: {q}")
 TIMEOUT_S = 600
 UID_RE = re.compile(r"`([a-z0-9-]+/[a-z0-9-]+):([A-Za-z0-9_./-]+[A-Za-z0-9_-])`")
 TOOL_LABEL = {"search": "sucht", "open_concept": "öffnet", "follow_links": "folgt Links von",
               "list_bundles": "liest den Katalog", "list_concepts": "listet", "suggest_bundles": "sucht Bundles zu",
-              "connect_bundle": "verbindet", "disconnect_bundle": "trennt", "skill": "lädt Skill"}
+              "connect_bundle": "verbindet", "disconnect_bundle": "trennt", "skill": "lädt Skill",
+              "read_input": "liest die Ausschreibung", "save_result": "speichert"}
 
 # Laufende Prozesse je Ereignisdatei – überlebt Reruns, weil das Modul im Speicher bleibt.
 PROCS: dict[str, dict] = {}
