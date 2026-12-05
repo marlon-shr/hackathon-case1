@@ -48,10 +48,27 @@ def start(persona: str) -> dict:
     return save({"session_id": uuid.uuid4().hex[:8], "persona": persona, "selected": []})
 
 
+def _one_account(old: list[str], new: list[str]) -> list[str]:
+    """Höchstens ein Kunden-Bundle (account/…): ein Angebot gilt einem Kunden, Kundendaten mischen sich nie.
+    Bei mehreren gewinnt der zuletzt hinzugekommene Kunde."""
+    accounts = [b for b in new if b.startswith("account/")]
+    if len(accounts) <= 1:
+        return new
+    added = [b for b in accounts if b not in old]
+    keep = added[-1] if added else accounts[-1]
+    return [b for b in new if not b.startswith("account/") or b == keep]
+
+
 def set_selected(bundle_ids: list[str]) -> dict:
     data = load()
     data["selected"] = sorted(set(bundle_ids))
     return save(data)
+
+
+def set_selected_ui(bundle_ids: list[str]) -> dict:
+    """Wie set_selected, aber mit der Regel der Oberfläche: höchstens ein Kunde.
+    Skripte und Nachweise (z. B. T4-Proben über zwei Accounts) nutzen bewusst set_selected."""
+    return set_selected(_one_account(load().get("selected", []), list(bundle_ids)))
 
 
 def connect(bundle_id: str) -> dict:

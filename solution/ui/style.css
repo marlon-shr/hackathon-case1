@@ -475,6 +475,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 [class*="st-key-res-"] { position: relative; border-radius: 16px; padding: 8px 16px;
   transition: background-color 180ms var(--ease), transform 120ms var(--ease); }
 [class*="st-key-res-"]:hover { background: var(--surface); }
+/* Streamlit zieht Markdown um 16 px nach unten: sonst ragt die graue Zeile aus der Hover-Fläche */
+:is([class*="st-key-res-"], .st-key-kb-logo) [data-testid="stMarkdownContainer"] { margin-bottom: 0; }
+/* unsichtbarer Klick-Button deckt die ganze Fläche (Streamlit gibt Buttons sonst nur Textbreite) */
+:is([class*="st-key-res-"], .st-key-kb-logo) [data-testid="stElementContainer"]:has(.stButton) { width: auto !important; }
+:is([class*="st-key-res-"], .st-key-kb-logo) .stButton button { width: 100% !important; }
 [class*="st-key-res-"]:active { transform: scale(0.985); }
 [class*="st-key-res-"] [data-testid="stElementContainer"]:has(.stButton) { position: absolute; inset: 0; z-index: 2; margin: 0; }
 [class*="st-key-res-"] .stButton, [class*="st-key-res-"] .stButton button { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -534,8 +539,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .st-key-kb-persona-menu button p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Logo klickbar: transparenter Button liegt über dem Logo */
 .st-key-kb-logo { position: relative; width: fit-content; gap: 0; }
-.st-key-kb-logo .stElementContainer:has(.stButton) { position: absolute; inset: 0; margin: 0; }
+.st-key-kb-logo [data-testid="stElementContainer"]:has(.stButton) { position: absolute; inset: 0; margin: 0; }
 .st-key-kb-logo .stButton, .st-key-kb-logo .stButton button { width: 100%; height: 100%; min-height: 0; }
 .st-key-kb-logo .stButton button { opacity: 0; cursor: pointer; border-radius: 12px; }
 .st-key-kb-logo .stButton button:focus-visible { opacity: 1; background: transparent !important; color: transparent !important; }
 .st-key-kb-logo:hover img, .st-key-kb-logo:hover svg { opacity: 0.8; transition: opacity 180ms var(--ease); }
+.kb-col-title.kb-step2 { margin-top: 24px; }

@@ -167,7 +167,10 @@ def _head(icon: str, color: str, title: str, meta: str) -> None:
 
 def _toggle(bid: str, on: bool) -> None:
     """Bundle verbinden/trennen und sichtbar bestätigen."""
-    (session.connect if on else session.disconnect)(bid)
+    before = set(session.load().get("selected", []))
+    after = set((session.set_selected_ui(sorted(before | {bid})) if on else session.disconnect(bid))["selected"])
+    for gone in sorted(before - after - {bid}):   # nur ein Kunde gleichzeitig
+        st.toast(t("account_swapped", old=bundle_title(gone), new=bundle_title(bid)), icon=":material/swap_horiz:")
     st.toast(t("g_connected" if on else "g_disconnected", name=bundle_title(bid)),
              icon=":material/link:" if on else ":material/link_off:")
 
