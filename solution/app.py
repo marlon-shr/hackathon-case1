@@ -108,6 +108,10 @@ sess = session.load()
 def on_persona_change() -> None:
     """Wechsel = neue session_id, leere Auswahl, leerer Chat."""
     pick = st.session_state.get("persona_pick")
+    if pick and chat.any_running():
+        st.session_state["persona_pick"] = session.load().get("persona")
+        st.toast("Erst die laufende Antwort abwarten oder abbrechen.")
+        return
     if pick:
         session.start(pick)
         for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_"))]:
@@ -220,7 +224,7 @@ with head_r:
     st.selectbox("Angemeldet als", ids, index=ids.index(current) if current else None, key="persona_pick",
                  format_func=lambda pid: persona_label(personas[pid]), placeholder="Persona wählen",
                  on_change=on_persona_change,
-                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)))
+                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)) or chat.any_running())
     sess = session.load()
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]

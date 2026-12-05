@@ -122,8 +122,10 @@ def cited(text: str) -> list[str]:
 
 # ---------------------------------------------------------------- Fragen und Status
 
-def busy(out_dir: Path, sid: str) -> bool:
-    return any(t.get("status") == "running" for t in load(out_dir, sid))
+def any_running() -> bool:
+    """Läuft irgendeine Chat-Antwort? Dann darf die Persona nicht wechseln: Die Werkzeuge lesen
+    die Persona bei jedem Aufruf neu, eine halbfertige Antwort liefe sonst mit fremden Rechten weiter."""
+    return any(r["proc"].poll() is None for r in list(PROCS.values()))
 
 
 def ask(out_dir: Path, sid: str, question: str) -> str | None:
