@@ -8,7 +8,7 @@ Verweigerte Inhalte werden weder mit Titel noch mit Pfad genannt.
 """
 from __future__ import annotations
 
-from . import access, session
+from . import access, redact, session
 from .okf import Concept
 from .registry import get_platform
 
@@ -97,10 +97,14 @@ def search(query: str, bundle: str | None = None, limit: int = 8) -> str:
         c = p.get(hit["uid"])
         if not _visible(s, c, "search", query):
             continue
+        meta, body = redact.concept(p, s.get("persona"), c)
+        sn = redact.snippet(query, meta, body)
+        if sn is None:
+            continue  # Treffer nur im geschwärzten Teil -> zählt nicht (kein Seitenkanal)
         n += 1
-        sn = hit["snippet"].replace("\n", " ")[:SNIPPET_MAX]
+        desc = meta.get("description", "")
         lines.append(f"{n}. **{c.title}** {_cite(c)} · {c.meta.get('type', '')} · {c.sensitivity}\n"
-                     f"   {c.meta.get('description', '')}\n   … {sn}")
+                     f"   {desc}\n   {sn[:SNIPPET_MAX]}")
         if n >= limit:
             break
     if not lines:
@@ -130,9 +134,10 @@ def open_concept(concept_id: str, bundle: str | None = None) -> str:
         return NOT_AVAILABLE
     if not _visible(s, c, "open"):
         return NOT_AVAILABLE
-    meta = {k: v for k, v in c.meta.items() if k not in ("generated",)}
+    meta, body = redact.concept(p, s.get("persona"), c)
+    meta.pop("generated", None)
     head = "\n".join(f"- **{k}**: {v}" for k, v in meta.items())
-    return f"# {c.title}\nQuelle: {_cite(c)}\n\n{head}\n\n---\n{c.body.strip()}"
+    return f"# {c.title}\nQuelle: {_cite(c)}\n\n{head}\n\n---\n{body.strip()}"
 
 
 def follow_links(concept_id: str, bundle: str | None = None) -> str:
@@ -148,7 +153,8 @@ def follow_links(concept_id: str, bundle: str | None = None) -> str:
         for cid in ids:
             t = p.get(c.bundle, cid)
             if t and _visible(s, t, "links"):
-                out.append(f"- **{t.title}** {_cite(t)} – {t.meta.get('description', '')}")
+                desc = redact.scrub(str(t.meta.get("description", "")), redact._hidden(p, s.get("persona"), t.bundle))
+                out.append(f"- **{t.title}** {_cite(t)} – {desc}")
         return out
 
     outgoing, back = fmt(c.links), fmt(p.backlinks(c))
@@ -172,7 +178,7 @@ def list_concepts(bundle: str, folder: str = "") -> str:
         if not access.can_read(s.get("persona"), c)[0]:
             continue  # nicht gelistet, nicht einzeln geloggt (sonst Log-Flut)
         groups.setdefault(c.id.rsplit("/", 1)[0] if "/" in c.id else ".", []).append(
-            f"- {c.title} `{c.uid}` – {c.meta.get('description', '')}")
+            f"- {c.title} `{c.uid}` – {redact.scrub(str(c.meta.get('description', '')), redact._hidden(p, s.get('persona'), bundle))}")
     if not groups:
         return f"Keine sichtbaren Konzepte in `{bundle}`{'/' + folder if folder else ''}."
     access.log(s, "list", f"{bundle}/{folder}", True, f"gelistet mit Stufen {levels}")

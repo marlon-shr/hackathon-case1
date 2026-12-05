@@ -1,6 +1,6 @@
 # T1 · Plattform zum Registrieren von Bundles
 
-Erzeugt am 05.12.2026 13:08 mit `evidence/make_evidence.py` (echte Läufe).
+Erzeugt am 05.12.2026 13:35 mit `evidence/make_evidence.py` (echte Läufe).
 
 ## Architektur und Prinzipien
 
@@ -22,7 +22,7 @@ $ python -m kb.cli add portfolio/robotics ../bundles/portfolio/robotics
 Registriert: portfolio/robotics -> bundles/portfolio/robotics (22 Konzepte, Stand 2026-11-17)
 ```
 
-Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 328 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
+Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 325 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
 
 ## Alle registrierten Bundles
 
@@ -51,7 +51,7 @@ Gesucht wird über Titel, Beschreibung, Tags und den **ganzen Text** der Konzept
 | `"maintenance deadline"` | Phrase | `portfolio/sap:items/rise-path-use-cases` | 1 | 0.1 ms | bestanden |
 | `24/7 operations SLA` | mehrere Wörter | `portfolio/operations:items/managed-cloud-service-levels` | 1 | 1.0 ms | bestanden |
 | `outcome-based pricing` | Fachbegriff | `portfolio/commercial-models:items/outcome-share` | 3 | 0.9 ms | bestanden |
-| `custom code reduction BTP` | mehrere Wörter | `portfolio/sap:items/clean-core` | 1 | 1.2 ms | bestanden |
+| `custom code reduction BTP` | mehrere Wörter | `portfolio/sap:items/clean-core` | 1 | 1.1 ms | bestanden |
 
 
 **7 von 7** erwarteten Konzepten unter den Top 3.

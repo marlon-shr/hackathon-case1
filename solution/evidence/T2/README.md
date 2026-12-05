@@ -1,6 +1,6 @@
 # T2 · Bundle wählen und mit dem Agenten verbinden
 
-Erzeugt am 05.12.2026 13:08 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
+Erzeugt am 05.12.2026 13:35 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
 
 ## So verbindet ein Vertriebler ein Bundle
 
@@ -51,16 +51,16 @@ Treffer für „service levels 24/7 operations“ (durchsucht: portfolio/sap):
 
 1. **3C.GreenLedger – Carbon Accounting in SAP** `portfolio/sap:items/green-ledger` · Portfolio Item · internal
    Booking-level and product-level carbon accounting in SAP Green Ledger and Sustainability Footprint Management, turning emissions into a financial dimension.
-   …  … It embeds booking-**level** and product-**level** emissions into SAP Green Ledger and Sustainability Footprint Management, making carbon a first-class financial dimension. Part … 
+   # Summary 3C.GreenLedger puts carbon on the books. It embeds booking-level and product-level emissions into SAP Green Ledger and Sustainability Footprint Management, making carbon a first-class financial dimension. Part of the [3C.SAP portfolio](../overview/portfolio-overview.md)
 2. **Reference: Product carbon footprints for a medical technology leader** `portfolio/sap:references/green-ledger-medtech-product-footprint` · Reference · internal
    3C set up product-level carbon footprints in SAP Sustainability Footprint Management for one major product line of a global medical technology leader.
-   … # Client Context  Global medical technology leader with a worldwide sustainability programme; the engagement covers one product line in a single plant network of the … 
+   # Client Context Global medical technology leader with a worldwide sustainability programme; the engagement covers one product line in a single plant network of the group. # Challenge - Product carbon data unavailable for sustainability steering - Supplier emission data inconsist
 3. **3C.AutonomousERP – Autonomous SAP Processes** `portfolio/sap:items/autonomous-erp` · Portfolio Item · internal
    End-to-end autonomous finance and order-to-cash processes built on SAP Joule agents and Joule Studio custom agents, with humans handling exceptions under full audit trail.
-   …  … automated postings. - Pilot agents rarely meet production control requirements.  # Scope of **Services**  - Autonomy design per process: decision rights, approval thresholds and exception paths agreed … 
+   … Pilot agents rarely meet production control requirements. # Scope of Services - Autonomy design per process: decision rights, approval thresholds and exception paths agreed with finance and audit. - Configuration of SAP Joule assistants and agents for finance and order-to-cash sc
 4. **3C.InsightGrid – SAP Business Data Cloud** `portfolio/sap:items/insight-grid` · Portfolio Item · internal
    Production-grade data foundations on SAP Business Data Cloud, with Datasphere, SAP data products, a business knowledge graph and zero-copy sharing to analytics platforms.
-   …  … stall because SAP data is not ready for use.  # Scope of **Services**  - Assessment of the SAP data estate with a roadmap from SAP BW …
+   … initiatives stall because SAP data is not ready for use. # Scope of Services - Assessment of the SAP data estate with a roadmap from SAP BW and BW/4HANA to SAP Business Data Cloud. - Datasphere design: spaces, models, semantic layer, access control and data product governance. -
 ```
 
 Zitierte Bundles: `portfolio/sap` (verbunden: `portfolio/sap`)
@@ -72,16 +72,16 @@ Treffer für „service levels 24/7 operations“ (durchsucht: portfolio/operati
 
 1. **3C.ManagedCloud – Service Levels** `portfolio/operations:items/managed-cloud-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.ManagedCloud.
-   …  … **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 30 min | 8 h | | P3 | 4 h | 3 business days |  - **Service** hours: **24** … 
+   Service levels of [3C.ManagedCloud](managed-cloud.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 30 min | 8 h | | P3 | 4 h | 3 business days | - Service hours: 24/7/365 - Availability target: 99.95% per month # Priority Definiti
 2. **3C.ShieldOps – Service Levels** `portfolio/operations:items/shield-ops-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.ShieldOps.
-   … **Service** **levels** of [3C.ShieldOps](shield-ops.md).  # **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 10 min | 1 h to containment | | P2 | 30 min | 4 … 
+   Service levels of [3C.ShieldOps](shield-ops.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 10 min | 1 h to containment | | P2 | 30 min | 4 h | | P3 | 4 h | 2 business days | - Service hours: 24/7/365 - Availability target: 99.95% per month for the de
 3. **3C.AppRun – Service Levels** `portfolio/operations:items/app-run-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.AppRun.
-   …  … **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 8 h | | P3 | 4 h | 5 business days |  - **Service** hours: **24** … 
+   Service levels of [3C.AppRun](app-run.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 8 h | | P3 | 4 h | 5 business days | - Service hours: 24/7 for P1; local business hours with follow-the-sun cover for P2 and P3 - Availab
 4. **3C.AgentOps – Service Levels** `portfolio/operations:items/agent-ops-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.AgentOps.
-   … **Service** **levels** of [3C.AgentOps](agent-ops.md).  # **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 1 business day …
+   Service levels of [3C.AgentOps](agent-ops.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 1 business day | | P3 | 1 business day | 5 business days | - Service hours: 24/7 for P1 agents; follow-the-sun business hours for P2
 ```
 
 Zitierte Bundles: `portfolio/operations` (verbunden: `portfolio/sap`, `portfolio/operations`)
@@ -93,16 +93,16 @@ Treffer für „service levels 24/7 operations“ (durchsucht: portfolio/operati
 
 1. **3C.ManagedCloud – Service Levels** `portfolio/operations:items/managed-cloud-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.ManagedCloud.
-   …  … **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 30 min | 8 h | | P3 | 4 h | 3 business days |  - **Service** hours: **24** … 
+   Service levels of [3C.ManagedCloud](managed-cloud.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 30 min | 8 h | | P3 | 4 h | 3 business days | - Service hours: 24/7/365 - Availability target: 99.95% per month # Priority Definiti
 2. **3C.ShieldOps – Service Levels** `portfolio/operations:items/shield-ops-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.ShieldOps.
-   … **Service** **levels** of [3C.ShieldOps](shield-ops.md).  # **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 10 min | 1 h to containment | | P2 | 30 min | 4 … 
+   Service levels of [3C.ShieldOps](shield-ops.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 10 min | 1 h to containment | | P2 | 30 min | 4 h | | P3 | 4 h | 2 business days | - Service hours: 24/7/365 - Availability target: 99.95% per month for the de
 3. **3C.AppRun – Service Levels** `portfolio/operations:items/app-run-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.AppRun.
-   …  … **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 8 h | | P3 | 4 h | 5 business days |  - **Service** hours: **24** … 
+   Service levels of [3C.AppRun](app-run.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 8 h | | P3 | 4 h | 5 business days | - Service hours: 24/7 for P1; local business hours with follow-the-sun cover for P2 and P3 - Availab
 4. **3C.AgentOps – Service Levels** `portfolio/operations:items/agent-ops-service-levels` · Service Level Specification · internal
    Priority-based response and restore times, service hours and availability target of 3C.AgentOps.
-   … **Service** **levels** of [3C.AgentOps](agent-ops.md).  # **Service** **Levels**  | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 1 business day …
+   Service levels of [3C.AgentOps](agent-ops.md). # Service Levels | Priority | Response | Restore | |---|---|---| | P1 | 15 min | 4 h | | P2 | 1 h | 1 business day | | P3 | 1 business day | 5 business days | - Service hours: 24/7 for P1 agents; follow-the-sun business hours for P2
 ```
 
 Zitierte Bundles: `portfolio/operations` (verbunden: `portfolio/operations`)
@@ -121,7 +121,7 @@ open_concept("portfolio/sap:items/rise-path") → Nicht gefunden oder kein Zugri
 13 Einträge. Genutzte Bundles laut Log: `portfolio/operations`, `portfolio/sap`. Der Zugriff auf das getrennte Bundle ist als verweigert protokolliert:
 
 ```
-13:08:23  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
+13:35:34  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
 ```
 
 ## Noch von Hand zu ergänzen
