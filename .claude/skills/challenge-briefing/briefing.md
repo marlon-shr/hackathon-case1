@@ -53,7 +53,8 @@ Problem → Lösung (was, für wen) → Demo (wichtigster Workflow) → Impact �
 - **Problem:** Die fiktive Firma Cumulus Cloud Consulting (3C) muss für Ausschreibungen verstreutes Firmenwissen zu einem Angebot bündeln. Jedes Team liefert Wissen als „Knowledge Bundles“ – bisher isolierte Inseln.
 - **Aufgabe:** Plattform, auf der Bundles registriert werden; Nutzer wählen Bundles aus und verbinden sie mit ihrem Agenten. **Bundles gegen unbefugten Zugriff schützen.** Am Ende werden Bundles zu Skills kombiniert und ein Angebot erstellt, das die passenden Portfolio-Elemente zu einem attraktiven Angebot verbindet.
 - **Daten:** Knowledge Bundles als Google OKF für 2 Kunden und 7 Portfolio-Bereiche, eine Ausschreibung eines Kunden, LLM-Zugang
-- **Tools:** OpenCode als Harness, optional Obsidian; Stack frei
+- **Tools:** OpenCode als Harness, optional Obsidian (als Editor / Viewer / Chat); freie Wahl OSS vs. (Vibe-)Coding; Stack frei
+- **Originaltext (Folie vom Partner, deutsch):** [`case-1-original.md`](case-1-original.md) · ausführliche Aufgabe (5 Tasks, Abgabe, RfP): [`challenge/README.md`](../../../challenge/README.md), [`challenge/ferrostahl-rfp.md`](../../../challenge/ferrostahl-rfp.md)
 - **Kriterien:** 30 % Angebot (mutig, nutzt Portfolio gut) · 30 % Plattform (wie werden Bundles angeboten, wie einfach nutzbar?) · 10 % Zugriff (Sichtbarkeit kontrolliert & durchgesetzt) · 10 % Skills (Kombination im Chat) · 10 % Pitch
 - **Jury:** Kai Blankenhorn (Grip Innovation Lab Lead), Stefan Fütterling (Client Chief Architect), beide Capgemini
 
@@ -78,7 +79,7 @@ Problem → Lösung (was, für wen) → Demo (wichtigster Workflow) → Impact �
 ---
 
 ## Unser Case (nach 10:45 ausfüllen)
-- **Gewählter Case:** —
+- **Gewählter Case:** Case 1 · Proposal Intelligence
 - **Warum dieser Case:** —
 - **Notizen aus der Vorstellung (wörtlich, was die Partner betonen):**
   - —
