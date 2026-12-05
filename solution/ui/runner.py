@@ -337,9 +337,10 @@ def status(key: str) -> dict | None:
     code = run["proc"].poll()
     if code is not None and not run["log"].closed:
         run["log"].close()
+        run["ended"] = time.time()   # Dauer einfrieren: "Fertig nach …" zählt sonst bei jedem Neuladen weiter
         if code == 0 and run.get("meta"):   # Tokens nachmessen (nur erfolgreiche Läufe sind repräsentativ)
             try:
-                run["tokens"] = tokens.record("angebot", run["meta"], run["started"], time.time())
+                run["tokens"] = tokens.record("angebot", run["meta"], run["started"], run["ended"])
             except Exception:
                 run["tokens"] = None
     try:
@@ -347,7 +348,7 @@ def status(key: str) -> dict | None:
     except OSError:
         text = ""
     lines = [ln for ln in ANSI_RE.sub("", text).splitlines() if ln.strip()]
-    return {"running": code is None, "seconds": int(time.time() - run["started"]),
+    return {"running": code is None, "seconds": int(run.get("ended", time.time()) - run["started"]),
             "returncode": code, "tail": "\n".join(lines[-12:]), "tokens": run.get("tokens")}
 
 
