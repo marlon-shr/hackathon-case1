@@ -180,11 +180,14 @@ T: dict[str, tuple[str, str]] = {
     "text_label": ("Oder Text einfügen", "Or paste text"),
     "text_ph": ("Situation, Frage oder Ausschreibungstext", "Situation, question or tender text"),
     "provide": ("Für den Agenten bereitstellen", "Provide to the agent"),
+    "active_input": ("Aktive Ausschreibung:", "Active tender:"),
+    "remove_input": ("entfernen", "remove"),
+    "attach_input": ("Ausschreibung für den Chat hochladen", "Upload a tender for the chat"),
     "save_failed": ("Die Eingabe konnte nicht gespeichert werden: {err}", "The input could not be saved: {err}"),
-    "prompt": ("Nutze den Skill bundles-kombinieren. Eingabe: {file}. Erstelle das vollständige Angebot "
-               "(A, B, C, D) und lege die Dateien im Ordner {out}/ ab.",
-               "Use the skill bundles-kombinieren. Input: {file}. Create the complete proposal (A, B, C, D) "
-               "and write the files to the folder {out}/."),
+    "prompt": ("Nutze den Skill bundles-kombinieren. Lies die bereitgestellte Ausschreibung mit read_input. "
+               "Erstelle das vollständige Angebot (A, B, C, D) und speichere jede Datei mit save_result.",
+               "Use the skill bundles-kombinieren. Read the provided tender with read_input. Create the complete "
+               "proposal (A, B, C, D) and save each file with save_result."),
     "start_agent": ("Agent starten", "Start agent"),
     "start_help": ("Startet OpenCode mit {model}. Jeder Lauf kostet Guthaben.",
                    "Starts OpenCode with {model}. Every run uses credit."),
@@ -289,9 +292,6 @@ T: dict[str, tuple[str, str]] = {
     "level_internal": ("intern", "internal"),
     "level_conf": ("vertraulich", "confidential"),
     # Studio auf der Startseite (NotebookLM-Look)
-    "studio_banner": ("Neu: Das Wissensnetz zeigt alle Bundles als Netz – anklicken, lesen, bearbeiten.",
-                      "New: the knowledge graph shows every bundle as a network – click, read, edit."),
-    "try_it": ("Ausprobieren", "Try it"),
     "new_badge": ("Neu", "New"),
     "results_title": ("Ergebnisse", "Results"),
     "results_empty": ("Noch keine Ergebnisse. Im Bereich Angebot eine Ausschreibung bereitstellen.",

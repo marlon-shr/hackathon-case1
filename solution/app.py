@@ -73,7 +73,6 @@ def settings() -> None:
                                  on_change=on_theme_change, label_visibility="collapsed")
 
 
-UPLOAD_DIR = SOLUTION_DIR / "eingaben"  # nicht in .state: das darf der Agent nicht lesen
 OUT_ROOT = SOLUTION_DIR / "ausgaben"     # einziger Ordner, in den der Agent schreiben darf
 UID_RE = re.compile(r"\*\*(.+?)\*\* `([^`]+:[^`]+)`(?: · ([^·\n]*))?")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
@@ -439,6 +438,19 @@ def view_home() -> None:
         studio_panel()
 
 
+def input_bar(where: str) -> str | None:
+    """Zeile „Aktive Ausschreibung: <name> · entfernen“. Rückgabe: Dateiname oder None."""
+    f = call(session.input_file, default=None)
+    if not f:
+        return None
+    with st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center",
+                      gap="small", key=f"kb-input-{where}"):
+        st.markdown(f'<span class="kb-meta">{t("active_input")} <b>{esc(f.name.split("-", 1)[-1])}</b></span>',
+                    unsafe_allow_html=True)
+        st.button(t("remove_input"), key=f"input_clear_{where}", type="tertiary", on_click=session.clear_input)
+    return f.name
+
+
 def chat_panel() -> None:
     turns = chat.load(out_dir, sid)
     busy = any(x.get("status") == "running" for x in turns)
@@ -474,6 +486,17 @@ def chat_panel() -> None:
             with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="kb-chips"):
                 for k in (1, 2, 3):
                     st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))
+        # Aktive Ausschreibung (liest der Agent über read_input) oder Upload direkt hier
+        if not input_bar("chat"):
+            with st.expander(t("attach_input"), key="exp_attach"):
+                up = st.file_uploader(t("file_label"), type=["md", "txt"], key=f"chat_attach_{sid}",
+                                      label_visibility="collapsed")
+                if up and st.button(t("provide"), key="chat_attach_save"):
+                    try:
+                        session.set_input(up.name, up.getvalue().decode("utf-8", errors="replace"))
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(t("save_failed", err=exc))
         # Was gerade verbunden ist – der Agent sieht nur das
         names = " · ".join(bundle_title(b) for b in selected) or t("none_connected")
         with st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center",
@@ -495,19 +518,8 @@ ART_ICON = {"A": ("slideshow", "pink"), "B": ("description", "blue"), "C": ("acc
             "D": ("psychology", "yellow")}
 
 
-def hide_banner() -> None:
-    st.session_state["banner_off"] = True
-
-
 def studio_panel() -> None:
     st.markdown(f'<div class="kb-panel-head"><span>{t("studio")}</span></div>', unsafe_allow_html=True)
-    if not st.session_state.get("banner_off"):
-        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-banner"):
-            st.markdown(f'<div class="kb-banner-text"><span class="kb-ms">auto_awesome</span>'
-                        f'<p>{t("studio_banner")}</p></div>', unsafe_allow_html=True)
-            st.button(t("try_it"), key="banner_try", on_click=go, args=("graph",))
-            st.button("", key="banner_close", icon=":material/close:", type="tertiary", on_click=hide_banner,
-                      help=t("close"))
     infos = call(tools.list_bundles, default=[]) or []
     done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
     _, allowed, _ = access_numbers()
@@ -679,19 +691,13 @@ def view_proposal() -> None:
                                   label_visibility="collapsed")
         if st.button(t("provide"), disabled=not (up or text.strip()), key="chat_save"):
             try:
-                UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
                 raw = up.getvalue().decode("utf-8", errors="replace") if up else text
-                name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
-                target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
-                target.write_text(raw, encoding="utf-8")
-                rel = target.resolve()
-                st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
-                                                        if rel.is_relative_to(REPO_DIR) else rel.as_posix())
+                session.set_input(up.name if up else "eingabe", raw)
             except Exception as exc:
                 st.error(t("save_failed", err=exc))
-        saved = st.session_state.get(f"chat_file_{sid}")
+        saved = input_bar("proposal")
         if saved:
-            prompt = t("prompt", file=saved, out=out_rel)
+            prompt = t("prompt")
             if runner.available():
                 running = runner.is_running(run_key)
                 if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
@@ -721,7 +727,7 @@ def view_proposal() -> None:
             exists = path.exists()
             any_file |= exists
             when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
-            with st.container(key=f"art-{code}-{'on' if exists else 'off'}"):
+            with st.container(key=f"art-{'on' if exists else 'off'}-{code}"):
                 c1, c2 = st.columns([4, 2], vertical_alignment="center")
                 c1.markdown(f'<div class="kb-art"><span class="kb-art-code">{code}</span><div><b>{label}</b><br>'
                             f'<span class="kb-meta">{hint}<br>{t("created_at", t=when) if exists else t("still_open")}</span>'

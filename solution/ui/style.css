@@ -14,6 +14,10 @@
   --ok: #34C759; --warn: #FF9F0A; --bad: #FF3B30;
   --card-edge: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
   --card-edge-hover: 0 2px 4px rgba(0,0,0,.05), 0 10px 28px rgba(0,0,0,.08);
+  --control-edge: #C7C7CC; --on-accent: #FFFFFF;
+  --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --tint-strong: color-mix(in srgb, var(--accent) 14%, transparent);
+  --ring: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 :root:has(.kb-theme-dark) {
   --accent: #0A84FF; --surface: #282A2C; --muted: #A8ABAF; --line: #3C4043; --text: #E3E3E3;
@@ -25,6 +29,7 @@
   /* im Dunkeln keine Schatten, sondern feine helle Innenkante */
   --card-edge: inset 0 0 0 1px rgba(255,255,255,.06);
   --card-edge-hover: inset 0 0 0 1px rgba(255,255,255,.12);
+  --control-edge: #48484A;
 }
 .kb-theme-dark { display: none; }
 
@@ -169,15 +174,41 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
   background: color-mix(in srgb, var(--accent) 13%, transparent);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent), var(--card-edge-hover);
 }
-/* Häkchen erscheint beim Auswählen weich (ohne Nachfedern) */
-[class*="st-key-card-"] label:has(input:checked) > div:first-of-type { animation: kb-pop 260ms var(--ease); }
-[class*="st-key-card-"] [data-testid="stCheckbox"] p { font-size: 1rem; }
+/* Auswahlkreis: rund, ohne Rand – feine Innenkante; ausgewählt Akzent mit weißem Haken */
+[class*="st-key-card-"] [data-testid="stCheckbox"] label { align-items: center; gap: 12px; }
+[class*="st-key-card-"] [data-testid="stCheckbox"] label > div:first-of-type {
+  flex: none; width: 22px; height: 22px; margin: 0; border: none !important; border-radius: 999px !important;
+  background-color: var(--bg-card); box-shadow: inset 0 0 0 1.5px var(--control-edge);
+  transition: background-color 180ms var(--ease), box-shadow 180ms var(--ease); }
+[class*="st-key-card-on"]:hover [data-testid="stCheckbox"] label > div:first-of-type {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent); }
+[class*="st-key-card-"] [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type {
+  background-color: var(--accent) !important; box-shadow: none !important; animation: kb-pop 260ms var(--ease); }
+[class*="st-key-card-"] [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type svg { color: var(--on-accent); }
+[class*="st-key-card-"] [data-testid="stCheckbox"] p { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+[class*="st-key-card-"] .kb-desc, [class*="st-key-card-"] .kb-meta { padding-left: 34px; }   /* bündig unter dem Titel */
 [class*="st-key-card-off"] { opacity: 0.55; }
 
 
 /* ---------- Studio: ruhige Listenzeilen */
 [class*="st-key-art-"] { padding: 12px 12px 20px; }
 [class*="st-key-art-off"] { box-shadow: none; background: var(--surface); animation: none; }
+[class*="st-key-art-on"] { position: relative; cursor: pointer; }
+[class*="st-key-art-on"] :is([data-testid="stLayoutWrapper"], [data-testid="stHorizontalBlock"], [data-testid="stColumn"],
+  [data-testid="stVerticalBlock"], [data-testid="stElementContainer"], .stButton, .stButton button) { position: static; }
+/* Der Knopf selbst deckt die Karte ab (react-aria bricht Klicks außerhalb des Knopf-Rechtecks ab);
+   sichtbar bleibt „Öffnen“ rechts als Pille, die beim Hover der Karte getönt wird. */
+[class*="st-key-art-on"] .stButton button { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  justify-content: flex-end; padding: 0 16px; border-radius: 16px; background: transparent !important; }
+[class*="st-key-art-on"] .stButton button:active:not(:disabled) { transform: none; }
+[class*="st-key-art-on"] .stButton button > div { flex: 0 0 auto; width: auto !important; margin-left: auto;
+  padding: 6px 16px; border-radius: 999px;
+  transition: background-color 180ms var(--ease); }
+[class*="st-key-art-on"]:hover .stButton button > div { background: var(--tint-strong); }
+[class*="st-key-art-on"]:active { transform: scale(0.99); transition-duration: 120ms; }
+[class*="st-key-art-on"]:has(button:focus-visible) { box-shadow: var(--ring); }
+[class*="st-key-art-on"] .stButton button:focus-visible { box-shadow: none !important; }
+[class*="st-key-art-"] [data-testid="stHorizontalBlock"] { align-items: center; }
 [class*="st-key-art-off"] .kb-art { opacity: 0.6; }
 .kb-art { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; line-height: 1.35; }
 .kb-art-code { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
@@ -197,12 +228,39 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 [data-testid="stFileUploaderDropzone"] button > * { display: none !important; }
 [data-testid="stFileUploaderDropzone"] button::after { content: var(--kb-up-btn); font-size: 0.875rem; }
 
-/* ---------- Buttons: eindrücken beim Klick, weicher Fokusring nur per Tastatur */
-.stButton button, .stDownloadButton button, [data-testid="stPopover"] button {
-  transition: transform 120ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); }
-.stButton button:active, .stDownloadButton button:active { transform: scale(0.97); }
-button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: none !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent) !important; }
+/* ---------- Buttons: Primär (Akzent), Sekundär (Fläche), Tertiär (Akzent-Text). Pill, kein Rand.
+   Spezielle Knöpfe (Navigation, Chips, Zahnrad, Kacheln) haben weiter unten eigene Regeln mit Vorrang. */
+.stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-tertiary"]) {
+  border: none; border-radius: 999px; font-weight: 500; box-shadow: none;
+  transition: transform 120ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), opacity 180ms var(--ease); }
+.stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"]) { min-height: 40px; padding: 8px 20px; }
+.stApp [data-testid="stBaseButton-primary"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.stApp [data-testid="stBaseButton-primary"]:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 86%, white); color: var(--on-accent); }
+.stApp [data-testid="stBaseButton-secondary"] { background: var(--surface); color: var(--text); }
+.stApp [data-testid="stBaseButton-secondary"]:hover:not(:disabled) { background: var(--tint-strong); color: var(--accent); }
+.stApp [data-testid="stBaseButton-tertiary"] { min-height: 32px; padding: 4px 12px; background: transparent; color: var(--accent); }
+.stApp [data-testid="stBaseButton-tertiary"]:hover:not(:disabled) { background: var(--tint); color: var(--accent); }
+.stApp [data-testid="stBaseButton-tertiary"] p { font-weight: 500; }
+.stApp :is([data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"],
+  [data-testid="stBaseButton-tertiary"]):active:not(:disabled) { transform: scale(0.97); }
+/* Gesperrt: gleiche Form, nur blasser – kein Rahmen, kein Hover */
+.stApp [data-testid="stBaseButton-primary"]:disabled { background: var(--accent); color: var(--on-accent); opacity: 0.35; cursor: not-allowed; }
+.stApp :is([data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-tertiary"]):disabled {
+  color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+/* Eingabefelder: gefüllte Fläche ohne Rand, beim Fokus weicher Ring um das ganze Feld (Streamlit 1.68) */
+.stApp :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]) {
+  border-color: transparent !important; transition: box-shadow 180ms var(--ease); }
+.stApp :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]):focus-within { box-shadow: var(--ring); }
+.stApp :is([data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"]) :is(textarea, input):focus-visible {
+  box-shadow: none !important; }
+[data-testid="stElementContainer"]:has(> :is([data-testid="stTextArea"], [data-testid="stTextInput"])) { overflow: visible; }
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div { border-color: transparent !important;
+  transition: box-shadow 180ms var(--ease); }
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within { box-shadow: var(--ring); }
+/* Fokus: weicher Ring nur per Tastatur, nie der eckige Browser-Rand */
+button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible {
+  outline: none !important; box-shadow: var(--ring) !important; }
 
 @keyframes kb-pop { from { transform: scale(0.85); opacity: .6; } to { transform: scale(1); opacity: 1; } }
 @keyframes kb-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -226,19 +284,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-card)); }
 [data-testid="stExpanderDetails"] [class*="st-key-card-on"]:has(input[type="checkbox"]:checked):hover {
   background: color-mix(in srgb, var(--accent) 13%, var(--bg-card)); }
-[data-testid="stExpanderDetails"] .stButton button[kind="tertiary"] { justify-content: flex-start; text-align: left; }
+/* Trefferliste im Ausklappbereich: ruhige Listenzeilen in Textfarbe, Hover hebt die Zeile ab */
+[data-testid="stExpanderDetails"] .stButton button[kind="tertiary"] { justify-content: flex-start; text-align: left;
+  color: var(--text); border-radius: 10px; padding: 6px 12px; }
+[data-testid="stExpanderDetails"] .stButton button[kind="tertiary"]:hover:not(:disabled) { background: var(--bg-card); color: var(--accent); }
 
-/* ---------- Tabs (Text / Datei): Unterstrich in Akzentfarbe, ruhiger Text */
-[data-baseweb="tab-list"] { gap: 24px; }
-[data-baseweb="tab"] { transition: color 180ms var(--ease); }
-[data-baseweb="tab"][aria-selected="false"] p { color: var(--muted); }
-[data-baseweb="tab"]:hover p { color: var(--accent); }
-[data-baseweb="tab-border"] { background: var(--line); }
+/* ---------- Tabs (Text / Datei): ruhiger Text, gewählter Tab in Textfarbe mit Akzent-Unterstrich */
+[data-testid="stTabs"] [role="tablist"] { gap: 24px; }
+[data-testid="stTab"] { border-radius: 8px; cursor: pointer; }
+[data-testid="stTab"] p { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 180ms var(--ease); }
+[data-testid="stTab"]:hover p { color: var(--accent); }
+[data-testid="stTab"][aria-selected="true"] p { color: var(--text); font-weight: 600; }
 
 /* ---------- Navigation oben: vier Segmente, ein gleitender Knopf (wie die Schalter) */
 .st-key-view [role="radiogroup"] {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0;
-  width: 560px !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
+  width: min(520px, 100%) !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
 .st-key-view [role="radiogroup"]::before {
   content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(20% - 1.2px);
   border-radius: 999px; background: var(--thumb); box-shadow: var(--thumb-shadow);
@@ -248,7 +309,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .st-key-view [role="radiogroup"]:has(button:nth-child(4)[aria-checked="true"])::before { transform: translateX(300%); }
 .st-key-view [role="radiogroup"]:has(button:nth-child(5)[aria-checked="true"])::before { transform: translateX(400%); }
 .st-key-view button {
-  position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 12px;
+  position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 8px; white-space: nowrap;
   border: none !important; border-radius: 999px !important; background: transparent !important; box-shadow: none;
   color: var(--muted) !important; transition: color 180ms var(--ease), transform 120ms var(--ease); }
 .st-key-view button p { font-size: 0.875rem; font-weight: 500; }
@@ -350,16 +411,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kb-panel-head em { font-style: normal; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .st-key-kb-chat-head { justify-content: space-between; }
 
-/* ---------- Banner (Hinweis oben im Studio): getönte Fläche, Pille „Ausprobieren“, Schließen */
-.st-key-kb-banner { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-radius: 24px;
-  padding: 8px 8px 8px 16px; flex-wrap: nowrap; animation: kb-in 360ms var(--ease) both; }
-.kb-banner-text { display: flex; gap: 12px; align-items: center; }
-.kb-banner-text .kb-ms { color: var(--c-pink); }
-.kb-banner-text p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
-.st-key-banner_try button { border: none !important; border-radius: 999px !important; min-height: 32px; padding: 4px 16px;
-  background: var(--panel) !important; color: var(--text) !important; white-space: nowrap; }
-.st-key-banner_try button p { font-size: 0.85rem; font-weight: 500; }
-.st-key-banner_close button { min-height: 32px; width: 32px; padding: 0; color: var(--muted) !important; }
+/* ---------- Hinweis-Fläche (z. B. im Wissensnetz) */
 .kb-banner { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--accent) 12%, var(--panel));
   border-radius: 24px; padding: 16px; margin: 8px 0 16px; }
 .kb-banner .kb-ms { color: var(--c-blue); }
@@ -367,11 +419,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 /* ---------- Werkzeug-Kacheln: runde Flächen, farbiges Symbol links, Zähler rechts */
 [class*="st-key-tool-"] { position: relative; animation: kb-in 380ms var(--ease) both; }
-[class*="st-key-tool-"] button { justify-content: flex-start; min-height: 64px; padding: 0 64px 0 16px !important;
+[class*="st-key-tool-"] button { justify-content: flex-start; align-items: flex-start; min-height: 88px; padding: 14px 16px !important;
   border: none !important; border-radius: 24px !important; background: var(--surface) !important; color: var(--text) !important;
   transition: background-color 180ms var(--ease), transform 120ms var(--ease); }
-[class*="st-key-tool-"] button > div { justify-content: flex-start; gap: 12px; }
-[class*="st-key-tool-"] button p { font-size: 0.95rem; font-weight: 500; }
+[class*="st-key-tool-"] button > div, [class*="st-key-tool-"] button > div > span {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; }
+[class*="st-key-tool-"] button [data-testid="stMarkdownContainer"] { max-width: 100%; }
+[class*="st-key-tool-"] button p { font-size: 0.95rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [class*="st-key-tool-"] button [data-testid="stIconMaterial"] { font-size: 1.45rem; }
 [class*="st-key-tool-"] button:hover { background: color-mix(in srgb, var(--text) 7%, var(--surface)) !important; }
 [class*="st-key-tool-"] button:active { transform: scale(0.97); }
@@ -380,7 +434,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 [class*="st-key-tool-green"] [data-testid="stIconMaterial"] { color: var(--c-green); }
 [class*="st-key-tool-purple"] [data-testid="stIconMaterial"] { color: var(--c-purple); }
 [class*="st-key-tool-"] [data-testid="stElementContainer"]:has(.kb-badge) {
-  position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: auto !important; pointer-events: none; }
+  position: absolute; right: 12px; top: 12px; width: auto !important; pointer-events: none; }
 .kb-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;
   color: var(--muted); background: var(--panel); font-variant-numeric: tabular-nums; }
 .kb-badge.new { color: var(--text); background: color-mix(in srgb, var(--text) 12%, var(--surface)); }
@@ -406,10 +460,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 /* Studio im Bereich Angebot: dieselben ruhigen Zeilen statt Karten mit Schatten */
 [class*="st-key-art-"] { box-shadow: none; border-radius: 18px; }
 [class*="st-key-art-on"]:hover { transform: none; box-shadow: none; background: var(--surface); }
-.st-key-art-A-on .kb-art-code, .st-key-art-A-off .kb-art-code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
-.st-key-art-B-on .kb-art-code, .st-key-art-B-off .kb-art-code { color: var(--c-blue); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
-.st-key-art-C-on .kb-art-code, .st-key-art-C-off .kb-art-code { color: var(--c-purple); background: color-mix(in srgb, var(--c-purple) 14%, transparent); }
-.st-key-art-D-on .kb-art-code, .st-key-art-D-off .kb-art-code { color: var(--c-yellow); background: color-mix(in srgb, var(--c-yellow) 14%, transparent); }
+.st-key-art-on-A .kb-art-code, .st-key-art-off-A .kb-art-code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
+.st-key-art-on-B .kb-art-code, .st-key-art-off-B .kb-art-code { color: var(--c-blue); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
+.st-key-art-on-C .kb-art-code, .st-key-art-off-C .kb-art-code { color: var(--c-purple); background: color-mix(in srgb, var(--c-purple) 14%, transparent); }
+.st-key-art-on-D .kb-art-code, .st-key-art-off-D .kb-art-code { color: var(--c-yellow); background: color-mix(in srgb, var(--c-yellow) 14%, transparent); }
 [class*="st-key-art-off"] { background: transparent; }
 
 /* Karten auf Panels: ohne Schatten, nur eine Stufe Fläche (wie NotebookLM) */

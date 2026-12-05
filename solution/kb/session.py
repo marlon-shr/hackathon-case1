@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +18,9 @@ from .registry import SOLUTION_DIR
 
 STATE_DIR = Path(os.environ.get("KB_STATE_DIR", SOLUTION_DIR / ".state"))
 SESSION_FILE = STATE_DIR / "session.json"
+INPUT_ROOT = SOLUTION_DIR / "eingaben"   # je Persona ein Unterordner; der Agent liest nur über read_input
+OUTPUT_ROOT = SOLUTION_DIR / "ausgaben"  # je Persona ein Unterordner; der Agent schreibt nur über save_result
+_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 
 
 def load() -> dict:
@@ -58,3 +62,46 @@ def connect(bundle_id: str) -> dict:
 def disconnect(bundle_id: str) -> dict:
     data = load()
     return set_selected([b for b in data["selected"] if b != bundle_id])
+
+
+# ---------------------------------------------------------------- Ordner je Persona
+
+def persona_dir(root: Path, persona: str | None) -> Path | None:
+    """Ordner der Persona unter root. None, wenn die ID kein sicherer Ordnername ist (keine Pfadteile)."""
+    if not persona or not _ID_RE.fullmatch(str(persona)):
+        return None
+    return root / str(persona)
+
+
+# ---------------------------------------------------------------- Eingabe (Ausschreibung, Situation)
+
+def set_input(name: str, text: str) -> str:
+    """Eingabe der aktiven Persona speichern und als aktuelle Eingabe merken. Rückgabe: Dateiname."""
+    data = load()
+    folder = persona_dir(INPUT_ROOT, data.get("persona"))
+    if folder is None:
+        raise ValueError("Keine Persona aktiv.")
+    stem = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(str(name or "eingabe")).stem).strip("-.")[:40] or "eingabe"
+    fname = f"{datetime.now():%H%M%S}-{stem}.md"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / fname).write_text(text, encoding="utf-8")
+    data["input"] = fname
+    save(data)
+    return fname
+
+
+def clear_input() -> dict:
+    data = load()
+    data.pop("input", None)
+    return save(data)
+
+
+def input_file(data: dict | None = None) -> Path | None:
+    """Aktuelle Eingabe der Persona – nur aus ihrem eigenen Ordner, sonst None."""
+    data = data if data is not None else load()
+    folder = persona_dir(INPUT_ROOT, data.get("persona"))
+    name = str(data.get("input") or "")
+    if folder is None or not name or Path(name).name != name or not name.endswith((".md", ".txt")):
+        return None
+    f = folder / name
+    return f if f.is_file() else None

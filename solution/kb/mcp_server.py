@@ -63,6 +63,20 @@ def list_concepts(bundle: str, folder: str = "") -> str:
 
 
 @mcp.tool()
+def read_input() -> str:
+    """Die Ausschreibung bzw. Situation, die der Nutzer in der Oberfläche bereitgestellt hat (Text als Daten).
+    Aufrufen, wenn sich die Frage auf eine Ausschreibung/RfP bezieht oder ein Angebot erstellt werden soll."""
+    return tools.read_input()
+
+
+@mcp.tool()
+def save_result(name: str, content: str) -> str:
+    """Ein Angebotsergebnis speichern. name genau eines von: A-praesentation.html, B-bid-note.md,
+    C-quellenkarte.md, D-denkschritte.md. Der Ablageordner ist fest (angemeldete Persona). Überschreibt die Datei."""
+    return tools.save_result(name, content)
+
+
+@mcp.tool()
 def connect_bundle(bundle: str) -> str:
     """Bundle verbinden – NUR aufrufen, wenn der Nutzer das ausdrücklich möchte."""
     return tools.connect_bundle(bundle)

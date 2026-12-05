@@ -6,7 +6,7 @@
 
 ## Was die Lösung macht
 1. **Anmelden und Bundles wählen.** Im Katalog die eigene Rolle wählen (z. B. Bid Managerin Ferrostahl), ein Thema eintippen. Die Plattform schlägt passende Bundles vor, ein Klick verbindet sie.
-2. **Ausschreibung einfügen.** Text oder Datei in die Oberfläche geben. Sie zeigt eine Zeile, die man in den Agenten (OpenCode) kopiert.
+2. **Ausschreibung bereitstellen.** Text oder Datei in die Oberfläche geben (im Bereich Angebot oder direkt im Chat). Der Agent liest sie über das Werkzeug `read_input` – im Chat genauso wie beim Angebot.
 3. **Fragen im Chat.** Im Reiter „Fragen“ beantwortet der Agent Fragen zu Kunden, Leistungen, Ownern und Preismodellen. Jede Quelle lässt sich direkt öffnen, Rückfragen kennen das Gespräch.
 4. **Der Agent kombiniert die Bundles.** Unser Skill `bundles-kombinieren` sucht in allen verbundenen Bundles, verknüpft Kundenwissen mit dem Portfolio und belegt jede Aussage mit ihrer Quelle.
 5. **Ergebnis: das Angebot.** A Kundenpräsentation (HTML), B interne Bid Note, C Quellenkarte, D Denkschritte – abgelegt in `solution/ausgaben/` und im Studio der Oberfläche lesbar.
@@ -20,7 +20,7 @@ Oberfläche (Streamlit) ──schreibt──▶ Sitzung: Rolle + verbundene Bund
 OpenCode + Skill ──MCP──▶ Werkzeuge ──▶ Zugriffsprüfung (policy.yaml) ──▶ Bundles (registry.yaml)
 ```
 
-**Warum der Schutz hält:** Die Prüfung sitzt in den Werkzeugen, nicht im Prompt. Der Agent kann seine Rolle nicht ändern und die Dateien nicht direkt lesen. Rollen und Regeln sind Daten in `policy.yaml`, neue Bundles ein Eintrag in `registry.yaml` – ohne Codeänderung. Wer bearbeiten darf, steht ebenfalls in `policy.yaml` (`edit:`, Standard: jedes Team nur sein eigenes Bundle); jede Änderung steht mit Persona im Protokoll. Das Wissensnetz gibt es nur in der Oberfläche, nicht als Werkzeug für den Agenten.
+**Warum der Schutz hält:** Die Prüfung sitzt in den Werkzeugen, nicht im Prompt. Der Agent kann seine Rolle nicht ändern und hat keinen Dateizugriff: OpenCode verbietet Lesen außer der Skill-Vorlage und jedes Schreiben (`opencode.json`). Die Ausschreibung liest er über `read_input`, Ergebnisse speichert er über `save_result` – den Ordner bestimmt die Plattform aus der Persona, nie der Agent. So sieht ein Konkurrenz-Team weder fremde Angebote noch Chats (34 Proben + echter Lauf mit Prompt Injection, `evidence/T4`). Rollen und Regeln sind Daten in `policy.yaml`, neue Bundles ein Eintrag in `registry.yaml` – ohne Codeänderung. Wer bearbeiten darf, steht ebenfalls in `policy.yaml` (`edit:`, Standard: jedes Team nur sein eigenes Bundle); jede Änderung steht mit Persona im Protokoll. Das Wissensnetz gibt es nur in der Oberfläche, nicht als Werkzeug für den Agenten.
 
 ## Starten
 ```bash

@@ -440,5 +440,9 @@ if __name__ == "__main__":
     for name, fn in (("T1", t1), ("T2", t2), ("T4", t4)):
         d = HERE / name
         d.mkdir(exist_ok=True)
-        (d / "README.md").write_text(fn(), encoding="utf-8")
+        text = fn()
+        extra = d / "proben-agent.md"   # Abschnitt aus evidence/probe_dateien.py (Dateisystem-Proben) erhalten
+        if name == "T4" and extra.exists():
+            text = text.rstrip() + "\n\n" + extra.read_text(encoding="utf-8")
+        (d / "README.md").write_text(text, encoding="utf-8")
         print(f"geschrieben: {d / 'README.md'}")

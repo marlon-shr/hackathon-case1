@@ -62,6 +62,8 @@ def model(explicit: str | None = None) -> str | None:
 def run_env() -> dict:
     """Umgebung für OpenCode: OPENROUTER_API_KEY aus .env mitgeben (OpenCode liest .env nicht selbst)."""
     env = dict(os.environ)
+    # Unsere CLAUDE.md und .claude/skills sind Entwicklungsregeln, keine Anweisungen für den 3C-Agenten
+    env["OPENCODE_DISABLE_CLAUDE_CODE"] = "1"
     key = _env_value("OPENROUTER_API_KEY")
     if key:
         env["OPENROUTER_API_KEY"] = key

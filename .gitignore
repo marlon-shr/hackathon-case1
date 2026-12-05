@@ -41,3 +41,6 @@ solution/eingaben/
 # Verlauf von Agent-Läufen aus der Oberfläche
 solution/ausgaben/*/lauf.log
 solution/ausgaben/*/chat/
+
+# Sicherungen alter Läufe (run_t5.py)
+solution/ausgaben/*-alt-*/
