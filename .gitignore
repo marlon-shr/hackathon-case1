@@ -30,3 +30,7 @@ pitch/*.mp4
 
 # Plattform-Zustand (Session, Access-Log) – Log-Export kommt nach solution/evidence/
 solution/.state/
+
+# Laufzeit-Dateien der Plattform (pro Rechner verschieden)
+solution/session.json
+solution/logs/
