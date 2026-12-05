@@ -291,15 +291,11 @@ def build():
 
     # 5 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
-    # Kernsatz als breiter Block, mittig auf der Folie
-    bw = 3 * Inches(3.6) + 2 * Inches(0.36)
-    bh, bpad = Inches(1.5), Inches(0.45)
-    bx, by = int((W - bw) / 2), int((H - bh) / 2)
-    card(s, bx, by, bw, bh, radius=0.08)
-    text(s, bx + bpad, by, bw - 2 * bpad, bh,
-         [(f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot – mit OpenBrain: ", TEXT),
-          ("schnell, sicher und nachvollziehbar belegt.", ACCENT)],
-         size=28, bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=-40, line=1.12)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0),
+         f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot.",
+         size=40, bold=True, spacing=-80)
+    bullets(s, MARGIN, Inches(2.75), content_w,
+            ["Schnell", "Sicher", "Nachvollziehbar belegt"], size=32, color=ACCENT)
     notes(s, "Marlon",
           f"Und das haben wir gemessen, nicht geschätzt: Von der Ausschreibung zum fertigen Angebot in unter {ev['minuten']} "
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
