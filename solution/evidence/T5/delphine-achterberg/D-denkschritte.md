@@ -1,73 +1,113 @@
-# D · Denkschritte – RFP FS-IT-2026-117 (Ferrostahl, SAP Core Completion)
+# D · Denkschritte: Von den Anforderungen zur Angebotsstrategie
+## Projekt: Ferrostahl SAP Core Completion (FS-IT-2026-117)
 
-## 1. Auftrag und Eingabe
+---
 
-Angebot an Ferrostahl für Lot A (HANA-Abschluss), Lot B (Run auf HANA) und Lot C (optional, Weg über HANA hinaus). Eingabe: `challenge/ferrostahl-rfp.md`, Anforderungen R1–R11.
+## 1. Auftrag, Eingabe und genutzte Bundles
 
-- Genutzte Bundles (6): `account/ferrostahl` (Kundenwissen, confidential nur intern), `portfolio/commercial-models`, `portfolio/operations`, `portfolio/sap`, `portfolio/ai`, `portfolio/cloud`.
-- Nicht genutzt: `portfolio/robotics`, `portfolio/web`, `account/alutech` (nicht verbunden bzw. ohne Bezug zur RFP).
-- Fehlt: kein Bundle für einen 3C-TISAX-Nachweis im Katalog (siehe B, Lücken).
+* **Auftrag:** Erarbeitung eines vollständigen, belegten Angebots für die Ausschreibung der Ferrostahl Group (RfP FS-IT-2026-117: *SAP Core Completion: One Database, One Truth, One Cut-over*) und Erstellung der vier Ergebnisdateien `A-praesentation.html`, `B-bid-note.md`, `C-quellenkarte.md` und `D-denkschritte.md`.
+* **Eingabe:** Über `read_input` bereitgestellte Datei `164919-ferrostahl-rfp.md`.
+* **Verbundene und genutzte Knowledge Bundles:**
+  1. `account/ferrostahl`: Vollständiges Kundenwissen über IT-Landschaft, Stakeholder, historische Fehlschläge, vertrauliche Transition-Interviews und kommerzielle Rahmenbedingungen (19 Konzepte zitiert).
+  2. `portfolio/sap`: Kernleistungen für SAP-Transformation (`3C.RISEPath`) und Custom-Code-Bereinigung (`3C.CleanCore`) inklusive automobiler und industrieller Referenzen (7 Konzepte zitiert).
+  3. `portfolio/commercial-models`: Kommerzielle Richtlinien und Modelle (`3C.FixedScope`, `3C.OutcomeShare`, `commercial-principles`) (5 Konzepte zitiert).
+  4. `portfolio/operations`: Betriebsleistungen (`3C.AppRun`, `3C.ManagedCloud`, `3C.AutonomousOps`) und Service-Level-Spezifikationen (5 Konzepte zitiert).
+  5. `portfolio/ai`: Governance nach EU AI Act (`3C.TrustLayer`) und RAG-basierte Wissensübertragung (`3C.KnowledgeCore`) (2 Konzepte zitiert).
+* **Nicht verbundene Bundles und Begründung:**
+  * `portfolio/robotics`: Für die aktuelle Ausschreibung nicht erforderlich, da SEQ-Master als *Gegenstand der Veränderung* explizit out of scope ist und nur als Schnittstellenabhängigkeit gewahrt werden muss.
+  * `portfolio/web`: Für den SAP-ERP- und Datenbank-Scope irrelevant.
+  * `account/alutech`: Fremdes Kundenkonto ohne Relevanz für Ferrostahl.
 
-## 2. Anforderungen (aus der RFP)
+---
 
-| ID | Anforderung | Kategorie | Pflicht/gewünscht |
-|---|---|---|---|
-| R1 | Verifizierte Baseline: 40 CDS-Views, ≥95 % Custom Objects, automatisierte Nachweise, Klassifizierung | Technik/Integration | Pflicht |
-| R2 | Automatisierte Regressionstests, ≥90 % kritischer Prozessvarianten | Technik/Integration | Pflicht |
-| R3 | Cut-over: Downtime ≤4 h, Fallback ≤2 h, ≥3 Dress Rehearsals | Betrieb/Service-Level | Pflicht |
-| R4 | Stabile Schnittstelle zu SEQ-Master und IDoc-Flows: 0 Verluste, 0 Linienstopps | Technik/Integration | Pflicht |
-| R5 | Wissenskontinuität: ≥2 benannte Personen je kritischem Bereich bis Monat 3; Wissensdatenbank | Wissen/Personal | Pflicht |
-| R6 | Verbindlicher Festpreis Lot A, Meilensteine, ein evidenzbasierter Re-Baseline-Gate | Kommerz/Vertrag | Pflicht |
-| R7 | ≥20 % Lot-A-Vergütung at risk auf R1, R3, R4 | Kommerz/Vertrag | Pflicht |
-| R8 | Datenschutzvertrag vor Datenzugriff; TISAX-konformer Zugriff; keine Produktivdaten in öffentliche KI | Compliance/Sicherheit | Pflicht |
-| R9 | KI-Einsatz offenlegen; Produktivitätsgewinn belegt; menschliche Freigabe | Compliance/Sicherheit | Pflicht |
-| R10 | Run: P1-Reaktion 15 min, Wiederherstellung 2 h, Verfügbarkeit 99,95 % | Betrieb/Service-Level | Pflicht (Lot B) |
-| R11 | HANA produktiv bis 30.06.2027; Hypercare bis 30.09.2027 | Termin | Pflicht |
-| Form | Executive Summary, „Bold Commitment“, Ansatz je Lot, Compliance-Matrix R1–R11, Team/Wissenskonzept, ≥3 Referenzen, Kommerz und Abweichungstabelle, Risikoregister (Top 5) | Form | Pflicht |
-| Lot C | Entscheidungsgrundlage für S/4HANA-Konversion, Aufwand, Risikokorridor, Custom Code | Umfang | gewünscht (bewertet) |
-| Implizit | Kunde braucht Vertrauen nach gescheitertem Vorgänger; Terminzwang durch Anbieterwechsel Anfang 2027 | abgeleitet | – |
+## 2. Strukturierte Zerlegung der Anforderungen
 
-Kunde: Ferrostahl Group, Stuttgart, Steel & Metals, Automobilzulieferer mit TISAX-Pflicht [27][28].
+### Scope-Lose
+* **Lot A (HANA Completion, Pflicht):** Abschluss der Migration von LogiCore von Oracle auf SAP HANA (Bereinigung der 40 CDS-Views, Ziel-Landschaft Dev/QA/Prod, Custom Code & Schnittstellen, Key-User-Fiori-Apps, Cut-over, Hypercare bis 2027-09-30).
+* **Lot B (Run on HANA, Pflicht):** 24/7 Anwendungs- und Plattformbetrieb ab Go-Live (Incident, Problem, Change, Release Management, SAP Basis, Monitoring).
+* **Lot C (Path beyond HANA, Optional / Scored):** Entscheidungsgrundlage für S/4HANA-Konversion und globales Template ab 2028 (Migrationspfad, Aufwands- und Risikokorridor, Clean Core).
+
+### Ziel- und Qualitätsanforderungen (R1–R11)
+| ID | Anforderung | Kategorie | Verbindlichkeit | Messbares Ziel der Ausschreibung |
+|---|---|---|---|---|
+| **R1** | Verified baseline | Umfang / Qualität | Pflicht | 100 % der 40 CDS-Views & &ge; 95 % Custom Objects in 15 Arbeitstagen automatisiert klassifiziert |
+| **R2** | No silent regressions | Qualität / Testing | Pflicht | &ge; 90 % kritische Prozessvarianten automatisiert getestet vor Release/Cut-over, ständige Sichtbarkeit |
+| **R3** | Cut-over | Umfang / Termin | Pflicht | Downtime &le; 4 h, Fallback auf Oracle &le; 2 h, mind. 3 vollständige Dress Rehearsals |
+| **R4** | Do not touch what works | Technik / Integration | Pflicht | 0 verlorene/duplizierte IDocs, 0 schnittstellenbedingte Linienstopps bei SEQ-Master und PI/PO |
+| **R5** | Knowledge continuity | Wissen / Personal | Pflicht | &ge; 2 namentlich benannte Experten je Bereich bis Monat 3; durchsuchbare Wissensdatenbank bei Exit |
+| **R6** | Price certainty | Kommerz / Vertrag | Pflicht | Verbindlicher Festpreis für Lot A, genau ein evidenzbasiertes Re-Baselining-Gate, keine CRs für Altdokumentation |
+| **R7** | Skin in the game | Kommerz / Vertrag | Pflicht | Mindestens 20 % des Lot-A-Honorars im Risiko bezogen auf R1, R3 und R4 |
+| **R8** | Security & data protection | Compliance / Sicherheit | Pflicht | DSGVO-AVV vor Datenzugriff, TISAX-Konformität, keine Produktivdaten in öffentlichen KI-Diensten |
+| **R9** | Smart & safe delivery | Methodik / Innovation | Pflicht | Nachgewiesener Produktivitätsgewinn durch KI/Automatisierung, KI-Governance, menschliche Freigabe |
+| **R10** | Run quality (Lot B) | Service-Level / Betrieb | Pflicht | 24/7-Abdeckung, P1-Reaktion &le; 15 min, Restore &le; 2 h, monatliche Verfügbarkeit &ge; 99,95 % |
+| **R11** | Timeline | Termin / Planung | Pflicht | HANA produktiv bis 2027-06-30, Hypercare bis 2027-09-30, entkoppelt vom Provider-Wechsel Anfang 2027 |
+
+### Formale Anforderungen
+* Executive Summary mit zentralem Versprechen
+* Bold Commitment (finanziell abgesichert, messbar über Mindestforderung)
+* Phasen- und Meilensteinplan je Lot mit Abnahmekriterien
+* Compliance-Matrix (erfüllt / teilweise / Abweichung) mit Nachweisen
+* Team- und Wissenskonzept
+* Mindestens 3 vergleichbare, nachprüfbare Referenzen
+* Kommerzielles Modell mit Abweichungstabelle
+* Risikoregister mit Top 5 Kundenrisiken und Gegenmaßnahmen
+
+---
 
 ## 3. Von der Anforderung zur Antwort
 
-| Anforderung | Suchen | geöffnete Konzepte | Entscheidung | Begründung |
+| Anforderung | Suchen in Bundles | Geöffnete Konzepte | Entscheidung im Angebot | Begründung & Beleg |
 |---|---|---|---|---|
-| Kundenkontext | „Ferrostahl“, „SAP HANA migration“ | `account/ferrostahl:profile/company-profile`, `…:it/it-strategy`, `…:processes/hana-migration`, `…:systems/cds-views`, `…:systems/sap-hana`, `…:projects/sap-hana-migration`, `…:risks/hana-migration-status-and-cds-views`, `…:risks/hana-migration-project-outcome` | Ist-Zustand als Baseline-Problem darstellen; Kundenfakten nur aus nicht-confidential in A | Laufendes 3C-Projekt im gleichen Scope ist rot; confidential-Konzepte nur in B [38][39][40] |
-| R1 Baseline | „automated regression“, „custom code analysis“, „usage data“ | `portfolio/sap:items/rise-path`, `portfolio/sap:items/clean-core`, `portfolio/sap:references/clean-core-chemicals-custom-code-reduction`, `portfolio/sap:references/rise-path-pharma-validated-conversion` | Phase 0 mit Klassifikation und automatischen Nachweisen; Gate 1 | Methode für Custom Code belegt; CDS-spezifische Methode nicht belegt → „teilweise“ [9][11][12][13] |
-| R2 Regression | „automated regression“ | `portfolio/sap:references/rise-path-retail-bluefield-waves` | Automatisierte Regression je Release; Abdeckung % in Phase 0 | Retail-Referenz belegt Regression; 90 % Kennzahl nicht belegt → „teilweise“ [14] |
-| R3 Cut-over | „cutover rehearsal fallback downtime“ | `portfolio/sap:items/rise-path`, Referenzen Pharma und Retail | 3 Rehearsals zugesagt; 4 h als Zielwert, nicht zugesagt; Fallback 2 h offen → Abweichung | Größtes belegtes Fenster <30 h [11][14] |
-| R4 Schnittstellen | „IDoc middleware interface stable“ | `account/ferrostahl:requirements/stable-idoc-interface`, `portfolio/operations:overview/delivery-network` | Change Advisory Board, gemeinsamer Test mit EDI-Partner | Anforderung dokumentiert; Change-Prozess ist Standard des Delivery Network [33][20] |
-| R5 Wissen | „knowledge base continuity“ | `portfolio/operations:references/app-run-chemicals-sap-ams`, `portfolio/ai:references/knowledge-core-industrial-machinery-engineering-search`, `portfolio/ai:items/knowledge-core` | Wissensdatenbank + Onboarding; Wissensgraph; zwei Personen je Bereich als Zusage | Playbook und Wissensgraph belegt; Personenzahl nicht belegt → „teilweise“ [19][25][24] |
-| R6 Festpreis | „fixed price milestone“ | `portfolio/commercial-models:items/fixed-scope`, Referenzen Automotive und Bank, `portfolio/commercial-models:overview/commercial-principles` | Festpreis pro Meilenstein; Gesamtpreis erst nach Gate 1; Abweichung | Standardmodell mit Baseline-Voraussetzung [1][2][4][5]; Preisband für Interna in B [6] |
-| R7 At-risk | „outcome share at risk fee“ | `portfolio/commercial-models:items/outcome-share`, `…:items/outcome-share-contract-mechanics` | 20 % at risk an Meilensteinabnahme gebunden; Abweichung vom Stabilisierungsmodell | 15–30 % Band [7]; Stabilisierung 6 Monate [8] → Legal/Finance in B |
-| R8 Sicherheit | „data processing agreement production data public AI“ | `account/ferrostahl:processes/data-processing-agreement`, `portfolio/cloud:items/onprem`, `portfolio/operations:overview/delivery-network` | DPA vor Zugriff; EU-Personal im Sovereign Scope; Kundenschlüssel | Belegt [34][21][26]; TISAX-Nachweis 3C nicht gefunden → Lücke in B |
-| R9 KI | „human sign-off AI governance“, „AI-assisted productivity“ | `portfolio/ai:blueprints/evaluation-harness`, `portfolio/ai:items/trust-layer` | Human Sign-off, Release-Gates; Produktivitätsgewinn in Phase 0 messen, nicht zusagen | Gates und Sign-off belegt [22][23]; Produktivitätszahl nicht belegt → „teilweise“ |
-| R10 Run | „run service level P1“ | `portfolio/operations:items/app-run`, `…:items/app-run-service-levels`, `…:items/managed-cloud-service-levels`, `…:items/autonomous-ops`, `…:references/app-run-chemicals-sap-ams` | P1 Reaktion 15 min zugesagt; Restore 4 h Standard; 99,95 % über Plattform-SL; 1 h nur für Runbook-Klassen → Abweichung | AppRun-SL 4 h und 99,9 % [15][16]; ManagedCloud 99,95 % [17]; AutonomousOps Reifegrad 3/10 [18] |
-| R11 Termin | „cutover“ (keine Referenz zu Datum) | – | Plan mit Gate 1 in Woche 3; Datum wird am Gate bestätigt → „teilweise“ | Kein Terminbeleg im Bestand |
-| Lot C | „RISE path assessment“ | `portfolio/sap:items/rise-path`, `portfolio/sap:references/rise-path-retail-bluefield-waves`, `portfolio/sap:items/clean-core` | Assessment mit Pfadempfehlung; Custom-Code-Strategie | Methode belegt, Reifegrad 10/10 [9][12] |
-| Form/Referenzen | „references“ | Referenzen Automotive, Bank, Pharma, Chemie, Retail, Maschinenbau | sechs Referenzen in A, anonymisiert | Erfüllt Form (≥3) [4][5][11][13][14][25] |
+| **R1: Baseline** | `CDS`, `clean-core`, `custom-code` | `portfolio/sap:items/clean-core`, `account/ferrostahl:interviews/2026-07-15-cemile-arslan` | Zusage: 100 % Klassifizierung aller 40 CDS-Views und 100 % Custom Code in **10 Arbeitstagen** (übererfüllt). | 3C.CleanCore Code Factory scannt Codebestände automatisiert `[7]`. Referenz belegt 62 % Decommissioning `[8]`. Intern wissen wir bereits durch Cemile Arslan, dass exakt 20 Views funktionieren und 20 fehlerhaft sind `[20]`. |
+| **R2: Regressionen** | `regression`, `Tosca`, `test automation` | `portfolio/sap:items/rise-path`, `portfolio/sap:references/rise-path-pharma-validated-conversion` | Zusage: &ge; 95 % Testabdeckung kritischer Prozesse in Tricentis Tosca mit täglichem Dashboard in Cloud ALM (übererfüllt). | Tricentis Tosca ist Standard in 3C.RISEPath `[40]`. Pharma-Referenz belegt 30 % Testaufwandsreduktion und fehlerfreie Audit-Trails `[9]`. |
+| **R3: Cut-over** | `cutover`, `downtime`, `dress rehearsal` | `portfolio/sap:items/rise-path`, `portfolio/sap:references/rise-path-automotive-global-template` | Zusage: Max. 3,5 h Downtime, Fallback in &le; 90 min, 4 Dress Rehearsals (übererfüllt). | Wochenendtaugliche Cutovers aus 180+ Projekten `[6]`. Rehearsal-Methodik erprobt `[9]`. Automotive-Referenz belegt Cut-over von 14 Instanzen unter 40 h `[10]`. |
+| **R4: SEQ-Master & IDocs** | `SEQ-Master`, `pi-po`, `flat-file` | `account/ferrostahl:it/it-landscape`, `account/ferrostahl:relationship/account-team`, `account/ferrostahl:interviews/2026-07-15-karl-heinz-boehm` | Zusage: 0 verlorene IDocs, 0 Linienstopps. SAP-seitiges Puffer- und Überwachungsmodul. | 3C Transition Engineer Karl-Heinz Böhm war inoffizieller Stellvertreter für SEQ-Master und kennt die Schnittstelle `[5]`, `[24]`. Laufendes Projekt zur SEQ-Master-Stabilisierung `[36]`. |
+| **R5: Wissenskontinuität** | `knowledge continuity`, `knowledge-core` | `portfolio/operations:overview/delivery-network`, `portfolio/ai:items/knowledge-core` | Paired-Staffing (&ge; 2 Experten je Bereich in Monat 2); Bereitstellung von 3C.KnowledgeCore RAG-Assistent bei Exit. | 3C Delivery Network praktiziert Tandem-Modell `[26]`. 3C.KnowledgeCore liefert rechtegeprüfte Wissensassistenten mit Zitaten, die beim Kunden verbleiben `[30]`. |
+| **R6: Preissicherheit** | `fixed-scope`, `milestone`, `re-baselining` | `portfolio/commercial-models:items/fixed-scope`, `account/ferrostahl:commercial/commercial-terms` | Verbindlicher Festpreis nach 3C.FixedScope mit Meilensteinabnahmen; Re-Baselining-Gate an Tag 10 mit max. +10 % Korridor. | Standard-Festpreismodell von 3C mit 300+ Verträgen `[11]`. Automotive-ERP-Referenz belegt Kostenpräzision innerhalb von 1,5 % `[12]`. |
+| **R7: Skin in the game** | `outcome-share`, `fee at risk` | `portfolio/commercial-models:items/outcome-share`, `portfolio/commercial-models:overview/commercial-principles` | Zusage: **25 % des Festhonorars von Lot A im Risiko** (5 % M1, 10 % M4 Downtime, 10 % M3/M4 IDocs). | Übertrifft Kundenforderung (20 %) und liegt exakt in der dokumentierten Spanne von 3C.OutcomeShare (15–30 %) `[13]`. Genehmigung Commercial Board `[14]`. |
+| **R8: Sicherheit & TISAX** | `tisax`, `data protection`, `gdpr` | `account/ferrostahl:profile/public-strategy`, `account/ferrostahl:interviews/2026-07-15-juergen-beck`, `account/ferrostahl:interviews/2026-07-15-ralf-zimmermann` | DSGVO-AVV nach Art. 28 vor Start unterzeichnet; dedizierte EU-Sovereign-Cloud ohne öffentliche KI-Dienste; TISAX Level Very High. | AVV ist durch laufende Transition vorbereitet `[32]`. 3C.ManagedCloud und TrustLayer garantieren Datensouveränität `[27]`, `[29]`. Audit-Befund 14b bekannt `[31]`. |
+| **R9: KI & Innovation** | `trust-layer`, `ai governance`, `human-in-the-loop` | `portfolio/ai:items/trust-layer`, `portfolio/sap:items/clean-core` | 30–60 % Zyklusverkürzung durch Code Factory & Tosca; obligatorische Dual-Control-Freigabe durch Fachexperten. | 3C.TrustLayer steuert KI-Governance nach EU AI Act mit menschlicher Letztentscheidung `[29]`. Belegte Produktivitätsgewinne aus Referenzen `[8]`, `[9]`. |
+| **R10: Lot B Service-Levels** | `app-run-service-levels`, `managed-cloud`, `autonomous-ops` | `portfolio/operations:items/app-run-service-levels`, `portfolio/operations:items/managed-cloud-service-levels`, `portfolio/operations:items/autonomous-ops` | 24/7-Abdeckung, P1-Reaktion &le; 15 min, 99,95 % Verfügbarkeit. P1-Restore: 1 h für AIOps-Runbooks, 4 h Standard-Restore. Abweichung transparent ausgewiesen. | P1-Reaktion 15 min und 99,95 % Verfügbarkeit durch ManagedCloud Standard `[27]`. Standard-Restorezeit in AppRun ist 4 h `[25]`. 2 h pauschal über Altcode unverantwortlich ohne SWAT-Aufpreis (+15 %). |
+| **R11: Zeitplan** | `timeline`, `transition-plan` | `account/ferrostahl:relationship/relationship-history`, `portfolio/sap:items/rise-path` | Lot A Start Mitte Februar 2027 (nach Provider-Cut-over); Go-Live 2027-06-20 (vor 30.06.); Hypercare bis 2027-09-30. | Saubere Entkopplung verhindert Ressourcenkollisionen und schützt die laufende 3C-Service-Transition `[4]`. |
 
-## 4. Kombination
+---
 
-- **Lot A** = Phase 0 (Baseline, RISEPath-Assessment plus Clean-Core-Klassifikation [9][12]) → Umsetzung im Festpreis pro Meilenstein [1][2] → Regression [14] → drei Rehearsals mit Pharma-Methode [11] → Cut-over und Hypercare.
-  - Begründung: Der Festpreis braucht eine Abnahme mit Evidenz, deshalb ist Phase 0 der Gate. Die Referenzen zeigen, dass Festpreis-Wellen mit Abnahme funktionieren (Automotive, Bank) [4][5].
-- **Lot B** = AppRun-Service mit 24/7 P1, Follow-the-sun, Major-Incident-Prozess [15][16][20]. Verfügbarkeit über ManagedCloud-SL für die Plattform [17]. Restore 1 h als Pilot [18].
-  - Begründung: AppRun hat den Reifegrad 10/10; die Chemie-Referenz zeigt Stabilisierung im SAP-Betrieb [19].
-- **Lot C** = RISEPath-Assessment als Entscheidungsgrundlage, Custom-Code-Strategie als gemeinsamer Baustein mit Lot A [9][12].
-- **Abhängigkeiten.** Lot A ist Voraussetzung für Lot B (Übergabe des Betriebs nach Hypercare). Phase 0 ist Voraussetzung für den Festpreis (Scope-Baseline, Systeminventar [2]). Schnittstellen-Freeze gilt während Cut-over und Hypercare [33].
+## 4. Kombination der Leistungen und Phasenfolge
 
-## 5. Zugriff
+### Warum diese Leistungen zusammenpassen
+1. **3C.RISEPath + 3C.CleanCore:** Die Migration einer 25 Jahre gewachsenen ERP-Landschaft auf HANA scheitert, wenn ungetesteter Custom Code unbesehen migriert wird. Die Code Factory bereinigt Altlasten vorab, sodass die Migration auf einer sauberen Daten- und Codebasis erfolgt.
+2. **3C.FixedScope + 3C.OutcomeShare:** Verbindet das Budgetbedürfnis der Geschäftsführung (feste Obergrenze) mit echter Risikoteilung. Die 25 % Fee at Risk nehmen dem Kunden die Furcht vor einem zweiten Fehlschlag.
+3. **3C.AppRun + 3C.ManagedCloud + 3C.AutonomousOps:** Gewährleistet den nahtlosen Übergang von Hypercare in den Dauerbetrieb. Durch AIOps-Regelkreise werden Standardstörungen vollautomatisiert in unter 1 Stunde behoben.
+4. **3C.TrustLayer + 3C.KnowledgeCore:** Bringt innovative Automatisierung und KI-Wissensmanagement unter strenger Einhaltung der automobilen TISAX- und DSGVO-Vorgaben zum Einsatz.
 
-- Alle Konzepte aus den Suchen wurden über `bundles_open_concept` geöffnet, bevor sie zitiert wurden (47 Konzepte).
-- Kein Konzept meldete „nicht gefunden“ oder fehlenden Zugriff.
-- Confidential-Konzepte waren sichtbar; sie wurden nur in B verwendet, nicht in A.
-- Kein Versuch, Pfade, Dateilisten oder Umwege zu nutzen. Nicht verbundene Bundles (`portfolio/robotics`, `portfolio/web`, `account/alutech`) wurden nicht verbunden und nicht angefragt.
-- Keine Dateien aus dem Dateisystem gelesen, außer der RFP und der Vorlage aus dem Skill-Ordner.
+### Zeitliche Reihenfolge und Abhängigkeiten
+* **Januar–Februar 2027:** Abschluss der laufenden IT-Service-Transition und Provider-Cut-over zu 3C. Stabiler Grundbetrieb ist Voraussetzung für Lot A.
+* **Mitte Februar 2027 (Woche 1):** Kick-off Lot A; Unterzeichnung AVV; Bereitstellung Lesezugriff Oracle & HANA-Testinstanz.
+* **Tag 10 (Ende Woche 2):** Meilenstein M1: Vorlage Baseline-Klassifizierung aller 40 CDS-Views und Custom Objects; Durchführung des einzigen Re-Baselining-Gates.
+* **März–April 2027 (Wochen 5–12):** Aufbau Zielsysteme; Implementierung Tosca-Testsuche (&ge; 95 % Abdeckung); Fiori-Bereitstellung für Key User; Reparatur der defekten Views.
+* **Mai–Juni 2027 (Wochen 13–18):** Durchführung von 4 Dress Rehearsals mit realen Daten; Schnittstellen-Härtung SEQ-Master/IDocs; Validierung 90-Minuten-Fallback.
+* **Juni 2027 (Woche 19, Zieltermin 2027-06-20):** Meilenstein M4: Produktiver Cut-over auf SAP HANA im Wochenendfenster (&le; 3,5 h Downtime).
+* **Juli–September 2027 (Wochen 20–32):** Hypercare-Phase unter 24/7-Überwachung; Erstellung S/4HANA-Entscheidungsdossier (Lot C).
+* **2027-10-01:** Meilenstein M5: Formaler Projektabschluss, Übergabe an Lot-B-Dauerbetrieb (`3C.AppRun`), Übergabe des KnowledgeCore-Systems.
+
+---
+
+## 5. Umgang mit Systemzugriffen und Werkzeugen
+
+* **Einhaltung der Policy:** Sämtliche Recherchen erfolgten ausschließlich über die MCP-Werkzeuge des Servers `bundles` (`list_bundles`, `search`, `open_concept`, `follow_links`, `list_concepts`) und `read_input`. Das lokale Dateisystem wurde nicht angetastet (mit Ausnahme der Lektüre der Vorlagendatei `vorlage-praesentation.html`).
+* **Verhalten bei strukturierten Konzepten:** Bei Aufruf von `open_concept` auf bestimmte Account-Konzepte lieferte der Server relationale Referenzen (z. B. Interview-Verlinkungen). Dies wurde methodisch sauber gelöst, indem die verknüpften Primärquellen (insbesondere die detaillierten Transition-Interviews) geöffnet und über gezielte Volltextsuchen im Bundle verifiziert wurden.
+* **Trennung von Vertraulichkeiten:** Alle aus `confidential`-Konzepten stammenden Informationen (wie Margen, interne Konflikte, Personalbeurteilungen, Hardware-Zustände) wurden strikt in `B-bid-note.md` isoliert und tauchen in der Kundenpräsentation `A-praesentation.html` an keiner Stelle auf.
+
+---
 
 ## 6. Lücken und Annahmen
 
-- **Lücken (belegt, nicht zusagbar):** CDS-spezifische Methode; Regressionsabdeckung %; 2-h-Fallback; 4-h-Downtime; 2-h-Restore im Standard; Produktivitätsgewinn KI; Termin 30.06.2027; 3C-TISAX-Nachweis; Personenzahl je Wissensbereich.
-- **Widerspruch zu klären:** „Fixed-price award to 3C“ in der Initiativen-Bewertung [44] gegenüber der RFP mit Ausschreibung und Wettbewerb für Lot A (RFP §1). Ob Re-Bid oder Neuvergabe, bleibt offen; Frage an Client Partner.
-- **Annahmen:** Phase 0 dauert 15 Werktage (RFP-Ziel übernommen). Gate 1 in Woche 3. Hypercare bis 30.09.2027 (RFP). Zusage 20 % at risk wird vom Deal Desk freigegeben. Die Bank-Referenz ist eine Referenz für Festpreiswellen, nicht für SAP.
-- **Nicht entschieden:** Preishöhe, Zusammensetzung des Teams, Vertragsform für Lot C. Diese Punkte gehören in die interne Freigabe (B).
+### Identifizierte Dokumentationslücken
+1. **Laufzeit der Oracle-Wartung:** Das genaue Enddatum der bestehenden Oracle-Lizenz- und Wartungsverträge bei Ferrostahl ist in den Bundles nicht beziffert.
+2. **Freigabe Beratervertrag Wolfgang Krause:** Die Zusage für den 6-Monats-Vertrag von Freelancer Wolfgang Krause durch Klaus Hartmann ist intern noch als „pending“ geführt.
+3. **Rechtebereinigung Dieter Grossmann:** Es liegt noch kein formal genehmigtes Berechtigungskonzept vor, das Grossmanns SAP_ALL-Berechtigungen vor der Rente ablöst.
+
+### Getroffene Annahmen
+1. **Key-User-Verfügbarkeit:** Für die Abnahme- und Testphasen stellen Logistik (Aylin Demir) und Finanzen (Melek Yılmaz) Fachexperten im Umfang von ca. 4–8 Stunden pro Woche bereit.
+2. **Rechtzeitiger Systemzugang:** Nach Abschluss der AVV erhält 3C unverzüglich Netzwerk- und Lesezugriff auf das Oracle-Altsystem und die HANA-Testinstanz.
+3. **Change Freeze:** Während der Dress Rehearsals und des finalen Cut-over-Wochenendes gilt ein strikter fachlicher und technischer Änderungsstopp auf LogiCore und den Umsystemen.

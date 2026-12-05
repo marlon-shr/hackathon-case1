@@ -59,7 +59,7 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben.
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
-- **Modelle in der Lösung:** Anthropic Claude Haiku 5.5 über OpenRouter (`anthropic/claude-haiku-5.5`), aufgerufen von OpenCode, für Chat, Angebot (T5) und Skill-Fragen (T3). Modell kommt aus `LLM_MODEL` in `.env`
+- **Modelle in der Lösung:** Google Gemini 3.8 Flash über OpenRouter (`google/gemini-3.8-flash`), aufgerufen von OpenCode, für Chat, Angebot (T5) und Skill-Fragen (T3) – damit sind die aktuellen Nachweise erzeugt. Frühere Läufe: Anthropic Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`). Modell kommt aus `LLM_MODEL` in `.env`.
 - **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit (inkl. Custom Components v2 für das Wissensnetz), SQLite FTS5 (Python-Standardbibliothek)
 - **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt). Skill-Format und Rechte laut opencode.ai/docs
 - **Token-Messwerte:** aus OpenCodes lokaler Datenbank (`~/.local/share/opencode/opencode.db`, nur lesend); Kosten so, wie OpenRouter sie meldet. Umrechnung Zeichen → Tokens mit der Faustregel „4 Zeichen ≈ 1 Token“

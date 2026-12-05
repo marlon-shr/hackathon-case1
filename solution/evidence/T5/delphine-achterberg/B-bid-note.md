@@ -1,68 +1,123 @@
-NUR INTERN – nicht an den Kunden
+# NUR INTERN – nicht an den Kunden
+# B · Interne Bid Note: SAP Core Completion (Ferrostahl Group, RfP FS-IT-2026-117)
 
-# B · Interne Bid Note – RFP FS-IT-2026-117 (Ferrostahl, SAP Core Completion)
+**Datum:** 2026-12-05  
+**Verfasser:** 3C Account Team Ferrostahl / Bid Management  
+**Vertraulichkeitsstufe:** 3C Vertraulich / Nur für den internen Gebrauch  
 
-Stand: 5.12.2026 · Abgabe laut RFP: 18.12.2026, 12:00 CET · Fragefrist (4.12.) abgelaufen · Angebot in A, Belege in C.
+---
 
 ## 1. Empfehlung in drei Sätzen
 
-Bieten, aber nicht mit dem Modell, das im laufenden HANA-Projekt zu einer negativen Marge geführt hat: Lot A nur mit einem verifizierten Baseline-Gate (Phase 0, 15 Werktage) und einem Festpreis pro Meilenstein. Die Zusage für den Kunden sind 20 % der Lot-A-Vergütung at risk auf R1, R3 und R4 [1][3][7]. Die Freigabe für diese Konditionen (Deal Desk, Legal, Finance) ist vor Abgabe nötig, weil Festpreis-Gate und at-risk-Anteil vom Standard abweichen [6][8].
+1. Wir empfehlen ein entschiedenes Bieten auf die Lose A, B und C, da Ferrostahl ein strategischer Bestandskunde ist, bei dem 3C bereits die Service-Transition leitet und der aggressiv auftretende Zweitbieter Orvanta Transformation Partners verdrängt werden muss<sup class="src">[4]</sup><sup class="src">[17]</sup><sup class="src">[18]</sup>.
+2. Unsere Strategie setzt auf ein verbindliches Festpreismodell für Lot A mit 25 % Erfolgshonorar im Risiko (Skin in the Game), um Einkaufsleiter Klaus Hartmanns striktes Wirtschaftlichkeits- und Risikobedürfnis voll zu befriedigen<sup class="src">[11]</sup><sup class="src">[13]</sup><sup class="src">[19]</sup>.
+3. Operativ sichern wir die Lieferung ab, indem wir das bestehende Insider-Wissen von Karl-Heinz Böhm nutzen, die Schlüsselentwicklerin Cemile Arslan von ITSC Süd gezielt für 3C gewinnen, den Freelancer Wolfgang Krause vertraglich einbinden und SAP-Basis-Veteran Dieter Grossmann fachlich abholen<sup class="src">[5]</sup><sup class="src">[20]</sup><sup class="src">[21]</sup><sup class="src">[24]</sup><sup class="src">[37]</sup>.
 
-## 2. Was wir über den Kunden wissen
+---
 
-- **Laufendes Projekt ist identisch im Scope und rot.** 3C führt die HANA-Migration bereits als Festpreisprojekt: Status Rot, Marge −4 % (EUR −52k), effektiver Satz ca. EUR 722/Tag. Die Preisbasis ging von hoher Wiederverwendung bestehender Arbeit aus [38]. Die Ausschreibung betrifft also dieselbe Leistung. Die Angebotsannahmen dürfen die Fehlannahme nicht wiederholen.
-- **Technischer Ist-Zustand.** Von 40 CDS-Views sind ca. 20 funktionsfähig, ca. 20 nicht; keine Tests, keine Dokumentation; der Status ist nur bei einer Person bekannt [39]. Die RFP bestätigt das indirekt: „The documentation describes the intended state“ (RFP §1). Die Behauptung, die Dokumentation sei belastbar, ist also falsch.
-- **Vorgeschichte.** Das Vorgängerprojekt (ITSC Süd) gilt bei mehreren Interviewpartnern als gescheitert; die Arbeit wurde ohne ordentliche Übergabe abgebrochen [40]. Kein Plan B für den Wechsel zu 3C [46]. Das Vertrauen des Kunden in die Umsetzung ist entsprechend gering.
-- **Budget und Einkauf.** HANA-Budget EUR 2,4 Mio., nur als Festpreis genehmigt; Einkauf verlangt Kostengarantie. Transition EUR 4,2 Mio., kein Kostenüberlauf akzeptiert [44]. Geschäftsführung greift bei Scheitern persönlich ein [42].
-- **Kundenstrategie.** Konsolidierung auf einen Strategiepartner; optionale IT-Ausgaben eingefroren, bis der SAP-Übergang stabil ist; S/4-Template-Bewertung und SEQ-Master-Nachfolger ab 2028 [43]. Green Steel: ca. EUR 25 Mio. IT-Budget, 3C wird vor stabilem SAP-Übergang nicht eingeladen; Entscheidung 2027 [44]. Potenzial für später, nicht für dieses Angebot.
-- **Schlüsselpersonen-Risiko.** Wissen zu Schnittstellen, Basis und SEQ-Master liegt bei wenigen Personen [45][47][48]. SEQ-Master hat keinen offiziellen Support, Admin-Zugang bei einer Person [47].
-- **Schnittstellen.** Ein Änderungsrisiko für die IDoc-/PI-PO-Schnittstelle zum EDI-Partner ist dokumentiert; Maßnahmen: formaler Change-Prozess, gemeinsame Tests [49][33].
-- **TISAX.** Der Netzwerksegmentierungs-Befund muss bis zum Re-Audit geschlossen sein; verschobene Sicherheitsbefunde nach Übergabe sind ein dokumentiertes Risiko [50].
-- **Kommerzielle Position 3C.** Blended-Satz im Konto EUR 860/Tag, Zielmarge 20 %, Ist 14,3 % [41]. Festpreise sind auf ca. EUR 720/Tag kalkuliert, um das Preisniveau des Vorgängers zu treffen; Benchmark Vorgänger ca. EUR 780/Tag [41]. Bis zu 6 % weiterer Rabatt onshore, wenn der Run an 3C geht [41].
-- **Account-Team.** Client Partner Ingolf Sartorius, Account Executive Valeska Moorhouse, Bid Manager Delphine Achterberg, Solution Architect SAP/Integration Anouk Bellaviste [37]. Die Owner-Fragen zur Ausschreibung gehen an Ingolf Sartorius.
+## 2. Was wir über den Kunden wissen (über die Ausschreibung hinaus)
+
+### Reale Ursache des ersten Fehlschlags & Zustand der 40 CDS-Views
+* Ein externer Berater von ITSC Süd hinterließ 40 ungetestete und undokumentierte CDS-Views; Dieter Grossmann wies Cemile Arslan seinerzeit an, die Arbeit daran einzustellen<sup class="src">[20]</sup><sup class="src">[21]</sup>.
+* Von den 40 CDS-Views funktionieren ca. 20 und ca. 20 sind fehlerhaft, im Wesentlichen weil Tabellennamen auf SAP HANA von den Oracle-Altstrukturen abweichen; Cemile Arslan kennt den Status jedes einzelnen Views genau<sup class="src">[20]</sup><sup class="src">[21]</sup>.
+
+### Personelle Lage, Befindlichkeiten und Schlüsselpersonen
+* **Cemile Arslan (ITSC Süd):** Letzte verbliebene Entwicklerin eines ehemals fünfköpfigen HANA-Teams; drei Kollegen haben bereits frustriert gekündigt. Arslan wird im First-Level-Ticket-Support verschlissen, verfügt über exzellentes HANA-/CDS-Wissen und wartet aktiv auf ein Übernahmeangebot von 3C<sup class="src">[20]</sup><sup class="src">[37]</sup>.
+* **Dieter Grossmann (SAP Basis, ITSC Süd):** 22 Jahre Betriebserfahrung, geht in 2 Jahren in den Ruhestand. Er hält faktisch SAP_ALL-Rechte auf Produktion, umgeht formale Freigabeprozesse durch Direktkorrekturen und blockiert die Zusammenarbeit mit Transition Managerin Sevda Aksoy, da er sie als technisch inkompetent ansieht. Er öffnet sich nur bei tiefer fachlicher Kompetenz (z. B. rdisp-Parameter, Undo-Tablespace)<sup class="src">[21]</sup><sup class="src">[38]</sup>.
+* **Wolfgang Krause (Freelancer SEQ-Master):** Entwickelte den Bandsequenzer in Delphi mit Btrieve-DB auf einem unvirtualisierten Windows Server 2008 R2 (Hardware marode, USB-Seriell-Adapter mit Klebeband fixiert). Krause hält Informationen bewusst vage, um seine Unverzichtbarkeit für einen Folgevertrag zu sichern<sup class="src">[23]</sup><sup class="src">[24]</sup><sup class="src">[38]</sup>.
+* **Karl-Heinz Böhm (jetzt 3C Transition Engineer):** War früher bei ITSC Süd und fungierte jahrelang als inoffizieller Stellvertreter von Wolfgang Krause für SEQ-Master. Er kennt sämtliche Schwachstellen der Flat-File-Schnittstelle und des Delphi-Codes<sup class="src">[5]</sup><sup class="src">[24]</sup>.
+* **Lena Hofmann (Ferrostahl IT):** Wirtschaftsinformatikerin mit hoher Affinität zu Cloud und CI/CD, wird aktuell mit Ticketsortierung unterfordert. IT-Leiter Thomas Wagner empfiehlt sie ausdrücklich als interne Verbündete für 3C<sup class="src">[39]</sup>.
+* **Key User Aylin Demir (Logistik) & Melek Yılmaz (Finanzen):** Demir hält den Betrieb bei Sequenzfehlern über informelle Absprachen mit der Schichtleitung aufrecht<sup class="src">[34]</sup>. Yılmaz fordert strikte Revisionssicherheit (GoBD) für Kreditorenbuchhaltung, MIRO-Prüfung und den Zahllauf am 25. des Monats, da fehlerhafte SEQ-Master-Rückmeldungen Buchungsdifferenzen erzeugen<sup class="src">[35]</sup>.
+
+### Technische Infrastruktur & Sicherheitsbefunde
+* Die Oracle-Produktionsdatenbank ist 3,8 TB groß mit Replikation nach Chemnitz; der Undo-Tablespace wurde manuell auf 120 GB vergrößert, um ORA-01555-Fehler bei nächtlichen Batches abzufangen<sup class="src">[22]</sup>.
+* Information Security Officer Ralf Zimmermann mahnt den TISAX-Auditbefund 14b (fehlende Netztrennung Office/Produktion) an, der vor dem Re-Audit in 18 Monaten gelöst werden muss, da sonst der Verlust der TISAX-Stufe „Sehr hoch“ und OEM-Kündigungen drohen<sup class="src">[31]</sup>.
+* Datenschutzbeauftragter Jürgen Beck verlangt strikt den Abschluss einer AVV nach Art. 28 DSGVO, TOM-Prüfung und Löschkonzepte für personenbezogene Daten in SAP-Z-Tabellen vor dem ersten Datenzugriff<sup class="src">[32]</sup>.
+
+---
 
 ## 3. Kommerzielle Herleitung
 
-- **Methode Lot A (Festpreis pro Meilenstein).** Aufwand × Blended-Satz plus 8–15 % Risikopuffer [1]. Der Blended-Satz muss im Band 650–1.050 EUR/Tag liegen [6]. 720 EUR/Tag liegt im Band, hat aber im laufenden Projekt zu einer negativen Marge geführt [38][41]. Deshalb: keine Übernahme von 720 EUR/Tag für Lot A ohne verifizierte Baseline. Konkrete Summe erst nach Phase 0 (Aufwandsschätzung aus Baseline, nicht aus der bestehenden Dokumentation). Keine Zahl in A.
-- **Preisstruktur Phase 0.** Gesondert kalkulierbar, weil es die Baseline erzeugt. Kunde bekommt damit einen festen Preis für die Verifizierung, ohne den Gesamtfestpreis vor dem Gate zu binden. Begründung: R6 verlangt einen einzigen Re-Baseline-Gate [RFP §3].
-- **Freigabestufen (nach Commercial Principles).**
-  - Angebot über EUR 1 Mio. TCV → Deal Desk-Prüfung [6].
-  - Lot A allein (Budget EUR 2,4 Mio. [44]) → Deal Desk Lead bis EUR 5 Mio. [6]. Mit Lot B als mehrjährigem Run ist die Gesamt-TCV nicht dokumentiert; bei > EUR 5 Mio. Commercial Board bis EUR 25 Mio. [6].
-  - Non-standard-Terms (Re-Baseline-Gate, at-risk-Anteil an Abnahme statt Stabilisierung) → Legal und Finance [6].
-  - Abweichung von Rate Bands → Deal Desk [6].
-- **At-risk 20 %.** Im Band 15–30 % des OutcomeShare-Modells [7]. Problem: OutcomeShare greift erst nach sechs Monaten Stabilisierung [8]. Der Kunde verlangt at-risk für den Cut-over 2027 (R3). Deshalb an Meilenstein-Abnahme binden, nicht an Stabilisierungs-Outcome. Das ist eine Abweichung vom Standardmodell → Legal/Finance.
-- **Lot B.** Service mit Basisgebühr plus Outcome-Anteil auf Ticket-Volumen und Verfügbarkeit [15][7]. Reifegrad OutcomeShare 5/10 [7] — in A als Modell dargestellt; vor Abgabe intern entscheiden, ob es als Pilot mit Baseline-Phase (6–8 Wochen [8]) formuliert wird. Verhandlungsspielraum: bis 6 % onshore bei Run-Zuschlag [41].
-- **Indexierung und Zahlung.** RFP verlangt Indexierung wie im Rahmenvertrag. Der Rahmenvertrag hat eine Indexierung mit Cap 3 % und 4 % Rabatt über EUR 5 Mio./Jahr [41]. Die Commercial Principles setzen 2–5 % Collar und 30 Tage Zahlungsziel [6]. Angebot an den Rahmenvertrag anpassen (Cap 3 %).
+### Vertragsmodell & Tagessätze
+* **Lot A (HANA Completion):** Festpreisvertrag mit Meilensteinabnahmen nach `3C.FixedScope`<sup class="src">[11]</sup>.
+  * Kalkulationsgrundlage Festpreis: Blended Day Rate von ca. 720 EUR/Tag (angepasst an das Preisniveau des Altdienstleisters von ca. 780 EUR/Tag und zur Abwehr von Orvanta)<sup class="src">[15]</sup><sup class="src">[17]</sup>.
+  * Account-Rahmenkonditionen: Dreijahresvertrag (2026), Rate Card (Offshore 380 EUR, Nearshore 620 EUR, Onshore Consultant 1.050 EUR, Senior 1.380 EUR, Architect 1.620 EUR; Blended 860 EUR)<sup class="src">[15]</sup>.
+* **Erfolgsmodell (Skin in the Game, R7):** 25 % des Festhonorars von Lot A stehen im Risiko gemäß `3C.OutcomeShare`<sup class="src">[13]</sup>. Dies übertrifft die Kundenforderung von mindestens 20 % und bewegt sich exakt innerhalb der dokumentierten 3C-Spanne von 15–30 % Honoraranteil im Risiko<sup class="src">[13]</sup>.
+* **Lot B (Run on HANA):** Mehrjähriger Servicevertrag unter `3C.AppRun` und `3C.ManagedCloud` mit festem Ticketvolumenkorridor und jährlichen Produktivitätssteigerungen<sup class="src">[25]</sup><sup class="src">[26]</sup><sup class="src">[27]</sup>.
+* **Lot C (Path beyond HANA):** Festpreis-Beratungspaket für die S/4HANA-Entscheidungsgrundlage 2028+ nach `3C.FixedScope`<sup class="src">[6]</sup><sup class="src">[7]</sup><sup class="src">[11]</sup>.
 
-## 4. Risiken für 3C (Top 5)
+### Deal Governance & Freigabestufen
+Gemäß den verbindlichen kommerziellen Grundsätzen (`portfolio/commercial-models:overview/commercial-principles`)<sup class="src">[14]</sup> gelten folgende Freigabestufen:
+* **Gesamtvolumen:** Lot A (ca. 1,8 Mio. EUR) + Lot B (3 Jahre AMS ca. 3,6 Mio. EUR) + Lot C (ca. 0,2 Mio. EUR) = ca. 5,6 Mio. EUR Gesamtvertragswert (TCV).
+* **Zuständiges Gremium:** Da das Gesamtvolumen 5 Mio. EUR übersteigt, ist die Freigabe des **Commercial Board** (zuständig bis 25 Mio. EUR) zwingend erforderlich<sup class="src">[14]</sup>.
+* **Zusatzfreigaben:** Die Abweichung des Festpreis-Kalkulationssatzes (720 EUR vs. 860 EUR Account-Mischsatz) sowie die Vereinbarung einer 25%igen Malus-Regelung erfordern das formale Sign-off von Legal & Finance sowie die Registrierung im Deal Desk Register<sup class="src">[14]</sup>.
+* **Margensteuerung:** Die laufende HANA-Migration wies bisher eine negative Marge auf; der Ist-Deckungsbeitrag auf dem Account liegt bei 14,3 % (Ziel: 20 %)<sup class="src">[16]</sup>. Die Unterdeckung darf laut interner Vorgabe nicht vor dem ersten Meilenstein-Review an den Kunden überwälzt werden; die Kompensation erfolgt über die rentable Betriebsphase (Lot B)<sup class="src">[15]</sup><sup class="src">[16]</sup>.
 
-1. **Festpreis auf unverifizierter Basis wiederholt den Fehler des laufenden Projekts.** Gegenmaßnahme: Phase 0 als Gate; Gesamtpreis erst nach Gate binden; Abnahme nur mit automatischen Nachweisen [1][2][12].
-2. **R6 verlangt keine Change Requests für Mängel der bestehenden Dokumentation.** Das lässt sich mit dem verifizierten Ist-Zustand nicht halten [39]. Gegenmaßnahme: im Angebot klar als Abweichung benennen (Tabelle in A). Ohne Zustimmung von Legal/Finance nicht abgeben.
-3. **Schlüsselpersonen.** Wissen konzentriert bei wenigen Personen (CDS-Status bei einer Person [39], SEQ-Master [47], SAP Basis [48]). Gegenmaßnahme: zwei benannte Personen je kritischem Bereich bis Monat 3; Wissensdatenbank mit Onboarding-Playbook [19]. Zusage in A als „partly“ markiert, bis die Staffing-Bestätigung vorliegt.
-4. **TISAX und Sicherheitsbefunde nach Übergabe.** Gegenmaßnahme: Schließung der Befunde als Service-Level in Lot B; Nachweis vor erstem Datenzugriff [50][34]. Kein 3C-TISAX-Nachweis im verbundenen Bestand gefunden (siehe Lücken).
-5. **Änderungen an IDoc/PI-PO betreffen OEM-Datenflüsse.** Gegenmaßnahme: Change-Freeze für Schnittstellen während Cut-over; gemeinsamer Test mit EDI-Partner [49][33][20].
+### Herleitung der Zusagen aus A
+1. **Zusage 1: Baseline-Klassifizierung in 10 Arbeitstagen (RfP: 15 Tage):**
+   * *Beleg:* 3C.CleanCore Code Factory und automatisierte ATC-Scans klassifizieren Codebestände industriell in wenigen Tagen<sup class="src">[7]</sup><sup class="src">[8]</sup>.
+   * *Puffer:* 5 Arbeitstage Sicherheitspuffer gegenüber der RfP-Frist von 15 Tagen.
+   * *Folge bei Verfehlen:* 5 % Malus auf Meilenstein 1 (genehmigt durch Deal Desk im Rahmen des Outcome-Share-Modells)<sup class="src">[13]</sup><sup class="src">[14]</sup>.
+2. **Zusage 2: Cut-over-Downtime &le; 3,5 h & Fallback &le; 90 min (RfP: &le; 4 h / &le; 2 h):**
+   * *Beleg:* 3C.RISEPath Factory-Runbooks und 4 Dress Rehearsals mit realen Datenmengen; Referenzen belegen wochenendtaugliche Cutovers bei großen Industrie- und Pharmakunden<sup class="src">[6]</sup><sup class="src">[9]</sup><sup class="src">[10]</sup>.
+   * *Puffer:* 30 Minuten Puffer auf die maximale Ausfallzeit und 30 Minuten Puffer auf den Fallback.
+   * *Folge bei Verfehlen:* 10 % Malus auf den Cut-over-Meilenstein (genehmigt durch Commercial Board)<sup class="src">[13]</sup><sup class="src">[14]</sup>.
+3. **Zusage 3: 0 verlorene/duplizierte IDocs & 0 Linienstopps (RfP: 0):**
+   * *Beleg:* Technische Absicherung der SAP-zu-SEQ-Master-Dateischnittstelle und ALE-Serialisierung durch Karl-Heinz Böhm und das 3C Transition Team<sup class="src">[4]</sup><sup class="src">[5]</sup><sup class="src">[36]</sup>.
+   * *Puffer:* Umfassende Vorab-Lasttests im Rahmen von Rehearsal 3 und 4.
+   * *Folge bei Verfehlen:* 10 % Malus auf den Rehearsal-/Cut-over-Meilenstein plus Nachbesserung auf 3C-Kosten (genehmigt durch Commercial Board)<sup class="src">[13]</sup><sup class="src">[14]</sup>.
+   * *Gesamtrisiko:* 5 % + 10 % + 10 % = 25 % des Lot-A-Honorars im Risiko<sup class="src">[13]</sup>.
 
-## 5. Nicht an den Kunden
+---
 
-- Alle Angaben aus `confidential`-Konzepten: Marge, effektiver Satz und Projektstatus [38]; Schätzungen zum CDS-Bestand [39]; Vorgeschichte und Kritik am Vorgänger [40]; kommerzielle Konditionen, Rate Card, Benchmark [41]; Budgets und Entscheidungsdruck [44]; Kundenstrategie 2028 [43]; Risiken zu Personen, SEQ-Master, Schnittstellen und TISAX [42][45][46][47][48][49][50].
-- Personenbezogene Einschätzungen aus Interviews (Namen von Mitarbeitenden des Kunden mit Bewertungen).
-- Rate Bands und Freigabestufen [6], interne Margen, Blended-Sätze.
-- Account-Team-Details [37] und Hinweis auf Green Steel als späteren Einstieg [44].
-- HANA-Testinstanz mit 512 GB [36]: intern, weil die Dimensionierung als Risiko gilt.
+## 4. Risiken für 3C (Top 5) mit Gegenmaßnahmen
 
-## 6. Lücken
+1. **Risiko: Margenunterdeckung durch verdeckte Altlasten in den 40 CDS-Views und ABAP-Z-Objekten**<sup class="src">[16]</sup><sup class="src">[20]</sup>.
+   * *Gegenmaßnahme:* Nutzung des vertraglichen Re-Baselining-Gates bei Meilenstein 1 (Tag 10) mit verbindlicher Deckelung auf max. +10 % Aufwand<sup class="src">[11]</sup>; Abwerbung/Einstellung von Cemile Arslan zur sofortigen Lokalisierung der defekten Views<sup class="src">[20]</sup><sup class="src">[37]</sup>.
+2. **Risiko: Wissensblockade und Sabotage durch Dieter Grossmann gefährdet Cut-over und Batch-Stabilität**<sup class="src">[21]</sup><sup class="src">[22]</sup>.
+   * *Gegenmaßnahme:* Direkte fachliche Einbindung auf Augenhöhe über SAP-Basis-Architektin Anouk Bellaviste (Ansprache über rdisp-Parameter und Undo-Sizing)<sup class="src">[5]</sup><sup class="src">[21]</sup>; schrittweise Überführung seines Wissens in den RAG-Assistenten 3C.KnowledgeCore<sup class="src">[30]</sup>.
+3. **Risiko: Ausfall des SEQ-Master-Servers während der Migration führt zu Produktionsstopp und Malus**<sup class="src">[13]</sup><sup class="src">[23]</sup>.
+   * *Gegenmaßnahme:* Beauftragung von Wolfgang Krause über einen befristeten Beratervertrag via Transition Management<sup class="src">[38]</sup>; Begleitung aller Schnittstellentests durch Karl-Heinz Böhm<sup class="src">[5]</sup><sup class="src">[24]</sup>; Beschleunigung der Server-Virtualisierung vor dem Haupt-Cut-over<sup class="src">[36]</sup>.
+4. **Risiko: Aggressiver Preiskampf durch Orvanta Transformation Partners (Zweitbieter)**<sup class="src">[17]</sup>.
+   * *Gegenmaßnahme:* Positionierung als nahtloser Integrator ohne Reibungsverluste zum laufenden Providerwechsel<sup class="src">[4]</sup>; mutige Zusage von 25 % Skin in the Game zur Aushebelung von Orvantas reinem Preisfokus<sup class="src">[13]</sup>.
+5. **Risiko: Vertragliche Haftung für 2-Stunden-Restore-Zeiten bei komplexen Applikationsfehlern in Lot B**<sup class="src">[25]</sup>.
+   * *Gegenmaßnahme:* Offene Ausweisung als Abweichung in Präsentation A; Festhalten an der Standard-SLA von 4 Stunden für Applikationsfehler<sup class="src">[25]</sup> und 1 Stunde für AIOps-automatisierte Runbooks<sup class="src">[28]</sup>; Angebot eines 2-Stunden-SWAT-Teams nur gegen 15%igen Aufpreis.
 
-- **Keine Zeitangabe zur Produktion am 30.6.2027 (R11)**: keine Referenz, kein Plan im Bestand. Plan muss erstellt werden.
-- **Fallback 2 h (R3)** und **Downtime 4 h**: Referenz zeigt max. unter 30 h pro Welle [14]. Keine Belege für 4 h.
-- **CDS-spezifische Methode (R1)**: Bestand zeigt Custom-Code-Analyse [12][9], nicht CDS-Views. Methode muss in Phase 0 validiert werden.
-- **Regressionsabdeckung 90 % (R2)**: keine Kennzahl im Bestand.
-- **Produktivitätsgewinn durch KI (R9)**: keine messbare Angabe in den verbundenen Bundles. Nicht zusagen.
-- **Restore 2 h (R10)** im Standard: AppRun 4 h [16], AutonomousOps 1 h nur für freigegebene Runbook-Klassen im Pilot (Reifegrad 3/10) [18]. Kein dokumentierter 2-h-Standard.
-- **3C-TISAX-Nachweis (R8)**: kein Konzept gefunden. Frage an Owner der Ops-Organisation (Vikram Choudhary für AppRun, Ayesha Siddiqui für AutonomousOps) — der Owner muss den Nachweis selbst bestätigen.
-- **Widerspruch zu klären**: Die Initiativen-Bewertung nennt das HANA-Projekt als „Fixed-price award to 3C“ [44]. Die RFP beschreibt eine Ausschreibung für Lot A mit einem weiteren Bieter (RFP §1, Einleitung). Die RFP nennt zudem „the running migration contract“ (Q1 2027). Ob es sich um einen Re-Bid oder eine Neuvergabe handelt, ist nicht dokumentiert. Frage an Ingolf Sartorius (Client Partner) klären, bevor das Angebot final ist.
-- **Stale-Hinweise**: keine. Konzepte haben `stale_after` bis 2027. Einzelne Reifegrade niedrig: AutonomousOps 3/10, OutcomeShare 5/10, onprem 5/10 — nicht als Kernzusage verwenden, außer mit Hinweis.
-- **Nicht verbunden**: `portfolio/robotics`, `portfolio/web`, `account/alutech`. Für RFP nicht relevant; kein Bundle im Katalog für 3C-TISAX-Nachweis.
+---
 
-## Owner (nur aus Bundles)
+## 5. Nicht an den Kunden (Zurückgehaltene Fakten und Quellen)
 
-Fixed Scope: Oliver Brennan · AppRun: Vikram Choudhary · RISEPath: Emeka Oyelaran · CleanCore: Franziska Lechner · OutcomeShare: Felix Ostermann · AutonomousOps: Ayesha Siddiqui · KnowledgeCore: Sofía Castellanos · TrustLayer: Margaux Delacroix · onprem: Annika Brandvold · Account: Ingolf Sartorius (Client Partner).
+* **Abwerbungswunsch von Cemile Arslan (`account/ferrostahl:interviews/2026-07-15-cemile-arslan` [20], [37]):**
+  * *Grund:* Hochgradig vertrauliche Personalie; offene Thematisierung würde Vorwürfe unlauteren Wettbewerbs gegenüber ITSC Süd auslösen und das Verhältnis zu Bernd Fischer belasten.
+* **Prozessverstöße und SAP_ALL-Rechte von Dieter Grossmann (`account/ferrostahl:interviews/2026-07-15-dieter-grossmann` [21]):**
+  * *Grund:* Bloßstellung eines langjährigen Mitarbeiters; Gefährdung der ohnehin fragilen Kooperationsbereitschaft.
+* **Maroder Zustand der SEQ-Master-Hardware (geklebter Adapter, Windows 2008 R2) (`account/ferrostahl:interviews/2026-07-16-wolfgang-krause` [23]):**
+  * *Grund:* Peinlich für Ferrostahl-IT und Rechenwerk Stuttgart; wird rein operativ über das laufende Projekt `account/ferrostahl:projects/seq-master-stabilisation` gelöst.
+* **Karl-Heinz Böhms frühere inoffizielle Rolle als SEQ-Master-Backup (`account/ferrostahl:interviews/2026-07-15-karl-heinz-boehm` [24]):**
+  * *Grund:* Könnte vertragsrechtliche Streitigkeiten mit dem Altdienstleister über unerlaubte Nebentätigkeiten provozieren.
+* **Interne Margen (negative HANA-Marge, 14,3 % Ist-Marge) und Kalkulationssätze (`account/ferrostahl:commercial/commercial-terms` [15], [16]):**
+  * *Grund:* Geschäftsgeheimnis von 3C; Kenntnis der 720-EUR-Basis würde Ferrostahls Verhandlungsposition im Einkauf schwächen.
+* **Interne Freigabegremien (Deal Desk, Commercial Board) (`portfolio/commercial-models:overview/commercial-principles` [14]):**
+  * *Grund:* Reine Innenverhältnis-Governance.
+* **Wettbewerber-Profil von Orvanta Transformation Partners (`account/ferrostahl:commercial/competitors` [17]):**
+  * *Grund:* Interne Presales-Analyse; darf nicht im Kundenangebot auftauchen.
+* **Eskalationsbereitschaft von Geschäftsführer Frank Weber (`account/ferrostahl:commercial/risks` [19]):**
+  * *Grund:* Interne Einschätzung der Führungskultur.
+
+---
+
+## 6. Lücken & Ansprechpartner
+
+### Dokumentationslücken in den Bundles
+1. **Oracle-Lizenz- und Wartungsstatus:** In den Bundles ist nicht dokumentiert, bis zu welchem Datum die Oracle-Datenbanklizenzen und Supportverträge bei Ferrostahl aktiv bleiben, falls ein Rollback nach Juni 2027 erforderlich würde.
+2. **Budgetfreigabe für Wolfgang Krause:** Die formale Freigabe des Budgets für Krauses sechsmonatigen Beratervertrag durch Klaus Hartmann ist in den Dokumenten noch als offen („pending approval“) vermerkt<sup class="src">[38]</sup>.
+3. **Berechtigungskonzept für Grossmann-Nachfolge:** Es existiert noch kein dokumentiertes Ziel-Berechtigungskonzept zur schrittweisen Entziehung der SAP_ALL-Rechte vor dem Cut-over.
+
+### Relevante Offering Owner aus den Knowledge Bundles
+* **Emeka Oyelaran** (Offering Owner `3C.RISEPath`, `portfolio/sap:items/rise-path`): Für Detailabstimmungen zu Cut-over-Rehearsals und S/4HANA-Migrationskorridoren in Lot C.
+* **Franziska Lechner** (Offering Owner `3C.CleanCore`, `portfolio/sap:items/clean-core`): Für die Einbindung der Code Factory und automatisierte CDS-View-Reparaturmuster.
+* **Oliver Brennan** (Offering Owner `3C.FixedScope`, `portfolio/commercial-models:items/fixed-scope`): Für die vertragliche Ausgestaltung des Day-10-Re-Baselining-Gates und der Meilensteinabnahmen.
+* **Felix Ostermann** (Offering Owner `3C.OutcomeShare`, `portfolio/commercial-models:items/outcome-share`): Für die juristische und rechnerische Formulierung der Malus- und KPI-Messregeln (25 % Fee at Risk).
+* **Vikram Choudhary** (Offering Owner `3C.AppRun`, `portfolio/operations:items/app-run`): Für die Definition der Lot-B-Betriebsübergabe und Ticketkorridore.
+* **Margaux Delacroix** (Offering Owner `3C.TrustLayer`, `portfolio/ai:items/trust-layer`): Für die KI-Governance-Zertifizierung und datenschutzkonforme Testautomatisierung.
+* **Sofía Castellanos** (Offering Owner `3C.KnowledgeCore`, `portfolio/ai:items/knowledge-core`): Für die Konfiguration des RAG-basierten Wissensassistenten zur Übergabe an Ferrostahl.

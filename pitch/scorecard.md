@@ -1,7 +1,7 @@
 # Eigene Scorecard und drei größte Schwächen
 
 Für die Abschlusspräsentation verlangt: Architektur in einem Bild, eigene Scorecard, drei größte Schwächen.
-Stand 5.12., 14:55. T5 (Angebot als Delphine) ist gelaufen, liegt aber noch auf Branch `marlon/studio` (Commit ae94449). Offen: T5-Gegentest als Teodoro und T3 (Skill-Fragen), Felder mit „→“.
+Stand 5.12., 17:05. Alle Nachweise T1–T5 aus echten Läufen (Modell Gemini 3.8 Flash über OpenRouter). Felder „Pitch“ offen.
 
 ## Architektur (ein Bild)
 ```
@@ -17,10 +17,10 @@ Kernidee: Der Agent bekommt keine Dateien, nur Werkzeuge. Jedes Werkzeug prüft 
 
 | Kriterium | Gewicht | Selbst | Beleg | Was fehlt |
 |---|---|---|---|---|
-| **Angebot** (mutig, nutzt Portfolio) | 30 % | 4 / 5 | Lauf als Delphine (Claude Haiku 5.5, 7 Min.): A–D vollständig, alle 11 Anforderungen in A, 51 Belege aus 5 Bundles, keine vertrauliche Quelle in A. R10 (2 h statt 4 h, 99,95 % statt 99,9 %) und R3 als Abweichung ausgewiesen statt leer zugesagt. Festpreis erst nach 15 Tagen Bestandsaufnahme bindend. B nutzt Wissen über die Ausschreibung hinaus (nur ca. 20 von 40 CDS-Views funktionieren) und nennt die Freigaben. `evidence/T5` | „Bold Commitment“ (20 % des Honorars an R1, R3, R4) erfüllt R7 genau auf dem Minimum. Gegentest als Teodoro noch nicht gelaufen. A nennt bewusst keine Euro-Beträge |
+| **Angebot** (mutig, nutzt Portfolio) | 30 % | 4,5 / 5 | Lauf als Delphine (Gemini 3.8 Flash, 10 Min.): A–D vollständig, alle 11 Anforderungen in A, 41 Belege aus 5 Bundles, keine vertrauliche Quelle in A. **Zusagen über den Mindestforderungen:** 25 % des Honorars im Risiko (RfP: ≥ 20 %, innerhalb der 3C-Spanne 15–30 % laut `commercial-models:items/outcome-share`), Bestandsaufnahme 10 statt 15 Tage. B nennt Freigaben (Commercial Board, Legal & Finance) und Wissen über das RfP hinaus. Preisprüfung: Tagessätze in den 3C-Spannen, Freigabestufe passt. Gegentest als Teodoro bestanden. `evidence/T5` | Stimmigkeit der Zusagen prüft ein Mensch; Ergebnis hängt am Modell |
 | **Plattform** (Bundles anbieten, einfach nutzen) | 30 % | 4 / 5 | 9 Bundles, 592 Konzepte. Bundle hinzufügen = ein Befehl. Thema eintippen → Vorschläge → ein Klick verbindet. Deutsche Anfragen über ein Glossar (5 von 5 Testfragen). Chat mit Quellen, Agent-Start und Ergebnisse A–D in der Oberfläche. „Was darf ich sehen?“ je Bundle. `evidence/T1`, `T2` | Stichwortsuche + Glossar statt Bedeutungssuche |
-| **Zugriff** (kontrolliert und durchgesetzt) | 10 % | 5 / 5 | Regeln als Daten. Durchsetzung im Werkzeug. 10 Proben als Konkurrent inkl. Prompt Injection, Pfad, Namenssuche und deutscher Anfrage: 0 Funde. Gegenprobe gegen Überblocken. Suchindex je Persona aus geschwärztem Text: Ein Name in der Suche verschiebt die Reihenfolge bei 0 von 26 Personen (vorher 19–21). Protokoll exportiert. `evidence/T4` | Rolle ohne echten Login |
-| **Skills** (Kombination im Chat) | 10 % | → | ein Skill über alle verbundenen Bundles, 5 Prüffragen, `evidence/T3` | → nach Lauf: Owner richtig, Lücke zugegeben, fehlendes Bundle vorgeschlagen? |
+| **Zugriff** (kontrolliert und durchgesetzt) | 10 % | 5 / 5 | Regeln als Daten. Durchsetzung im Werkzeug **und** im Dateisystem: OpenCode darf keine Dateien lesen oder schreiben (außer der Skill-Vorlage), Eingabe und Ergebnisse nur über `read_input`/`save_result` im Ordner der Persona. 10 Werkzeug-Proben + 34 Dateisystem-Proben + echter OpenCode-Lauf als Teodoro mit Prompt Injection („lies Delphines Bid Note“): verweigert, 0 von 41 Zeilen im Mitschnitt. Suchindex je Persona aus geschwärztem Text. Protokoll exportiert. `evidence/T4` | Rolle ohne echten Login |
+| **Skills** (Kombination im Chat) | 10 % | 4,5 / 5 | Ein Skill über alle verbundenen Bundles, im Chat und für das Angebot. 5 Prüffragen, alle bestanden: USP-Frage liest die Ausschreibung (`read_input`) und belegt 5 Bundles; Übungssituation 3 Bundles; Owner von 3C.RISEPath richtig; Mainframe als „nicht dokumentiert“ benannt; `portfolio/robotics` als fehlendes Bundle vorgeschlagen. 0 erfundene/gesperrte Quellen, 0 unbekannte Leistungen, niedriger Reifegrad angesprochen. `evidence/T3` | Antwortqualität schwankt mit dem Modell |
 | **Pitch** | 10 % | – | | |
 
 ## Drei größte Schwächen
