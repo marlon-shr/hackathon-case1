@@ -1,0 +1,13 @@
+{
+ "model": "openrouter/google/gemini-3.8-flash",
+ "sekunden": 83,
+ "rueckgabe": 0,
+ "bundles": [
+  "account/ferrostahl",
+  "portfolio/ai",
+  "portfolio/cloud",
+  "portfolio/commercial-models",
+  "portfolio/operations",
+  "portfolio/sap"
+ ]
+}

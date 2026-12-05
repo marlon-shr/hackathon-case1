@@ -1,345 +1,88 @@
 [
  {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:19:49",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:items/app-run-service-levels",
+  "action": "input",
+  "concept": "161556-ferrostahl-rfp.md",
   "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
+  "reason": "eigene Eingabe der Persona"
  },
  {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:00",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:overview/portfolio-overview",
+  "action": "list",
+  "concept": "portfolio/sap/",
   "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
  },
  {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:04",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "action": "list",
+  "concept": "portfolio/operations/",
   "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
  },
  {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:06",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:references/app-run-logistics-order-management-support",
+  "action": "list",
+  "concept": "portfolio/commercial-models/",
   "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
+  "reason": "gelistet mit Stufen ['public', 'internal', 'confidential']"
  },
  {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:10",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
-  "action": "search",
+  "action": "open",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:10",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:11",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:14",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:14",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
   "concept": "portfolio/operations:items/app-run",
   "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:items/shield-ops-service-levels",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:items/agent-ops-service-levels",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "application management 24/7 service levels"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:items/rise-path",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:items/rise-path-use-cases",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:overview/portfolio-overview",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/insight-grid-industrial-machinery-bw-modernization",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "RISE S/4HANA migration ECC"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:items/pay-per-use",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/web:references/composable-automotive-global-dxp-replatforming",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/ai:references/data-ready-retail-lakehouse-migration",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/web:references/composable-telecom-b2b-commerce",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:items/agent-meter",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/web:items/composable",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:items/fixed-scope",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "fixed price predictable cost managed service"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:items/rise-path",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/sap:items/rise-path-use-cases",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/operations:items/app-run-use-cases",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:references/self-fund-food-beverage-application-consolidation",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:39",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "portfolio/commercial-models:references/capacity-pool-consumer-goods-global-framework",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "multiple ECC systems global consolidation"
- },
- {
-  "ts": "2026-12-05T14:57:42",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "open",
-  "concept": "portfolio/sap:items/rise-path",
-  "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  },
  {
-  "ts": "2026-12-05T14:57:42",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "open",
-  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
- },
- {
-  "ts": "2026-12-05T14:57:42",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:14",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "open",
   "concept": "portfolio/operations:items/app-run-service-levels",
@@ -347,8 +90,17 @@
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  },
  {
-  "ts": "2026-12-05T14:57:43",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:14",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/app-run-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:17",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "open",
   "concept": "portfolio/commercial-models:items/fixed-scope",
@@ -356,26 +108,8 @@
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  },
  {
-  "ts": "2026-12-05T14:57:43",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "open",
-  "concept": "portfolio/commercial-models:items/pay-per-use",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
- },
- {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "open",
-  "concept": "portfolio/operations:items/managed-cloud-service-levels",
-  "decision": "allowed",
-  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
- },
- {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:17",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "open",
   "concept": "portfolio/commercial-models:overview/commercial-principles",
@@ -383,62 +117,217 @@
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  },
  {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:17",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "open",
-  "concept": "portfolio/sap:items/rise-path-use-cases",
+  "concept": "portfolio/operations:overview/delivery-network",
   "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  },
  {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "search",
-  "concept": "portfolio/operations:items/managed-cloud",
+  "concept": "portfolio/sap:items/rise-path-use-cases",
   "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "3C.ManagedCloud RISE hosting operations"
+  "query": "maintenance deadline ECC"
  },
  {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "search",
-  "concept": "portfolio/operations:items/managed-cloud-use-cases",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
   "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "3C.ManagedCloud RISE hosting operations"
+  "query": "maintenance deadline ECC"
  },
  {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "search",
-  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
   "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "3C.ManagedCloud RISE hosting operations"
+  "query": "maintenance deadline ECC"
  },
  {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
-  "persona": "delphine-achterberg",
-  "action": "search",
-  "concept": "account/ferrostahl:glossary/data-center-operator",
-  "decision": "allowed",
-  "reason": "eigenes Account-Team sieht sein Account vollständig",
-  "query": "3C.ManagedCloud RISE hosting operations"
- },
- {
-  "ts": "2026-12-05T14:57:46",
-  "session": "4bf3c552",
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
   "persona": "delphine-achterberg",
   "action": "search",
   "concept": "portfolio/sap:items/rise-path",
   "decision": "allowed",
   "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
-  "query": "3C.ManagedCloud RISE hosting operations"
+  "query": "maintenance deadline ECC"
+ },
+ {
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "maintenance deadline ECC"
+ },
+ {
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-consumer-goods-ecc-consolidation",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "maintenance deadline ECC"
+ },
+ {
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "maintenance deadline ECC"
+ },
+ {
+  "ts": "2026-12-05T16:20:26",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/insight-grid-energy-knowledge-graph-pilot",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "maintenance deadline ECC"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/shield-ops-banking-mdr-hybrid-estate",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-energy-platform-team-service",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/factory-run-food-beverage-packaging-fleet-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/shield-ops-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-consumer-goods-multi-cloud-sre",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-logistics-order-management-support",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:29",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP 24/7 operations"
+ },
+ {
+  "ts": "2026-12-05T16:20:32",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:32",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:35",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:35",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T16:20:35",
+  "session": "64869e9d",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
  }
 ]
