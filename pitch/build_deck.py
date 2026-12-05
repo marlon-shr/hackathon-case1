@@ -294,8 +294,13 @@ def build():
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0),
          f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot.",
          size=40, bold=True, spacing=-80)
-    bullets(s, MARGIN, Inches(2.75), content_w,
-            ["Schnell", "Sicher", "Nachvollziehbar belegt"], size=32, color=ACCENT)
+    # Aufzählung als Kästchen untereinander
+    kw, kh, kg, kpad = Inches(5.6), Inches(0.85), Inches(0.25), Inches(0.4)
+    for i, item in enumerate(["Schnell", "Sicher", "Nachvollziehbar belegt"]):
+        ky = Inches(2.75) + i * (kh + kg)
+        card(s, MARGIN, ky, kw, kh, radius=0.2)
+        text(s, MARGIN + kpad, ky, kw - 2 * kpad, kh, item, size=28, color=ACCENT,
+             bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=-40)
     notes(s, "Marlon",
           f"Und das haben wir gemessen, nicht geschätzt: Von der Ausschreibung zum fertigen Angebot in unter {ev['minuten']} "
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
