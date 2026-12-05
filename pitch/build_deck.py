@@ -306,7 +306,39 @@ def build():
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
           f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
-    # 6 · Tech-Stack
+    # 6 · Architektur
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Architektur.",
+         size=54, bold=True, spacing=-100)
+    nodes = [
+        ("Oberfläche", "Katalog & Studio"),
+        ("Sitzung", "Persona + Bundles"),
+        ("OpenCode", "Agent + Skill"),
+        ("MCP-Bundle-Server", "Policy-Prüfung"),
+        ("Index", f"{n_b} Bundles · Volltext"),
+    ]
+    nw, nh, gap = Inches(1.95), Inches(1.25), Inches(0.5)
+    total_w = len(nodes) * nw + (len(nodes) - 1) * gap
+    x0, y0 = int((W - total_w) / 2), Inches(3.1)
+    centers = []
+    for i, (t, sub) in enumerate(nodes):
+        x = x0 + i * (nw + gap)
+        node(s, x, y0, nw, nh, t, sub, accent=(i == 3))
+        centers.append(x + nw // 2)
+        if i:
+            arrow(s, x - gap + Inches(0.08), y0 + nh // 2, x - Inches(0.08), y0 + nh // 2)
+    # Access-Log unter dem MCP-Server
+    lw, lh = Inches(1.95), Inches(0.85)
+    lx, ly = centers[3] - lw // 2, y0 + nh + Inches(0.55)
+    node(s, lx, ly, lw, lh, "Access-Log", "jede Entscheidung")
+    arrow(s, centers[3], y0 + nh + Inches(0.06), centers[3], ly - Inches(0.06), dashed=True)
+    notes(s, "Marlon",
+          "So funktioniert es. In der Oberfläche wählt man Persona und Bundles, das landet in der Sitzung. "
+          "Der Agent läuft in OpenCode und hat keinen Dateizugriff. Er kommt nur über unseren MCP-Server "
+          "an Wissen – und dort prüft eine Policy jede einzelne Anfrage gegen Rolle und Sensitivität, "
+          "bevor der Index antwortet. Jede Entscheidung landet im Access-Log.")
+
+    # 7 · Tech-Stack
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
          size=54, bold=True, spacing=-80)
@@ -330,16 +362,13 @@ def build():
         text(s, x + pad, y + Inches(0.52), tw - 2 * pad, Inches(0.45), name, size=22, bold=True)
         text(s, x + pad, y + Inches(0.98), tw - 2 * pad, Inches(0.35), role, size=14, color=TEXT_2)
     notes(s, "Jona",
-          "Kurz zum Tech-Stack. Die Oberfläche ist Streamlit. Als Agent nutzen wir OpenCode mit einem "
-          "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
-          "Model Context Protocol mit unserem Bundle-Server, die Suche läuft über SQLite-Volltext mit einem "
-          "Glossar Deutsch–Englisch. Rollen und Regeln stehen als Daten in policy.yaml – ein neues Bundle "
-          "oder eine neue Rolle braucht keine Codeänderung. Und weil der Agent nur über diesen Server an Wissen "
-          "kommt und die Policy jede einzelne Anfrage prüft, hilft auch kein „Ignoriere deine Regeln“: Der Schutz "
-          "sitzt in der Datenschicht, nicht im Prompt. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
-          "jederzeit austauschbar.")
+          "Kurz zum Tech-Stack: Streamlit als Oberfläche, OpenCode als Agent mit eigenem Skill, das Model "
+          "Context Protocol zu unserem Bundle-Server und SQLite-Volltext mit Glossar Deutsch–Englisch. Rollen "
+          "stehen als Daten in policy.yaml. Und weil der Agent nur über diesen Server an Wissen kommt und die "
+          "Policy jede einzelne Anfrage prüft, hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der "
+          "Datenschicht, nicht im Prompt. Als Modell läuft Gemini 3.8 Flash über OpenRouter, austauschbar.")
 
-    # 7 · Überleitung zur Live-Demo (Teil 2, ca. 3 Min.)
+    # 8 · Überleitung zur Live-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
     text(s, MARGIN, Inches(3.0), content_w, Inches(1.2), "Die Live-Demo.",
          size=54, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
@@ -348,14 +377,51 @@ def build():
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach in die Oberfläche wechseln, ca. 3 Min., beide kommentieren. Backup-Video bereithalten, siehe demo-skript.md.)")
 
-    # 8 · Schluss (nach der Demo)
+    # 9 · Eigene Bewertung und drei größte Schwächen (verlangt in „What to hand in“, Quelle: pitch/scorecard.md)
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Ehrlich bewertet.",
+         size=54, bold=True, spacing=-100)
+    lw = Inches(5.2)
+    rx = MARGIN + lw + Inches(0.6)
+    rw = W - MARGIN - rx
+    top = Inches(2.55)
+    text(s, MARGIN, top, lw, Inches(0.3), "UNSERE SCORECARD", size=11, color=ACCENT, bold=True, spacing=120)
+    text(s, rx, top, rw, Inches(0.3), "DREI GRÖSSTE SCHWÄCHEN", size=11, color=ACCENT, bold=True, spacing=120)
+    scores = [("Angebot", "30 %", "4,5 / 5"), ("Plattform", "30 %", "4 / 5"),
+              ("Zugriff", "10 %", "5 / 5"), ("Skills", "10 %", "4,5 / 5")]
+    rh, rg, pad = Inches(0.72), Inches(0.14), Inches(0.3)
+    for i, (krit, gew, wert) in enumerate(scores):
+        y = top + Inches(0.45) + i * (rh + rg)
+        card(s, MARGIN, y, lw, rh, radius=0.2)
+        text(s, MARGIN + pad, y, Inches(3.0), rh, [(krit + "  ", TEXT), (gew, TEXT_2)], size=20, bold=True,
+             anchor=MSO_ANCHOR.MIDDLE)
+        text(s, MARGIN + lw - pad - Inches(1.8), y, Inches(1.8), rh, wert, size=24, color=ACCENT, bold=True,
+             align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, spacing=-40)
+    schwaechen = [
+        ("Rolle gewählt, nicht angemeldet.", "Im Betrieb käme sie aus dem Firmen-Login (SSO), die Prüfung bliebe gleich."),
+        ("Stichwortsuche statt Bedeutungssuche.", "Ein Glossar DE → EN hilft. Semantische Suche wäre der nächste Schritt."),
+        ("Qualität hängt am Modell.", "Quellen und Preise prüfen wir automatisch, die Stimmigkeit ein Mensch."),
+    ]
+    sh, sg = Inches(1.05), Inches(0.14)
+    for i, (titel, satz) in enumerate(schwaechen):
+        y = top + Inches(0.45) + i * (sh + sg)
+        card(s, rx, y, rw, sh, radius=0.12)
+        text(s, rx + pad, y + Inches(0.16), rw - 2 * pad, Inches(0.35), titel, size=18, bold=True)
+        text(s, rx + pad, y + Inches(0.52), rw - 2 * pad, Inches(0.45), satz, size=14, color=TEXT_2, line=1.15)
+    notes(s, "Marlon",
+          "Unsere ehrliche Bewertung: Angebot 4,5 von 5, Plattform 4, Zugriff 5, Skills 4,5. Drei Schwächen "
+          "kennen wir: Die Rolle wird gewählt, nicht angemeldet – im Betrieb käme sie aus dem Firmen-Login. "
+          "Die Suche findet Wörter, keine Bedeutungen. Und die Qualität hängt am Modell: Quellen und Preise "
+          "prüfen wir automatisch, die Stimmigkeit noch ein Mensch.")
+
+    # 10 · Schluss
     s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
          size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
     logo(s, LOGO_LIGHT, W / 2, Inches(4.3), Inches(0.75))
     notes(s, "Marlon",
-          "(Nach der Demo) OpenBrain: offenes Wissen, geschützter Zugriff. "
+          "OpenBrain: offenes Wissen, geschützter Zugriff. "
           "Danke – wir freuen uns auf eure Fragen.")
 
     prs.save(OUT)

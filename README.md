@@ -58,6 +58,6 @@ Bundle hinzufügen und weitere Befehle: [solution/README.md](solution/README.md)
 - **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben. Vorab vorbereitet waren nur Anleitungen für den Coding-Assistenten (`.claude/`, `CLAUDE.md`), der Ablaufplan (`docs/ablaufplan.md`) und leere Vorlagen für Demo-Skript, Pitch und Jury-Checkliste in `pitch/`.
 - **KI beim Entwickeln:** Claude Code (Anthropic)
 - **Modell in der Lösung:** Google Gemini 3.8 Flash über OpenRouter (`google/gemini-3.8-flash`). Alle Nachweis-Läufe (T3, T5) liefen damit. In der Oberfläche zusätzlich wählbar: Claude Haiku 5.5 und Claude Sonnet 5.5 (`solution/modelle.yaml`).
-- **Bibliotheken und Werkzeuge:** OpenCode (vom Case-Partner), Streamlit, PyYAML, MCP Python SDK, SQLite FTS5 (in Python enthalten)
+- **Bibliotheken und Werkzeuge:** OpenCode (vom Case-Partner), Streamlit, PyYAML, MCP Python SDK, SQLite FTS5 (in Python enthalten). Für das Pitch-Deck: python-pptx (`pitch/build_deck.py`, nicht in `requirements.txt`, weil die Lösung es nicht braucht)
 - **Design:** Layout inspiriert von Google NotebookLM, Wissensnetz von Roam Research. Eigene Umsetzung, Symbole aus Material Symbols (in Streamlit enthalten). Logo vom Team.
 - **Daten:** Knowledge Bundles und Ferrostahl-Ausschreibung von Capgemini, unverändert in `bundles/` und `challenge/`
