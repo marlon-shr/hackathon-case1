@@ -291,19 +291,15 @@ def build():
 
     # 5 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
-    # Kernsatz als breiter Block, so breit wie die drei Karten darunter
+    # Kernsatz als breiter Block, mittig auf der Folie
     bw = 3 * Inches(3.6) + 2 * Inches(0.36)
-    bx, by, bh, bpad = int((W - bw) / 2), Inches(1.15), Inches(1.5), Inches(0.45)
+    bh, bpad = Inches(1.5), Inches(0.45)
+    bx, by = int((W - bw) / 2), int((H - bh) / 2)
     card(s, bx, by, bw, bh, radius=0.08)
     text(s, bx + bpad, by, bw - 2 * bpad, bh,
          [(f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot – mit OpenBrain: ", TEXT),
           ("schnell, sicher und nachvollziehbar belegt.", ACCENT)],
          size=28, bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=-40, line=1.12)
-    three_cards(s, Inches(2.95), [
-        (f"< {ev['minuten']} Min.", "Schnell.", "Von der Ausschreibung zum Angebot statt Tagen Suche."),
-        (ev["leaks"], "Sicher.", "Leaks im Gegentest als AluTech – mit denselben Bundles."),
-        (ev["quellen"], "Belegt.", f"Quellen aus {ev['bundles']} Bundles – jede Aussage nachvollziehbar."),
-    ])
     notes(s, "Marlon",
           f"Und das haben wir gemessen, nicht geschätzt: Von der Ausschreibung zum fertigen Angebot in unter {ev['minuten']} "
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
@@ -312,7 +308,7 @@ def build():
     # 6 · Tech-Stack
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
-         size=54, bold=True, spacing=-100)
+         size=54, bold=True, spacing=-80)
     stack = [
         ("Oberfläche", "Streamlit", "Katalog, Studio und Chat"),
         ("Agent", "OpenCode", "Skill „bundles-kombinieren“"),
@@ -321,19 +317,17 @@ def build():
         ("Zugriff", "policy.yaml", "Rollen als Daten, mit Access-Log"),
         ("Modell", "Gemini 3.8 Flash", "über OpenRouter, austauschbar"),
     ]
-    # gleiche Karten wie three_cards, nur flacher, damit zwei Reihen passen
-    tw, th, tgx, tgy = Inches(3.6), Inches(1.85), Inches(0.36), Inches(0.3)
+    tw, th, tgx, tgy = Inches(3.6), Inches(1.5), Inches(0.36), Inches(0.3)
     tx0 = int((W - (3 * tw + 2 * tgx)) / 2)
-    pad = Inches(0.35)
     for i, (cat, name, role) in enumerate(stack):
         x = tx0 + (i % 3) * (tw + tgx)
-        y = Inches(2.55) + (i // 3) * (th + tgy)
-        card(s, x, y, tw, th, radius=0.08)
-        text(s, x + pad, y + Inches(0.28), tw - 2 * pad, Inches(0.5), cat, size=26,
-             color=ACCENT, bold=True, spacing=-60)
-        text(s, x + pad, y + Inches(0.85), tw - 2 * pad, Inches(0.4), name, size=20, bold=True)
-        text(s, x + pad, y + Inches(1.25), tw - 2 * pad, Inches(0.45), role, size=15,
-             color=TEXT_2, line=1.2)
+        y = Inches(2.7) + (i // 3) * (th + tgy)
+        card(s, x, y, tw, th, radius=0.1)
+        pad = Inches(0.3)
+        text(s, x + pad, y + Inches(0.22), tw - 2 * pad, Inches(0.3), cat.upper(), size=11,
+             color=ACCENT, bold=True, spacing=120)
+        text(s, x + pad, y + Inches(0.52), tw - 2 * pad, Inches(0.45), name, size=22, bold=True)
+        text(s, x + pad, y + Inches(0.98), tw - 2 * pad, Inches(0.35), role, size=14, color=TEXT_2)
     notes(s, "Jona",
           "Kurz zum Tech-Stack. Die Oberfläche ist Streamlit. Als Agent nutzen wir OpenCode mit einem "
           "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
