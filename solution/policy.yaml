@@ -59,3 +59,11 @@ rules:
     who: "no_team:account/*"
     levels: [public]
     reason: ohne Account-Zuordnung nur öffentliche Kundeninfos
+
+# Bearbeiten (Wissensnetz in der Oberfläche): wer ein Konzept ändern darf.
+# Gleiche Felder wie oben, nur ohne levels. Nichts passt -> nur lesen.
+# Lesen muss zusätzlich erlaubt sein: wer etwas nicht sehen darf, kann es auch nicht ändern.
+edit:
+  - bundles: "*"
+    who: team
+    reason: Jedes Team pflegt nur sein eigenes Bundle

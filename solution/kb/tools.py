@@ -210,3 +210,105 @@ def connect_bundle(bundle: str) -> str:
 def disconnect_bundle(bundle: str) -> str:
     new = session.disconnect(bundle)
     return f"`{bundle}` getrennt. Aktiv: {', '.join(new['selected']) or '–'}"
+
+
+# ---------------------------------------------------------------- Oberfläche: Wissensnetz
+# Nur für die Oberfläche (die Person blättert selbst), NICHT im MCP-Server: der Agent bleibt auf seine
+# verbundenen Bundles begrenzt. Gleiche Prüfung, gleiche Schwärzung, gleiches Protokoll.
+
+def graph() -> dict:
+    """Alle Konzepte, die die Persona sehen darf, als Netz: Knoten, Kanten, Zahl der gesperrten.
+    Gesperrte Konzepte tauchen weder als Knoten noch als Kante auf (auch ihre Existenz bleibt verborgen)."""
+    p, s = _ctx()
+    persona = s.get("persona")
+    nodes, edges, hidden = [], [], 0
+    for b in p.bundles.values():
+        info = redact._hidden(p, persona, b.id)
+        visible = {c.id for c in b.concepts.values() if access.can_read(persona, c)[0]}
+        hidden += b.size - len(visible)
+        if not visible:
+            continue
+        linked_in = {l for cid in visible for l in b.concepts[cid].links if l in visible and l != cid}
+        hub = len(nodes)
+        nodes.append({"uid": f"{b.id}:", "title": b.id, "bundle": b.id, "type": "Bundle", "hub": True})
+        index = {}
+        for cid in sorted(visible):
+            c = b.concepts[cid]
+            index[cid] = len(nodes)
+            nodes.append({"uid": c.uid, "title": redact.scrub(c.title, info), "bundle": b.id,
+                          "type": str(c.meta.get("type", "")), "level": c.sensitivity})
+        for cid in visible:
+            for l in b.concepts[cid].links:
+                if l in visible and l != cid:
+                    edges.append([index[cid], index[l]])
+            if cid not in linked_in:   # Einstiegspunkte hängen am Bundle, sonst zerfällt das Netz
+                edges.append([hub, index[cid]])
+    access.log(s, "graph", "*", True, f"Wissensnetz: {len(nodes)} Knoten, {hidden} gesperrt nicht gezeigt")
+    return {"nodes": nodes, "edges": edges, "hidden": hidden}
+
+
+def read(uid: str) -> dict | None:
+    """Ein Konzept für die Detailansicht: geschwärzt, geprüft, protokolliert. None = kein Zugriff."""
+    p, s = _ctx()
+    c = p.get(uid)
+    if not c:
+        access.log(s, "open", uid, False, "nicht gefunden")
+        return None
+    if not _visible(s, c, "open"):
+        return None
+    meta, body = redact.concept(p, s.get("persona"), c)
+    info = redact._hidden(p, s.get("persona"), c.bundle)
+    visible = lambda cid: (t := p.get(c.bundle, cid)) and access.can_read(s.get("persona"), t)[0]  # noqa: E731
+    rel = lambda ids: [(p.get(c.bundle, i).uid, redact.scrub(p.get(c.bundle, i).title, info))  # noqa: E731
+                       for i in ids if visible(i)]
+    editable, why = access.can_edit(s.get("persona"), c)
+    return {"uid": c.uid, "title": str(meta.get("title") or c.id), "bundle": c.bundle, "meta": meta, "body": body,
+            "links": rel(c.links), "backlinks": rel(p.backlinks(c)), "editable": editable, "edit_reason": why}
+
+
+def _file(p, c: Concept):
+    return p.bundles[c.bundle].path / f"{c.id}.md"
+
+
+def raw(uid: str) -> str | None:
+    """Datei so, wie sie im Bundle liegt – nur mit Bearbeitungsrecht (das Team sieht sein Bundle ohnehin ganz)."""
+    p, s = _ctx()
+    c = p.get(uid)
+    if not c or not access.can_edit(s.get("persona"), c)[0]:
+        return None
+    return _file(p, c).read_text(encoding="utf-8", errors="replace")
+
+
+def save(uid: str, text: str) -> str | None:
+    """Konzept speichern. Gibt None bei Erfolg, sonst einen verständlichen Satz zurück.
+    Danach lesen Oberfläche und Agent (anderer Prozess) den neuen Stand: registry.yaml wird „angefasst“."""
+    import os
+
+    import yaml
+
+    from .okf import FRONTMATTER_RE
+    from .registry import REGISTRY_FILE
+
+    p, s = _ctx()
+    c = p.get(uid)
+    ok, why = access.can_edit(s.get("persona"), c) if c else (False, "nicht gefunden")
+    if not ok:
+        access.log(s, "edit", uid, False, why)
+        return f"Keine Berechtigung: {why}"
+    m = FRONTMATTER_RE.match(text)
+    try:
+        meta = yaml.safe_load(m.group(1)) if m else None
+    except yaml.YAMLError as exc:
+        return f"Der Kopfbereich (zwischen den ---) ist kein gültiges YAML: {str(exc).splitlines()[0]}"
+    if not isinstance(meta, dict):
+        return "Der Kopfbereich (zwischen den ---) fehlt oder ist leer. Bitte nicht löschen."
+    old, new = c.sensitivity, str(meta.get("sensitivity", "")).strip().lower() or "confidential"
+    _file(p, c).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+    note = f"{why}" + (f" · Stufe geändert: {old} → {new}" if new != old else "")
+    access.log(s, "edit", uid, True, note)
+    try:
+        os.utime(REGISTRY_FILE)   # MCP-Server und andere Fenster laden beim nächsten Aufruf neu
+    except OSError:
+        pass
+    p.reload()
+    return None
