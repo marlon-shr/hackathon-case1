@@ -1,4 +1,4 @@
-"""Proposal Intelligence – Oberfläche: eine Seite, drei Spalten (Quellen | Eingabe | Studio).
+"""OpenBrain (by Cumulus Cloud Consulting) – Oberfläche: eine Seite, drei Spalten (Quellen | Eingabe | Studio).
 
 Prinzip wie NotebookLM, eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
 Persona und Bundle-Auswahl landen in .state/session.json und gelten beim nächsten
@@ -19,7 +19,10 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-st.set_page_config(page_title="Proposal Intelligence", layout="wide", initial_sidebar_state="collapsed")
+LOGO_DIR = Path(__file__).resolve().parent.parent / "assets" / "logo"
+_icon = LOGO_DIR / "openbrain-mark-256.png"
+st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists() else None,
+                   layout="wide", initial_sidebar_state="collapsed")
 
 try:
     from kb import access, session, tools  # noqa: E402
@@ -158,16 +161,60 @@ def open_view(uid: str) -> None:
     concept_view()
 
 
+# ---------------------------------------------------------------- Marke (Logo aus assets/logo, eine Quelle für alles)
+def logo_html(height: int) -> str:
+    """Logo als <picture>: helle oder dunkle Variante je nach Farbschema."""
+    def b64(name: str) -> str:
+        try:
+            return base64.b64encode((LOGO_DIR / name).read_bytes()).decode("ascii")
+        except OSError:
+            return ""
+    light, dark = b64("openbrain-logo-transparent-web.png"), b64("openbrain-logo-dark-web.png")
+    if not light:
+        return f'<div class="kb-brand" style="font-size:{height // 2}px">OpenBrain</div>'
+    return (f'<picture class="kb-logo"><source srcset="data:image/png;base64,{dark}" '
+            f'media="(prefers-color-scheme: dark)"><img src="data:image/png;base64,{light}" '
+            f'alt="OpenBrain by Cumulus Cloud Consulting" style="height:{height}px"></picture>')
+
+
+def login(pid: str) -> None:
+    st.session_state["persona_pick"] = pid
+    on_persona_change()
+
+
+if not personas:
+    st.warning("Keine Personas gefunden. Bitte solution/policy.yaml prüfen.")
+    st.stop()
+if platform.errors:
+    st.warning("Hinweise aus der Registry: " + "; ".join(platform.errors))
+
+# ---------------------------------------------------------------- Startseite (noch keine Persona)
+if sess.get("persona") not in personas:
+    st.markdown(f'''<div class="kb-hero">{logo_html(112)}
+<h1>Vom Ausschreibungstext zum belegten Angebot.</h1>
+<p>OpenBrain verbindet deinen Agenten mit dem Wissen von 3C: Kunden, Leistungen, Referenzen und
+Preismodelle. Jede Aussage hat eine Quelle, und jeder sieht nur, was er sehen darf.</p></div>
+<div class="kb-steps">
+<div><span>1</span><b>Quellen verbinden</b><p>Thema eingeben, passende Bundles werden vorgeschlagen. Ein Klick verbindet sie mit dem Agenten.</p></div>
+<div><span>2</span><b>Ausschreibung geben</b><p>Text einfügen oder Datei hochladen. Der Agent zieht die Anforderungen heraus.</p></div>
+<div><span>3</span><b>Belegtes Angebot</b><p>Präsentation, Bid Note, Quellenkarte und Denkschritte, automatisch geprüft.</p></div>
+</div>
+<p class="kb-col-title kb-center">Wer bist du?</p>''', unsafe_allow_html=True)
+    _, mid, _ = st.columns([1, 3, 1])
+    with mid:
+        cols = st.columns(min(len(personas), 4))
+        for n, (pid, p) in enumerate(personas.items()):
+            with cols[n % len(cols)].container(key=f"persona-{key_of(pid)}"):
+                st.markdown(f'<div class="kb-persona"><b>{esc(p.get("name"))}</b>'
+                            f'<span class="kb-meta">{esc(p.get("role"))}</span></div>', unsafe_allow_html=True)
+                st.button("Anmelden", key=f"login_{pid}", on_click=login, args=(pid,), width="stretch")
+    st.stop()
+
 # ---------------------------------------------------------------- Kopfzeile
 head_l, head_r = st.columns([3, 2], vertical_alignment="bottom")
 with head_l:
-    st.markdown('<div class="kb-brand">Proposal Intelligence</div>'
-                '<div class="kb-tagline">Von der Ausschreibung zum belegten Angebot</div>',
-                unsafe_allow_html=True)
+    st.markdown(logo_html(48), unsafe_allow_html=True)
 with head_r:
-    if not personas:
-        st.warning("Keine Personas gefunden. Bitte solution/policy.yaml prüfen.")
-        st.stop()
     ids = list(personas)
     current = sess.get("persona") if sess.get("persona") in personas else None
     st.selectbox("Angemeldet als", ids, index=ids.index(current) if current else None, key="persona_pick",
@@ -178,16 +225,6 @@ with head_r:
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]
         st.markdown(f'<div class="kb-who">{esc(me.get("role"))}</div>', unsafe_allow_html=True)
-
-if platform.errors:
-    st.warning("Hinweise aus der Registry: " + "; ".join(platform.errors))
-
-if sess.get("persona") not in personas:
-    st.markdown('<div class="kb-hero"><h1>Wissen für dein nächstes Angebot.</h1>'
-                '<p>Wähle oben rechts, wer du bist. Dann siehst du die Bundles, die du nutzen darfst, '
-                'verbindest sie mit deinem Agenten und bekommst ein belegtes Angebot.</p></div>',
-                unsafe_allow_html=True)
-    st.stop()
 
 sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])

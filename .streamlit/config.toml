@@ -15,7 +15,7 @@ buttonRadius = "full"
 showWidgetBorder = false
 
 [theme.light]
-primaryColor = "#0071E3"
+primaryColor = "#0966E8"  # Logo-Blau (assets/logo)
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F5F5F7"
 textColor = "#1D1D1F"
