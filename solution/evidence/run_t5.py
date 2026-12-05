@@ -31,6 +31,12 @@ HERE = Path(__file__).resolve().parent
 SOLUTION = HERE.parent
 REPO = SOLUTION.parent
 sys.path.insert(0, str(SOLUTION))
+# Windows-Konsole (cp1252) kann Zeichen wie ▶ nicht ausgeben – sonst Absturz vor dem Lauf
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 from kb import access, registry, session, tools  # noqa: E402
 from ui import runner  # noqa: E402  – gleicher OpenCode-Aufruf wie der Button im Studio

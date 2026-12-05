@@ -1,0 +1,1839 @@
+[
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:it/it-landscape",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/aylin-demir",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/batch-job-chain",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/miro",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-aylin-demir",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/oracle-production-to-chemnitz-standby",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/privileged-access-review",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/fatma-koc",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/michael-krueger",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl LogiCore"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:projects/sap-hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-team-staffing",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-cds-views-development",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-migration-project-outcome",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-migration-status-and-cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/cemile-arslan",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/fiori",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "HANA migration"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/app-run-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/service-level-agreement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/agent-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/shield-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/sla-enforcement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/p1-response-time",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/penalty-clauses",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-lena-hofmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP run service level P1 availability"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:overview/portfolio-overview",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:commercial/risks",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/outcome-share",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/fixed-scope",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-energy-landing-zone",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:overview/commercial-principles",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-banking-workload-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/enterprise-twin",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/fixed-scope-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "fixed price outcome at risk"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/app-run-retail-web-platform-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-retail-bluefield-waves",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/agent-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/ci-cd-pipeline",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/evaluation-harness",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:items/app-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:06",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "regression test automation SAP"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/systems-and-processes-documentation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-cds-views-development",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/complete-and-accurate-documentation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-migration-status-and-cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/fiori",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/hana-team-staffing",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:references/distill-public-sector-document-classification",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:07",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "CDS views custom code classification"
+ },
+ {
+  "ts": "2026-12-05T14:20:11",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:projects/sap-hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/hana-migration-status-and-cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/hana-team-staffing",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-cds-views-development",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/cds-views",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/service-level-agreement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/sla-enforcement",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:commercial/risks",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:12",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/hana-migration-project-outcome",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/sap-hana",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/hana-test-instance",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/knowledge-holder-availability",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/tisax-label-status",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/transition-outcome",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:19",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/seq-master-server-availability",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:20",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-it-services-tender",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:20",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/complete-and-accurate-documentation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:20",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/systems-and-processes-documentation",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/rise-path",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:items/clean-core",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/app-run",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/app-run-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:items/fixed-scope",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:items/outcome-share",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:overview/commercial-principles",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:24",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:items/fixed-scope-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:references/rise-path-pharma-validated-conversion",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/sap:references/clean-core-chemicals-custom-code-reduction",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:references/app-run-chemicals-sap-ams",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/commercial-models:references/fixed-scope-banking-workload-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/ai:blueprints/evaluation-harness",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/trust-layer-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/agent-mesh",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/trust-layer",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/multi-agent-orchestration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:overview/commercial-principles",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/data-ready-use-cases",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:blueprints/data-product-pipeline",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:30",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:references/finops-automotive-ai-cost-governance",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "\"human in the loop\" AI governance sign-off"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/sap-to-pi-po",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/idoc-interface",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/pi-po-middleware",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/edi-to-sap",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/interface-change-coordination",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/arjun-mehta",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-arjun-mehta",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/stable-idoc-interface",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "IDoc interface middleware stable regression"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/knowledge-transfer-interviews",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/seq-master-knowledge-and-access",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-sevda-aksoy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/delivery-monitoring-knowledge",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/knowledge-holder-availability",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/key-user",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/sap-basis-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:31",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "knowledge base two people key person handover"
+ },
+ {
+  "ts": "2026-12-05T14:20:35",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/seq-master-knowledge-and-access",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:35",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/sap-basis-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:35",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/interface-change-coordination",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:35",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:requirements/transition-success-criteria",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:35",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-post-cut-over-consulting-contract",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/company-profile",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/pi-po-support-partner",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/public-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/tisax",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/operations:references/managed-cloud-automotive-hybrid-cloud-operations",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:references/rise-path-automotive-global-template",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-ralf-zimmermann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/melek-yilmaz",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl company profile overview automotive OEM plants"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-energy-landing-zone",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-banking-workload-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/fixed-scope",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-automotive-erp-migration",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:references/fixed-scope-retail-commerce-replatform",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:projects/sap-hana-migration",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:commercial/risks",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:36",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "Ferrostahl budget fixed price contingency 3C"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:profile/company-profile",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:initiatives/initiatives-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/managed-cloud-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/transition-management-communication",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/klaus-hartmann-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/sevda-aksoy-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:decisions/2026-07-15-post-cut-over-consulting-contract",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/cultural-factors",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/sevda-aksoy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/klaus-hartmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/thomas-wagner-assessment",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "\"Ferrostahl\" 3C Sevda Aksoy Klaus Hartmann decision maker buying center"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/dieter-grossmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/sap-basis-knowledge-continuity",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:integrations/sap-rfc-connections",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/cooperation-from-key-experts",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/rdisp-wp-no-vb",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:people/klaus-hartmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:40",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-klaus-hartmann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "SAP Basis knowledge transfer Dieter Grossmann 3C tender scope"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-risk-based-data-protection-approach",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-network-segmentation-proposal",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:decisions/2026-07-15-seq-master-server-virtualization",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/ai:items/trust-layer",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/sap-basis-knowledge-transfer",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:47",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:risks/cultural-factors",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/enqueue-server",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/sap-erp",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/oem-message-formats",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/delfor",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:systems/z-programs-and-user-exits",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/seq-master-source-code-management",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:requirements/deletion-concepts-for-z-tables",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:systems/z-programs-and-user-exits",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:processes/qm-handbook",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "S/4HANA ECC version LogiCore custom objects Z programs"
+ },
+ {
+  "ts": "2026-12-05T14:20:52",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/batch-job-chain",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:21:11",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "account/ferrostahl:processes/qm-handbook",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig"
+ },
+ {
+  "ts": "2026-12-05T14:21:11",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/shield-ops-service-levels",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:21:11",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "open",
+  "concept": "portfolio/operations:items/shield-ops",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/tisax",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/oem-customers",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:risks/tisax-label-status",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:initiatives/initiatives",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:interviews/2026-07-15-ralf-zimmermann",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:profile/public-strategy",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "TISAX certification 3C ISO 27001 data processing agreement"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:items/carbon-shift",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "account/ferrostahl:glossary/roi",
+  "decision": "allowed",
+  "reason": "eigenes Account-Team sieht sein Account vollständig",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/ai:items/agent-mesh",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/cloud:items/onprem",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/sap:items/insight-grid",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ },
+ {
+  "ts": "2026-12-05T14:21:39",
+  "session": "fb5a5e3f",
+  "persona": "delphine-achterberg",
+  "action": "search",
+  "concept": "portfolio/commercial-models:items/agent-meter",
+  "decision": "allowed",
+  "reason": "Portfolios sind für alle 3C-Mitarbeitenden offen",
+  "query": "productivity gain AI SAP delivery accelerators measured"
+ }
+]

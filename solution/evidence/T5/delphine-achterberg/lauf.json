@@ -1,0 +1,17 @@
+{
+ "persona": "delphine-achterberg",
+ "bundles": [
+  "account/ferrostahl",
+  "portfolio/ai",
+  "portfolio/cloud",
+  "portfolio/commercial-models",
+  "portfolio/operations",
+  "portfolio/sap"
+ ],
+ "model": "openrouter/anthropic/claude-haiku-5.5",
+ "rfp": "challenge/ferrostahl-rfp.md",
+ "start": "2026-12-05T14:19:52",
+ "sekunden": 408,
+ "rueckgabe": 0,
+ "session": "fb5a5e3f"
+}
