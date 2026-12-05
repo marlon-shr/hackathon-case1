@@ -209,7 +209,10 @@ def on_persona_change() -> None:
 
 
 def set_connected(bid: str, on: bool) -> None:
-    (session.connect if on else session.disconnect)(bid)
+    before = set(session.load().get("selected", []))
+    after = set((session.set_selected_ui(sorted(before | {bid})) if on else session.disconnect(bid))["selected"])
+    for gone in sorted(before - after - {bid}):   # nur ein Kunde gleichzeitig: anderer Kunde wurde getrennt
+        st.toast(t("account_swapped", old=bundle_title(gone), new=bundle_title(bid)), icon=":material/swap_horiz:")
 
 
 # ---------------------------------------------------------------- Nebenansicht (gefiltert)
@@ -696,7 +699,7 @@ def view_sources() -> None:
                 open_ids = [s["bundle"] for s in sugg if not s["connected"]]
                 if open_ids:
                     st.button(t("connect_all", n=len(open_ids)) if len(open_ids) > 1 else t("connect_one"),
-                              width="stretch", on_click=session.set_selected, args=(selected + open_ids,))
+                              width="stretch", on_click=session.set_selected_ui, args=(selected + open_ids,))
                 for s in sugg:
                     # gleiche Karte wie bei den Bundles: ganze Fläche klickbar, Häkchen = verbunden
                     with st.container(key=f"card-on-sg-{key_of(s['bundle'])}"):
@@ -812,8 +815,6 @@ def view_proposal() -> None:
     col_in, col_studio = st.columns([1.3, 1], gap="large")
     with col_in, st.container(key="kb-panel-input"):
         st.markdown(f'<p class="kb-col-title">{t("input_title")}</p>', unsafe_allow_html=True)
-        if not selected:
-            st.markdown(f'<div class="kb-empty">{t("need_bundle")}</div>', unsafe_allow_html=True)
         tab_text, tab_file = st.tabs([t("tab_text"), t("tab_file")], key=f"tabs_in_{sid}")
         with tab_text:
             text = st.text_area(t("text_label"), key=f"chat_text_{sid}", height=220, placeholder=t("text_ph"),
@@ -828,6 +829,13 @@ def view_proposal() -> None:
             except Exception as exc:
                 st.error(t("save_failed", err=exc))
         saved = input_bar("proposal")
+        st.markdown(f'<p class="kb-col-title kb-step2">{t("make_title")}</p>', unsafe_allow_html=True)
+        if not selected:
+            with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+                st.markdown(f'<span class="kb-meta">{t("need_bundle")}</span>', unsafe_allow_html=True)
+                st.button(t("change_sources"), key="prop_go_sources", type="tertiary", on_click=go, args=("sources",))
+        if not saved:
+            st.markdown(f'<div class="kb-empty">{t("need_input")}</div>', unsafe_allow_html=True)
         if saved:
             prompt = t("prompt")
             if runner.available():
@@ -852,7 +860,7 @@ def view_proposal() -> None:
         st.markdown(f'<div class="kb-meta">{t("input_footer")}</div>', unsafe_allow_html=True)
 
     with col_studio, st.container(key="kb-panel-results"):
-        st.markdown(f'<p class="kb-col-title">{t("studio")}</p>', unsafe_allow_html=True)
+        st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>', unsafe_allow_html=True)
         any_file = False
         for code, label, fname, hint in ARTIFACTS:
             path = out_dir / fname
