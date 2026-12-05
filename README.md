@@ -1,24 +1,45 @@
-# START Stuttgart AI Hackathon × Capgemini – Team Marlon & Jona
+# Proposal Intelligence – Team Marlon & Jona
 
-> **Case:** 1 · Proposal Intelligence (Capgemini) · **Ein Satz:** _(Problem und Lösung in einem Satz)_
+> **Case 1 · Capgemini.** Wissen von 3C liegt in vielen einzelnen „Knowledge Bundles“. Unsere Plattform macht daraus einen Katalog, aus dem jede:r per Klick die passenden Bundles mit dem eigenen KI-Agenten verbindet – und der Agent sieht dabei nur, was die Person sehen darf.
+
+## Was die Lösung macht
+1. **Anmelden und Bundles wählen.** Im Katalog die eigene Rolle wählen (z. B. Bid Managerin Ferrostahl), ein Thema eintippen. Die Plattform schlägt passende Bundles vor, ein Klick verbindet sie.
+2. **Ausschreibung einfügen.** Text oder Datei in die Oberfläche geben. Sie zeigt eine Zeile, die man in den Agenten (OpenCode) kopiert.
+3. **Der Agent kombiniert die Bundles.** Unser Skill `bundles-kombinieren` sucht in allen verbundenen Bundles, verknüpft Kundenwissen mit dem Portfolio und belegt jede Aussage mit ihrer Quelle.
+4. **Ergebnis: das Angebot.** A Kundenpräsentation (HTML), B interne Bid Note, C Quellenkarte, D Denkschritte – abgelegt in `solution/ausgaben/` und im Studio der Oberfläche lesbar.
+5. **Zugriff ist immer geschützt.** Wer für einen anderen Kunden arbeitet, sieht nichts Vertrauliches und keine Personendaten. Jeder Zugriff steht mit Grund im Protokoll.
+
+```
+Oberfläche (Streamlit) ──schreibt──▶ Sitzung: Rolle + verbundene Bundles
+                                          │ wird bei jedem Aufruf neu gelesen
+OpenCode + Skill ──MCP──▶ Werkzeuge ──▶ Zugriffsprüfung (policy.yaml) ──▶ Bundles (registry.yaml)
+```
+
+**Warum der Schutz hält:** Die Prüfung sitzt in den Werkzeugen, nicht im Prompt. Der Agent kann seine Rolle nicht ändern und die Dateien nicht direkt lesen. Rollen und Regeln sind Daten in `policy.yaml`, neue Bundles ein Eintrag in `registry.yaml` – ohne Codeänderung.
 
 ## Starten
 ```bash
-# Mac/Linux:  python3 -m venv .venv && source .venv/bin/activate
-# Windows:    python -m venv .venv; .venv\Scripts\Activate.ps1
+python3 -m venv .venv && source .venv/bin/activate   # Windows: python -m venv .venv; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-streamlit run solution/app.py   # Oberfläche: Persona wählen, Bundles verbinden, Konzepte lesen, Zugriffslog
-opencode                        # Agent: nutzt die Bundles über MCP und den Skill bundles-kombinieren
+streamlit run solution/app.py     # Katalog und Studio im Browser
+opencode                          # Agent, im Repo-Ordner starten (braucht einen Modell-Key)
 ```
-Alles im **Repo-Ordner** und mit aktivierter `.venv` starten. `opencode.json` ruft den MCP-Server mit `python` auf, und so zeigt `python` auf jedem Rechner auf die richtige Umgebung.
+Alles im Repo-Ordner mit aktivierter `.venv` starten, dann findet OpenCode unseren MCP-Server.
 
-Ausschreibung oder Situation: in der Oberfläche einfügen oder hochladen, dann die angezeigte Zeile in OpenCode einfügen. Der Agent sieht nur verbundene Bundles und nur, was die Persona darf. `opencode.json` sperrt außerdem für den Agenten: Lesen von `bundles/` und `solution/.state/` (Sitzung, Zugriffslog), Shell, Glob, Grep und Schreiben außerhalb von `solution/ausgaben/`. So kann er auch auf Anweisung weder Policy noch Persona ändern. Als Skill ist nur `bundles-kombinieren` erlaubt.
+Nützlich:
+- Bundle registrieren: `cd solution && python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
+- Suchen als Rolle: `python -m kb.cli search "clean core" --persona teodoro-landvik`
+- Angebot + Gegentest erzeugen und prüfen: `python solution/evidence/run_t5.py --model <anbieter/modell>`
 
-Bundle registrieren (Betreiber, keine Codeänderung): `cd solution && python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
-Prüfen: `python -m kb.cli list` · `python -m kb.cli search "clean core" --persona <persona-id>`
-
-## Was die Lösung macht
-_(am Tag eintragen: Kern-Workflow in 3–5 Schritten)_
+## Wo liegt was
+| | |
+|---|---|
+| `solution/app.py` | Oberfläche (Katalog, Eingabe, Studio, Zugriffsprotokoll) |
+| `solution/kb/` | Plattform: Bundles laden, Suche, Zugriffsprüfung, Schwärzung, MCP-Server |
+| `solution/policy.yaml` · `registry.yaml` | Rollen und Regeln · registrierte Bundles |
+| `solution/.opencode/skills/` | Skill `bundles-kombinieren` |
+| `solution/evidence/T1–T5` | Nachweise je Aufgabe, aus echten Läufen erzeugt |
+| `solution/evidence/T4/zugriffsregel.md` | Zugriffsregel auf einer Seite |
 
 ## Quellen & Hilfsmittel
 Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender Code benannt.
