@@ -136,6 +136,41 @@ def find_totals(text: str) -> list[tuple[float, str]]:
     return out
 
 
+# Beträge, die nicht unser Preis sind: Budgets und Investitionen des Kunden, Initiativen, Umsätze.
+# Wortstämme, damit auch „Kundenbudget“, „Budgetzahlen“ oder „Initiativen-Bewertung“ passen.
+CONTEXT_RE = re.compile(r"budget|capex|investition|invest|initiative|beantragt|umsatz|revenue|turnover|"
+                        r"programm|program\b|genehmigt|bewilligt|approved|marge|margin|verlust", re.I)
+# Woran man in B einen Angebotspreis erkennt.
+OFFER_RE = re.compile(r"angebotspreis|angebotswert|angebotssumme|gesamtpreis|festpreis|vertragswert|auftragswert|"
+                      r"\btcv\b|honorar|unser preis|wir bieten|offer(?:ed)? price|contract value|total price|\bfee\b", re.I)
+
+
+def _segments(text: str) -> list[str]:
+    """Zusammenhang eines Betrags: Zeile, Listenpunkt oder Tabellenzeile (A ist HTML, B Markdown)."""
+    plain = text
+    if "<" in text:
+        plain = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S | re.I)
+        plain = re.sub(r"</(tr|p|li|h\d|div|td)>|<br\s*/?>", "\n", plain, flags=re.I)
+        plain = re.sub(r"<[^>]+>", " ", plain)
+    # Ganze Zeilen, nicht Sätze: „EUR 4,2 Mio. Budget“ würde sonst nach „Mio.“ getrennt.
+    return [line for line in plain.splitlines() if line.strip()]
+
+
+def offer_totals(text: str, need_offer_word: bool) -> tuple[list[tuple[float, str]], list[str]]:
+    """Beträge, die als Vertragswert gelten, und die übergangenen (Budgets, Kontext).
+    need_offer_word: In B zählt ein Betrag nur mit Angebotsbezug im selben derselben Zeile."""
+    totals, skipped = [], []
+    for seg in _segments(text):
+        found = find_totals(re.sub(r"\s+", " ", seg))
+        if not found:
+            continue
+        if CONTEXT_RE.search(seg) or (need_offer_word and not OFFER_RE.search(seg)):
+            skipped += [s for _, s in found]
+        else:
+            totals += found
+    return totals, skipped
+
+
 def check(texts: dict[str, str], platform, persona: str | None, can_read) -> tuple[list, dict]:
     """texts: {'A': html, 'B': markdown}. Rückgabe: (findings [(stufe, text)], stats)."""
     findings: list[tuple[str, str]] = []
@@ -143,9 +178,18 @@ def check(texts: dict[str, str], platform, persona: str | None, can_read) -> tup
     r = rules(platform, persona, can_read)
     plain = {k: _plain(v) for k, v in texts.items() if v}
     rates = [(k, v, s) for k, t in plain.items() for v, s in find_day_rates(t)]
-    totals = [(k, v, s) for k, t in plain.items() for v, s in find_totals(t)]
+    # Vertragswert: Beträge in A (geht an den Kunden), in B nur mit Angebotsbezug.
+    # Budgets und Investitionen des Kunden sind Kontext, nicht unser Preis.
+    totals, skipped = [], []
+    for k, t in texts.items():
+        if t:
+            tot, sk = offer_totals(t, need_offer_word=(k != "A"))
+            totals += [(k, v, s) for v, s in tot]
+            skipped += sk
     stats["Tagessätze"] = len(rates)
-    if not rates and not totals:
+    if skipped:
+        stats["Beträge ohne Angebotsbezug"] = len(skipped)
+    if not rates and not totals and not skipped:
         return findings, stats
     if not r["bands"]:
         findings.append(("warn", "Preise gefunden, aber in den sichtbaren Bundles keine Tagessatz-Spannen "
@@ -185,4 +229,9 @@ def check(texts: dict[str, str], platform, persona: str | None, can_read) -> tup
         if r["review"] and top_v > r["review"][0] and "deal desk" not in b_text:
             findings.append(("warn", f"Über EUR {_eur(r['review'][0])} prüft der Deal Desk jedes Angebot "
                                      f"({r['review'][1]}). Die Bid Note erwähnt das nicht."))
+    elif skipped:
+        examples = ", ".join(f"„{s}“" for s in list(dict.fromkeys(skipped))[:3])
+        findings.append(("warn", f"Kein Angebotspreis genannt, die Freigabestufe ist erst prüfbar, wenn der Preis feststeht. "
+                                 f"{len(skipped)} Beträge in B sind Budgets oder Kontext des Kunden und zählen nicht als "
+                                 f"Vertragswert (z. B. {examples})."))
     return findings, stats
