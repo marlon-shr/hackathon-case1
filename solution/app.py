@@ -138,6 +138,11 @@ personas = access.personas()
 sess = session.load()
 
 
+def pick_persona(pid: str) -> None:
+    st.session_state["persona_pick"] = pid
+    on_persona_change()
+
+
 def on_persona_change() -> None:
     """Wechsel = neue session_id, leere Auswahl, leerer Chat."""
     pick = st.session_state.get("persona_pick")
@@ -257,8 +262,10 @@ if sess.get("persona") not in personas:
 # ---------------------------------------------------------------- Kopfzeile: Logo | Navigation | Persona + Zahnrad
 VIEWS = ["home", "sources", "graph", "proposal", "access"]
 head_l, head_m, head_r = st.columns([1, 1.6, 1], vertical_alignment="center")
-with head_l:
+with head_l, st.container(key="kb-logo"):
     st.markdown(logo_html(40), unsafe_allow_html=True)
+    # unsichtbarer Button über dem Logo: Klick führt immer zur Startseite
+    st.button(t("nav_home"), key="logo_home", type="tertiary", on_click=go, args=("home",))
 with head_m, st.container(horizontal=True, horizontal_alignment="center", key="kb-nav-wrap"):
     st.segmented_control("Navigation", VIEWS, format_func=lambda v: t(f"nav_{v}"), default="home", required=True,
                          key="view", bind="query-params", label_visibility="collapsed")
@@ -267,11 +274,16 @@ with head_r, st.container(horizontal=True, horizontal_alignment="right", vertica
     ids = list(personas)
     current = sess.get("persona") if sess.get("persona") in personas else None
     me = personas.get(current or "", {})
-    st.selectbox(t("signed_in_as"), ids, index=ids.index(current) if current else None, key="persona_pick",
-                 format_func=lambda pid: persona_label(personas[pid]), placeholder=t("pick_persona"),
-                 on_change=on_persona_change, label_visibility="collapsed", width=270,
-                 help=f'{t("signed_in_as")}: {me.get("name", "")} · {me.get("role", "")}' if me else None,
-                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)) or chat.any_running())
+    # Auswahlmenü statt Suchfeld: Personas nur anklicken, nicht tippen
+    busy_any = any(runner.is_running(k) for k in list(runner.RUNS)) or chat.any_running()
+    with st.popover(persona_label(me) if me else t("pick_persona"), icon=":material/person:", width=270,
+                    key="kb-persona-menu", disabled=busy_any,
+                    help=f'{t("signed_in_as")}: {me.get("name", "")} · {me.get("role", "")}' if me else None):
+        st.markdown(f'<p class="kb-pop-title">{t("signed_in_as")}</p>', unsafe_allow_html=True)
+        for pid in ids:
+            st.button(persona_label(personas[pid]), key=f"pick_{pid}", width="stretch",
+                      type="primary" if pid == current else "tertiary", disabled=pid == current,
+                      on_click=pick_persona, args=(pid,))
     if current:
         with st.popover("", icon=":material/visibility:", help=t("what_can_i_see"), key="kb-rechte"):
             st.markdown(f'<p class="kb-pop-title">{t("what_can_i_see")}</p>', unsafe_allow_html=True)
@@ -472,15 +484,18 @@ def chat_panel() -> None:
                     st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))
         # Aktive Ausschreibung (liest der Agent über read_input) oder Upload direkt hier
         if not input_bar("chat"):
-            with st.expander(t("attach_input"), key="exp_attach"):
+            with st.container(key="kb-attach"):
+                st.markdown(f'<p class="kb-attach-title">{t("attach_input")}</p>', unsafe_allow_html=True)
                 up = st.file_uploader(t("file_label"), type=["md", "txt"], key=f"chat_attach_{sid}",
                                       label_visibility="collapsed")
-                if up and st.button(t("provide"), key="chat_attach_save"):
-                    try:
-                        session.set_input(up.name, up.getvalue().decode("utf-8", errors="replace"))
-                        st.rerun()
-                    except Exception as exc:
-                        st.error(t("save_failed", err=exc))
+                if up:
+                    with st.container(horizontal=True, horizontal_alignment="center"):
+                        if st.button(t("provide"), key="chat_attach_save", type="primary"):
+                            try:
+                                session.set_input(up.name, up.getvalue().decode("utf-8", errors="replace"))
+                                st.rerun()
+                            except Exception as exc:
+                                st.error(t("save_failed", err=exc))
         # Was gerade verbunden ist – der Agent sieht nur das
         names = " · ".join(bundle_title(b) for b in selected) or t("none_connected")
         with st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center",
