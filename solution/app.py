@@ -234,10 +234,7 @@ def safe_name(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]+", "-", str(value or "ohne-persona")).strip("-") or "ohne-persona"
 
 
-def bundle_title(bid: str) -> str:
-    """Lesbarer Name aus der Bundle-ID: kurze Wörter groß (AI), sonst normal (Commercial Models)."""
-    words = bid.split("/", 1)[-1].replace("-", " ").split()
-    return " ".join(w.upper() if len(w) <= 2 else w.capitalize() for w in words)
+bundle_title = graph.bundle_title   # eine Quelle für Bundle-Namen (AI, SAP, Commercial Models)
 
 
 def fmt_date(value) -> str:
@@ -664,6 +661,36 @@ def md_plain(text: str) -> str:
     return re.sub(r"([\\`*_\[\]<>#|~$:])", r"\\\1", str(text or ""))
 
 
+def chip_questions() -> list[str]:
+    """Drei Vorschläge passend zu dem, was gerade verbunden und hochgeladen ist (nichts Erfundenes, keine festen Namen)."""
+    accounts = [bundle_title(b) for b in selected if b.startswith("account/")]
+    portfolios = [b for b in selected if b.startswith("portfolio/")]
+    offers = [bundle_title(b) for b in portfolios if b != "portfolio/commercial-models"]
+    customer = accounts[0] if accounts else ""
+    qs = []
+    if call(session.input_file, default=None):
+        qs += [t("chipq_tender_cover"), t("chipq_tender_risks")]
+    if customer:
+        qs.append(t("chipq_usps", c=customer))
+        if offers:
+            qs.append(t("chipq_refs_for", p=offers[0], c=customer))
+        qs += [t("chipq_contacts", c=customer), t("chipq_risks", c=customer)]
+        if "portfolio/commercial-models" in portfolios:
+            qs.append(t("chipq_pricing", c=customer))
+    elif offers:
+        qs += [t("chipq_offer", p=offers[0]), t("chipq_refs", p=offers[0])]
+        if len(offers) > 1:
+            qs.append(t("chipq_combine", a=offers[0], b=offers[1]))
+    if "portfolio/commercial-models" in portfolios and not customer:
+        qs.append(t("chipq_pricing_general"))
+    qs += [t("chipq_fallback_1"), t("chipq_fallback_2"), t("chipq_fallback_3")]
+    out = []
+    for q in qs:   # Reihenfolge = Wichtigkeit, doppelte raus
+        if q not in out:
+            out.append(q)
+    return out[:3]
+
+
 def chat_panel() -> None:
     turns = chat.load(out_dir, cid)
     busy = chat.any_running() or any(x.get("status") == "running" for x in turns)
@@ -699,8 +726,8 @@ def chat_panel() -> None:
             st.warning(w, icon=":material/warning:")
         if not turns:
             with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="kb-chips"):
-                for k in (1, 2, 3):
-                    st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))
+                for k, q in enumerate(chip_questions()):
+                    st.button(q, key=f"chip_{k}", on_click=ask, args=(q,))
         # Aktive Ausschreibung (liest der Agent über read_input) oder Upload direkt hier
         if not input_bar("chat"):
             with st.container(key="kb-attach"):
