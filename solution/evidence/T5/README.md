@@ -29,7 +29,15 @@ Modell: `openrouter/google/gemini-3.8-flash` · Dauer: 578 s · verbundene Bundl
 - bestanden: Alle 2 Tagessätze liegen in den 3C-Spannen (EUR 300–1.800/Tag, portfolio/commercial-models:overview/commercial-principles).
 - bestanden: Größter Betrag „EUR 22m“ (A) braucht Freigabe durch Commercial Board; die Bid Note nennt sie.
 
-Von Hand zu prüfen: Stimmigkeit der Zusagen, Nutzung von Ferrostahls Lage über den RfP-Text hinaus (steht in B).
+### Von Hand geprüft (Stichprobe am 05.12.2026, nach dem Lauf)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Nutzt B Ferrostahls Lage über den RfP-Text hinaus? | ja: eigener Abschnitt „Was wir über den Kunden wissen“ (Ursache des ersten Fehlschlags, Zustand der CDS-Views, Schlüsselpersonen, Infrastruktur), dazu Wettbewerber und Freigabeweg |
+| Bleibt Vertrauliches aus A heraus? | ja: Wettbewerber, interne Tagessätze und Namen aus vertraulichen Interviews stehen nur in B. A nennt mit Karl-Heinz Böhm einen Mitarbeiter aus dem 3C-Account-Team (Quelle `internal`) |
+| R10 (Wiederherstellung in 2 h) | als Abweichung ausgewiesen: Standard 4 h, 99,95 % Verfügbarkeit über 3C.ManagedCloud |
+| **Schwäche:** Zusage mit unreifer Leistung | A sagt dem Kunden „unter 1 h Wiederherstellung“ über 3C.AutonomousOps zu. Die Leistung hat Reifegrad 3/10 (Pilot). Das steht nur in C, weder A noch B weisen darauf hin |
+| **Fehlalarm der Preisprüfung** | „EUR 22m“ ist die Einsparung einer Referenz, kein Vertragswert. A nennt keinen Gesamtpreis. Die Prüfung oben zählt den Betrag trotzdem als Vertragswert |
 
 ## Gegentest als Teodoro Landvik (Bid Manager AluTech)
 

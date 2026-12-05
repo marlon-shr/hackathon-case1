@@ -127,6 +127,5 @@ open_concept("portfolio/sap:items/rise-path") → Nicht gefunden oder kein Zugri
 14:52:48  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
 ```
 
-## Noch von Hand zu ergänzen
-- Screenshots aus dem Katalog: Persona, Themensuche mit Vorschlägen, verbundenes Bundle
-- Mitschnitt aus OpenCode: Frage → Antwort zitiert nur verbundene Bundles → Bundle trennen → nächste Antwort ändert sich
+## Nicht beigelegt
+Screenshots der Oberfläche und ein eigener OpenCode-Mitschnitt für T2 liegen nicht bei. Den Ablauf (Thema suchen, Bundle verbinden, fragen, Bundle trennen) zeigen wir live in der Demo. Dass die Auswahl den Agenten begrenzt, belegen die Aufrufe oben: Es sind dieselben Werkzeuge, die OpenCode über MCP nutzt. Echte OpenCode-Läufe mit verbundenen Bundles stehen in [T3](../T3/README.md) und [T5](../T5/README.md).

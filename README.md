@@ -4,11 +4,13 @@
 
 > **Case 1 · Capgemini.** Ein Katalog für die Knowledge Bundles von 3C: Passende Bundles mit einem Klick mit dem eigenen KI-Agenten verbinden. Der Agent sieht dabei nur, was die Person sehen darf.
 
+Alle Daten in diesem Repo sind künstlich (Szenario der Aufgabe, siehe [CASE.md](CASE.md)).
+
 ## Was die Lösung macht
-- **Katalog:** Rolle wählen, Thema eintippen, vorgeschlagene Bundles verbinden. Vor dem Start wird geschätzt, wie viele Tokens und welche Kosten ein Lauf braucht.
-- **Chat und Angebot:** Der Agent kombiniert alle verbundenen Bundles (Skill `bundles-kombinieren`), nennt zu jeder Aussage die Quelle und erstellt aus der Ausschreibung A Präsentation, B Bid Note, C Quellenkarte und D Denkschritte.
+- **Katalog (T1, T2):** Rolle wählen, Thema eintippen (auch auf Deutsch), vorgeschlagene Bundles verbinden. Ohne CLI, Config oder Neustart. Vor dem Start wird geschätzt, wie viele Tokens und welche Kosten ein Lauf braucht.
+- **Chat und Angebot (T3, T5):** Der Agent kombiniert alle verbundenen Bundles (Skill `bundles-kombinieren`), nennt zu jeder Aussage die Quelle und erstellt aus der Ausschreibung A Präsentation, B Bid Note, C Quellenkarte und D Denkschritte.
 - **Wissensnetz:** Alle Bundles als Netz zum Durchsuchen. Konzepte im eigenen Bundle lassen sich direkt bearbeiten.
-- **Zugriffsschutz:** Die Prüfung steckt in den Werkzeugen, nicht im Prompt (`policy.yaml`). Jeder Zugriff wird mit Grund protokolliert. Der Agent hat keinen eigenen Dateizugriff.
+- **Zugriffsschutz (T4):** Die Prüfung steckt in den Werkzeugen, nicht im Prompt (`policy.yaml`). Jede Persona sucht in einem eigenen Index nur mit dem, was sie sehen darf. Jeder Zugriff wird mit Grund protokolliert. Der Agent hat keinen eigenen Dateizugriff.
 
 ```
 Oberfläche (Streamlit) ──▶ Sitzung: Rolle + Bundles
@@ -16,28 +18,37 @@ OpenCode + Skill ──MCP──▶ Werkzeuge ──▶ Zugriffsprüfung (policy
 ```
 
 ## Starten
+Voraussetzungen: Python 3.12, [OpenCode](https://opencode.ai) und ein OpenRouter-Key.
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env              # OPENROUTER_API_KEY und LLM_MODEL eintragen
-streamlit run solution/app.py     # Oberfläche
-opencode                          # Agent, im Repo-Ordner starten
+streamlit run solution/app.py     # Oberfläche, dann http://localhost:8501 öffnen
 ```
 
-## Nachweise
+Chat und Angebot starten OpenCode aus der Oberfläche heraus und geben den Key aus `.env` weiter. Wer OpenCode direkt im Terminal nutzt, startet `opencode` im Repo-Ordner, nachdem der Key gesetzt ist (`export OPENROUTER_API_KEY=…` oder `opencode auth login`). Werkzeuge, Skill und Rechte kommen aus [opencode.json](opencode.json).
+
+Bundle hinzufügen und weitere Befehle: [solution/README.md](solution/README.md).
+
+## Wo was liegt
+
 | | |
 |---|---|
-| `solution/evidence/T1–T5` | Nachweise je Aufgabe, aus echten Läufen |
-| `solution/evidence/T5` | Angebot A–D und Gegentest AluTech |
-| `solution/evidence/T4` | Zugriffsregel, Zugriffsprotokoll, Proben mit Prompt Injection |
-| `solution/policy.yaml` | Rollen und Zugriffsregeln |
-| `solution/evidence/fallen.md` | Fallen in den Daten |
-| `pitch/scorecard.md` | Eigene Scorecard und drei größte Schwächen |
+| [solution/](solution/README.md) | Code, Konfiguration und Übersicht der Abgabe |
+| [solution/evidence/](solution/evidence/) | Nachweise je Aufgabe T1–T5, aus echten Läufen |
+| [solution/evidence/T4/zugriffsregel.md](solution/evidence/T4/zugriffsregel.md) | Zugriffsregel auf einer Seite, technisch in `solution/policy.yaml` |
+| [solution/evidence/T4/access-log-teodoro.json](solution/evidence/T4/access-log-teodoro.json) | Exportiertes Zugriffsprotokoll |
+| [solution/evidence/T5/](solution/evidence/T5/README.md) | Angebot A–D als Delphine Achterberg und Gegentest als Teodoro Landvik |
+| [solution/evidence/fallen.md](solution/evidence/fallen.md) | Fallen in den Daten |
+| [pitch/](pitch/) | Präsentation, Scorecard und unsere drei größten Schwächen |
+| [challenge/](challenge/README.md), [bundles/](bundles/README.md) | Aufgabe und Daten der Veranstalter, unverändert |
+| [docs/](docs/README.md) | Unsere Arbeitsnotizen vom Tag |
 
 ## Quellen & Hilfsmittel
-- **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben. Vorab vorbereitet waren nur Anleitungen für den Coding-Assistenten (`.claude/`, `CLAUDE.md`, `docs/`).
+- **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben. Vorab vorbereitet waren nur Anleitungen für den Coding-Assistenten (`.claude/`, `CLAUDE.md`), der Ablaufplan (`docs/ablaufplan.md`) und leere Vorlagen für Demo-Skript, Pitch und Jury-Checkliste in `pitch/`.
 - **KI beim Entwickeln:** Claude Code (Anthropic)
-- **Modell in der Lösung:** Google Gemini 3.8 Flash über OpenRouter (`google/gemini-3.8-flash`). Frühere Läufe liefen mit Claude Haiku 5.5.
-- **Bibliotheken und Werkzeuge:** OpenCode (vom Case-Partner), Streamlit, PyYAML, MCP Python SDK, SQLite FTS5
-- **Design:** Layout inspiriert von Google NotebookLM, Wissensnetz von Roam Research. Eigene Umsetzung, Symbole aus Material Symbols. Logo vom Team.
+- **Modell in der Lösung:** Google Gemini 3.8 Flash über OpenRouter (`google/gemini-3.8-flash`). Alle Nachweis-Läufe (T3, T5) liefen damit. In der Oberfläche zusätzlich wählbar: Claude Haiku 5.5 und Claude Sonnet 5.5 (`solution/modelle.yaml`).
+- **Bibliotheken und Werkzeuge:** OpenCode (vom Case-Partner), Streamlit, PyYAML, MCP Python SDK, SQLite FTS5 (in Python enthalten)
+- **Design:** Layout inspiriert von Google NotebookLM, Wissensnetz von Roam Research. Eigene Umsetzung, Symbole aus Material Symbols (in Streamlit enthalten). Logo vom Team.
 - **Daten:** Knowledge Bundles und Ferrostahl-Ausschreibung von Capgemini, unverändert in `bundles/` und `challenge/`

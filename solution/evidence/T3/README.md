@@ -69,7 +69,11 @@ Keine Leistung mit niedrigem Reifegrad zitiert.
 
 1 Leistung(en) mit niedrigem Reifegrad (≤ 4) zitiert – Reifegrad in der Antwort angesprochen: ja
 
-## Von Hand zu prüfen
-- Trennt die Antwort „steht in den Bundles“ von „unsere Empfehlung“?
-- Erklärt sie Reihenfolge, Abhängigkeiten, Betriebs- und Preismodell?
-- Stimmen die Aussagen inhaltlich mit den zitierten Konzepten überein (Stichprobe)?
+## Von Hand geprüft (Frage 1, Stichprobe am 05.12.2026)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Trennt die Antwort „steht in den Bundles“ von „unsere Empfehlung“? | ja: eigene Abschnitte „Proven Facts: What the Bundles State“ und „Our Recommendation“, dazu „Internal Only“ für Vertrauliches |
+| Erklärt sie Reihenfolge, Abhängigkeiten, Betriebs- und Preismodell? | ja: Lose A–C in Phasen mit Bestandsaufnahme als Tor für das einmalige Re-Baselining, Betrieb über 3C.AppRun, Festpreis plus 20 % erfolgsabhängig |
+| Stimmen die Aussagen mit den Konzepten überein? | Stichprobe stimmt: Owner von 3C.CleanCore, „über 1,2 Mio. Objekte analysiert“, „über 180 S/4HANA-Transformationen“, 15–30 % at risk bei 3C.OutcomeShare, Freigabestufen Deal Desk und Commercial Board |
+| **Schwäche:** Reifegrad nicht überall genannt | Für R10 empfiehlt die Antwort 3C.AutonomousOps (Reifegrad 3), ohne den niedrigen Reifegrad zu erwähnen. Die automatische Prüfung oben meldet „angesprochen: ja“, weil das Wort an anderer Stelle vorkommt. Das ist ein Fehlalarm |
