@@ -1,0 +1,20 @@
+# Registrierte Knowledge Bundles. Hinzufügen: python -m kb.cli add <id> <pfad>
+bundles:
+- id: account/alutech
+  path: bundles/account/alutech
+- id: account/ferrostahl
+  path: bundles/account/ferrostahl
+- id: portfolio/ai
+  path: bundles/portfolio/ai
+- id: portfolio/cloud
+  path: bundles/portfolio/cloud
+- id: portfolio/commercial-models
+  path: bundles/portfolio/commercial-models
+- id: portfolio/operations
+  path: bundles/portfolio/operations
+- id: portfolio/robotics
+  path: bundles/portfolio/robotics
+- id: portfolio/sap
+  path: bundles/portfolio/sap
+- id: portfolio/web
+  path: bundles/portfolio/web

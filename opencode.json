@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "bundles": {
+      "type": "local",
+      "command": [
+        "python",
+        "-m",
+        "kb.mcp_server"
+      ],
+      "environment": {
+        "PYTHONPATH": "solution"
+      },
+      "enabled": true
+    }
+  },
+  "skills": {
+    "paths": [
+      "./solution/.opencode/skills"
+    ]
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*bundles/*": "deny",
+      "*bundles\\*": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*bundles/*": "deny",
+      "*bundles\\*": "deny"
+    },
+    "glob": "deny",
+    "grep": "deny",
+    "list": "deny",
+    "bash": "deny",
+    "skill": {
+      "*": "deny",
+      "bundles-kombinieren": "allow"
+    }
+  }
+}

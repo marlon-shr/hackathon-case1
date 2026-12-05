@@ -1,106 +1,89 @@
-"""Proposal Intelligence – Oberfläche (Streamlit), eine Seite, drei Spalten.
+"""Proposal Intelligence – Oberfläche: eine Seite, drei Spalten (Quellen | Eingabe | Studio).
 
-Quellen | Chat | Studio (Prinzip wie NotebookLM, eigenes Design).
-Zugriff auf Bundles nur über die Schnittstelle core/api.py (gefiltert).
-Start: streamlit run app.py  (im Ordner solution/)
+Prinzip wie NotebookLM, eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
+Persona und Bundle-Auswahl landen in .state/session.json und gelten beim nächsten
+Werkzeugaufruf des OpenCode-Agenten – ohne CLI, Config oder Neustart.
+Alle Inhalte kommen über kb.tools, also mit denselben Rechten und demselben Log wie der Agent.
 """
 from __future__ import annotations
 
-import datetime as dt
+import json
 import re
+import sys
+from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
 
-from ui.session import PolicyError, load_personas, new_session_id, write_session
+sys.path.insert(0, str(Path(__file__).parent))
 
 st.set_page_config(page_title="Proposal Intelligence", layout="wide", initial_sidebar_state="collapsed")
 
-# ---------------------------------------------------------------- Schnittstelle
-API_NOTE = ""
 try:
-    from core import api  # Jonas echte Schicht
-except ModuleNotFoundError:
-    from core import api_stub as api
-    API_NOTE = "Attrappe aktiv: Die echte Schnittstelle (core/api.py) fehlt noch."
-except Exception as exc:  # echtes Modul vorhanden, aber fehlerhaft
-    from core import api_stub as api
-    API_NOTE = f"Schnittstelle konnte nicht geladen werden, Attrappe aktiv ({type(exc).__name__}: {exc})."
+    from kb import access, session, tools  # noqa: E402
+    from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
+    platform = get_platform()
+except Exception as exc:  # Demo darf nie mit Traceback enden
+    st.error("Die Bundles konnten nicht geladen werden.")
+    st.caption(f"{type(exc).__name__}: {exc}")
+    st.stop()
 
-
-def call(fn, *args, default=None, **kwargs):
-    """Ruft die Schnittstelle auf und meldet Fehler verständlich statt mit Traceback."""
-    try:
-        return fn(*args, **kwargs)
-    except Exception as exc:
-        st.error(f"Das hat nicht geklappt: {fn.__name__} ist fehlgeschlagen.")
-        st.caption(f"{type(exc).__name__}: {exc}")
-        return default
-
-
-def is_error(result) -> bool:
-    return not isinstance(result, dict) or "error" in result or "fehler" in result
-
-
-# ---------------------------------------------------------------- Stil
-css = Path(__file__).with_name("ui").joinpath("style.css")
+css = SOLUTION_DIR / "ui" / "style.css"
 if css.exists():
     st.markdown(f"<style>{css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
+KIND_LABEL = {"account": "Kunden", "portfolio": "Portfolios"}
+UPLOAD_DIR = session.STATE_DIR / "eingaben"
+UID_RE = re.compile(r"\*\*(.+?)\*\* `([^`]+:[^`]+)`(?: · ([^·\n]*))?")
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
+
+
+def call(fn, *args, default=None, **kwargs):
+    """Werkzeug aufrufen, Fehler als verständlichen Satz zeigen statt als Traceback."""
+    try:
+        return fn(*args, **kwargs)
+    except Exception as exc:
+        st.error("Das hat nicht geklappt. Bitte noch einmal versuchen.")
+        st.caption(f"{getattr(fn, '__name__', 'Aufruf')}: {type(exc).__name__}: {exc}")
+        return default
+
+
+def bundle_title(bid: str) -> str:
+    return bid.split("/", 1)[-1].replace("-", " ").title()
+
+
+def parse_items(markdown: str) -> list[tuple[str, str, str]]:
+    """(Titel, uid, Typ) aus der Textausgabe der Werkzeuge."""
+    return [(t, uid, (typ or "").strip()) for t, uid, typ in UID_RE.findall(markdown or "")]
+
+
+def persona_label(p: dict) -> str:
+    teams = ", ".join(bundle_title(t) for t in (p.get("teams") or [])) or "ohne Team"
+    return f"{p.get('name', '?')} · {teams}"
+
 
 # ---------------------------------------------------------------- Sitzung
-def save_session() -> None:
-    try:
-        write_session(st.session_state.session)
-    except Exception as exc:  # Demo darf nie abstürzen
-        st.error(f"Sitzung konnte nicht gespeichert werden, OpenCode sieht die Auswahl nicht: {exc}")
-
-
-def start_session(persona_id: str | None) -> None:
-    """Neue Sitzung: neue session_id, keine Bundles, leerer Chat."""
-    st.session_state.session = {"session_id": new_session_id(), "persona": persona_id, "bundles": []}
-    st.session_state.chat = []
-    save_session()
-
-
-if "session" not in st.session_state:
-    start_session(None)  # überschreibt eine alte session.json: nichts bleibt aus früheren Läufen offen
-
-session = st.session_state.session
+personas = access.personas()
+sess = session.load()
 
 
 def on_persona_change() -> None:
-    start_session(st.session_state.persona_pick)
+    """Wechsel = neue session_id, leere Auswahl, leerer Chat."""
+    pick = st.session_state.get("persona_pick")
+    if pick:
+        session.start(pick)
+        for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_"))]:
+            del st.session_state[k]
+        st.toast(f"Neue Sitzung für {personas[pick]['name']} gestartet.")
 
 
-def toggle_bundle(bid: str) -> None:
-    chosen = set(session["bundles"])
-    if st.session_state.get(f"chk_{session['session_id']}_{bid}"):
-        chosen.add(bid)
-    else:
-        chosen.discard(bid)
-    session["bundles"] = sorted(chosen)
-    save_session()
+def set_connected(bid: str, on: bool) -> None:
+    (session.connect if on else session.disconnect)(bid)
 
 
-def add_bundle(bid: str) -> None:
-    st.session_state[f"chk_{session['session_id']}_{bid}"] = True
-    toggle_bundle(bid)
-
-
-def fmt_date(value: str) -> str:
-    try:
-        return dt.date.fromisoformat(str(value)[:10]).strftime("%d.%m.%Y")
-    except ValueError:
-        return "unbekannt"
-
-
-# ---------------------------------------------------------------- Nebenansicht
-LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]*\)")
-
-
-def push_view(bundle: str, cid: str) -> None:
-    st.session_state.viewer.append((bundle, cid))
+# ---------------------------------------------------------------- Nebenansicht (gefiltert)
+def push_view(uid: str) -> None:
+    st.session_state.viewer.append(uid)
 
 
 def pop_view() -> None:
@@ -108,165 +91,189 @@ def pop_view() -> None:
         st.session_state.viewer.pop()
 
 
-@st.dialog("Konzept", width="large", position="right")
+@st.dialog("Konzept lesen", width="large", position="right")
 def concept_view() -> None:
     stack = st.session_state.get("viewer") or []
     if not stack:
-        st.markdown('<div class="pi-empty">Kein Konzept ausgewählt.</div>', unsafe_allow_html=True)
         return
-    bundle, cid = stack[-1]
-    doc = call(api.open_concept, session, bundle, cid, default={"error": "Fehler"})
+    uid = stack[-1]
     if len(stack) > 1:
         st.button("Zurück", on_click=pop_view, key=f"back_{len(stack)}")
-    if is_error(doc):
-        st.warning("Dieses Konzept ist nicht verfügbar.")
-        st.caption(f"{bundle} / {cid}")
+    text = call(tools.open_concept, uid, default=tools.NOT_AVAILABLE)
+    if text.startswith("#"):
+        # relative Links funktionieren im Browser nicht → als Text, unten zum Folgen
+        st.markdown(MD_LINK_RE.sub(r"\1", text))
+    else:
+        st.info(text)
         return
-    fm = doc.get("frontmatter") or {}
-    st.markdown(f"### {fm.get('title', doc['id'])}")
-    st.caption(f"{doc['bundle']} / {doc['id']}")
-    pills = []
-    for key, label in (("type", "Typ"), ("sensitivity", "Sensitivität"), ("maturity", "Reifegrad"),
-                       ("status", "Artikelstatus"), ("owner", "Owner")):
-        if fm.get(key) not in (None, ""):
-            pills.append(f'<span class="pi-pill">{label}: {fm[key]}</span>')
-    stale = fm.get("stale_after")
-    if stale and str(stale)[:10] < dt.date.today().isoformat():
-        pills.append(f'<span class="pi-pill warn">Veraltet seit {fmt_date(stale)}</span>')
-    elif stale:
-        pills.append(f'<span class="pi-pill">Gültig bis {fmt_date(stale)}</span>')
-    if pills:
-        st.markdown("".join(pills), unsafe_allow_html=True)
-    if fm.get("description"):
-        st.markdown(f"*{fm['description']}*")
-    # Relative Links funktionieren im Browser nicht → als Text zeigen, unten folgen
-    st.markdown(LINK_RE.sub(r"\1", doc.get("body") or ""))
-    links = doc.get("links") or []
-    if links:
-        st.markdown('<p class="pi-col-title">Verknüpfte Konzepte</p>', unsafe_allow_html=True)
-        for i, link in enumerate(links):
-            st.button(link.get("title") or link["id"], key=f"lnk_{len(stack)}_{i}",
-                      on_click=push_view, args=(link["bundle"], link["id"]), width="stretch")
+    links = call(tools.follow_links, uid, default="") or ""
+    out_part, _, in_part = links.partition("### Wird verlinkt von")
+    for label, part in (("Verweist auf", out_part), ("Wird verlinkt von", in_part)):
+        items = parse_items(part.split("### Verweist auf")[-1])
+        items = [i for i in items if i[1] != uid]
+        if items:
+            st.markdown(f'<p class="kb-col-title">{label}</p>', unsafe_allow_html=True)
+            for n, (title, target, _) in enumerate(items):
+                st.button(title, key=f"lnk_{len(stack)}_{label}_{n}", on_click=push_view,
+                          args=(target,), width="stretch", help=target)
 
 
-def open_concept(bundle: str, cid: str) -> None:
-    st.session_state.viewer = [(bundle, cid)]
+def open_view(uid: str) -> None:
+    st.session_state.viewer = [uid]
     concept_view()
 
 
 # ---------------------------------------------------------------- Kopfzeile
-try:
-    personas = load_personas()
-    policy_error = ""
-except PolicyError as exc:
-    personas, policy_error = [], str(exc)
-by_id = {p["id"]: p for p in personas}
-
 head_l, head_r = st.columns([3, 2], vertical_alignment="center")
 with head_l:
-    st.markdown('<p class="pi-brand">Proposal Intelligence</p>'
-                '<span class="pi-sub">Von der Ausschreibung zum belegten Angebot</span>',
+    st.markdown('<p class="kb-brand">Proposal Intelligence</p>'
+                '<span class="kb-meta">Von der Ausschreibung zum belegten Angebot</span>',
                 unsafe_allow_html=True)
 with head_r:
-    if personas:
-        current = session.get("persona")
-        st.selectbox(
-            "Persona", options=[p["id"] for p in personas], key="persona_pick",
-            index=list(by_id).index(current) if current in by_id else None,
-            placeholder="Persona wählen", label_visibility="collapsed",
-            format_func=lambda pid: f"{by_id[pid]['name']} · {by_id[pid]['team'] or 'ohne Team'}",
-            on_change=on_persona_change,
-        )
-        me = by_id.get(session.get("persona"))
-        if me:
-            role = f" ({me['role']})" if me["role"] else ""
-            st.markdown(f'<div class="pi-who">Angemeldet als: <b>{me["name"]}</b> · '
-                        f'{me["team"] or "ohne Team"}{role}</div>', unsafe_allow_html=True)
-    else:
-        st.warning(f"{policy_error} Bitte config/policy.yaml anlegen.")
+    if not personas:
+        st.warning("Keine Personas gefunden. Bitte solution/policy.yaml prüfen.")
+        st.stop()
+    ids = list(personas)
+    current = sess.get("persona") if sess.get("persona") in personas else None
+    st.selectbox("Persona", ids, index=ids.index(current) if current else None, key="persona_pick",
+                 format_func=lambda pid: persona_label(personas[pid]), placeholder="Persona wählen",
+                 label_visibility="collapsed", on_change=on_persona_change)
+    sess = session.load()
+    if sess.get("persona") in personas:
+        me = personas[sess["persona"]]
+        st.markdown(f'<div class="kb-who">Angemeldet als: <b>{me.get("name")}</b> · '
+                    f'{persona_label(me).split(" · ", 1)[1]}<br><span class="kb-meta">{me.get("role", "")}'
+                    f'</span></div>', unsafe_allow_html=True)
 
-if API_NOTE:
-    st.caption(API_NOTE)
+if platform.errors:
+    st.warning("Hinweise aus der Registry: " + "; ".join(platform.errors))
 
-if not session.get("persona"):
-    st.markdown('<div class="pi-empty">Wähle oben rechts eine Persona. Danach siehst du die Bundles, '
-                'die diese Persona nutzen darf.</div>', unsafe_allow_html=True)
+if sess.get("persona") not in personas:
+    st.markdown('<div class="kb-empty">Wähle oben rechts, wer du bist. Danach siehst du die Bundles, '
+                'die du nutzen darfst, und kannst sie mit deinem Agenten verbinden.</div>',
+                unsafe_allow_html=True)
     st.stop()
 
-# ---------------------------------------------------------------- Drei Spalten
-col_src, col_chat, col_studio = st.columns([1.15, 1.6, 1], gap="large")
+sid = sess.get("session_id") or "-"
+selected = sess.get("selected", [])
+col_src, col_in, col_studio = st.columns([1.2, 1.5, 1.1], gap="large")
 
+# ---------------------------------------------------------------- Quellen
 with col_src:
-    st.markdown('<p class="pi-col-title">Quellen</p>', unsafe_allow_html=True)
-    query = st.text_input("Thema suchen", placeholder="Thema oder Frage, z. B. aus der Ausschreibung",
-                          label_visibility="collapsed")
-    bundles = call(api.list_bundles, session, default=[]) or []
-    known = {b["id"]: b for b in bundles}
-
-    if query.strip():
+    st.markdown('<p class="kb-col-title">Quellen</p>', unsafe_allow_html=True)
+    topic = st.text_input("Thema", key=f"q_topic_{sid}", label_visibility="collapsed",
+                          placeholder="Worum geht es? z. B. ein Thema aus der Ausschreibung")
+    if topic.strip():
         with st.spinner("Suche passende Bundles …"):
-            suggestions = call(api.suggest_bundles, session, query, k=3, default=[]) or []
-        if suggestions:
-            st.caption("Vorschläge")
-            for s in suggestions:
-                with st.container(border=True):
-                    st.markdown(f"**{known.get(s['id'], {}).get('title') or s['id']}**")
-                    if s.get("why"):
-                        st.caption(f"Passend: {s['why']}")
-                    if s["id"] in session["bundles"]:
-                        st.caption("Bereits verbunden")
-                    else:
-                        st.button("Verbinden", key=f"add_{s['id']}", on_click=add_bundle, args=(s["id"],))
+            sugg = call(tools.suggest_bundles, topic, default=[]) or []
+        if not sugg:
+            st.markdown('<div class="kb-empty">In den für dich sichtbaren Bundles passt nichts dazu. '
+                        'Versuch andere oder englische Begriffe.</div>', unsafe_allow_html=True)
         else:
-            st.markdown('<div class="pi-empty">Kein Bundle passt zu diesem Thema.</div>',
-                        unsafe_allow_html=True)
-
-        if session["bundles"]:
-            hits = call(api.search, session, query, k=6, default=[]) or []
+            open_ids = [s["bundle"] for s in sugg if not s["connected"]]
+            if open_ids:
+                st.button(f"Alle {len(open_ids)} Vorschläge verbinden", type="primary", width="stretch",
+                          on_click=session.set_selected, args=(selected + open_ids,))
+            for s in sugg:
+                with st.container(border=True):
+                    c1, c2 = st.columns([4, 2], vertical_alignment="center")
+                    c1.markdown(f"**{bundle_title(s['bundle'])}**  \n"
+                                f"<span class='kb-meta'>{s['hits']} passende Inhalte · z. B. "
+                                f"{' · '.join(s['examples'][:2])}</span>", unsafe_allow_html=True)
+                    if s["connected"]:
+                        c2.markdown("<span class='kb-pill'>verbunden</span>", unsafe_allow_html=True)
+                    else:
+                        c2.button("Verbinden", key=f"sg_{s['bundle']}", on_click=set_connected,
+                                  args=(s["bundle"], True))
+        if selected:
+            hits = parse_items(call(tools.search, topic, None, 6, default="") or "")
             if hits:
-                st.caption("Treffer in verbundenen Bundles")
-                for h in hits:
-                    if st.button(h.get("title") or h["id"], key=f"hit_{h['bundle']}_{h['id']}",
-                                 help=h.get("snippet"), width="stretch"):
-                        open_concept(h["bundle"], h["id"])
+                st.markdown('<p class="kb-col-title">Treffer in verbundenen Bundles</p>', unsafe_allow_html=True)
+                for n, (title, uid, typ) in enumerate(hits):
+                    if st.button(title, key=f"hit_{n}_{uid}", width="stretch", help=f"{uid} · {typ}"):
+                        open_view(uid)
 
-    st.caption(f"Alle Bundles · {len(session['bundles'])} von {len(bundles)} verbunden")
-    if not bundles:
-        st.markdown('<div class="pi-empty">Noch keine Bundles registriert.</div>', unsafe_allow_html=True)
-    groups: dict[str, list] = {}
-    for b in bundles:
-        groups.setdefault(b["id"].split("/")[0], []).append(b)
-    for group, items in groups.items():
-        st.markdown(f'<p class="pi-col-title">{group.capitalize()}</p>', unsafe_allow_html=True)
-        for b in items:
-            with st.container(border=True):
-                key = f"chk_{session['session_id']}_{b['id']}"
-                if key not in st.session_state:
-                    st.session_state[key] = b["id"] in session["bundles"]
-                st.checkbox(f"**{b.get('title') or b['id']}**", key=key,
-                            on_change=toggle_bundle, args=(b["id"],))
-                st.markdown(f'<div class="pi-empty" style="padding:0">'
-                            f'{b.get("description") or "Keine Beschreibung hinterlegt."}</div>',
-                            unsafe_allow_html=True)
-                st.markdown(f'<div class="pi-meta">{b.get("team") or "Team unbekannt"} · '
-                            f'{b.get("concepts", 0)} Konzepte · Stand {fmt_date(b.get("updated", ""))}</div>',
-                            unsafe_allow_html=True)
+    with st.expander("Konzept per ID öffnen"):
+        cid = st.text_input("ID", key=f"pv_id_{sid}", label_visibility="collapsed",
+                            placeholder="bundle:pfad, z. B. aus einer Antwort des Agenten")
+        if st.button("Öffnen", disabled=not cid.strip(), key="pv_open"):
+            open_view(cid.strip())
 
-with col_chat:
-    st.markdown('<p class="pi-col-title">Chat</p>', unsafe_allow_html=True)
-    if session["bundles"]:
-        st.markdown(f'<div class="pi-empty">OpenCode nutzt jetzt {len(session["bundles"])} Bundle(s): '
-                    f'{", ".join(session["bundles"])}.<br>Der Chat in der Oberfläche folgt. Bis dahin '
-                    f'direkt in OpenCode fragen, die Auswahl gilt sofort.</div>', unsafe_allow_html=True)
-    else:
-        st.markdown('<div class="pi-empty">Verbinde links mindestens ein Bundle. Dann kannst du Fragen '
-                    'stellen oder eine Ausschreibung einfügen.</div>', unsafe_allow_html=True)
-    st.chat_input("Frage stellen (folgt in Runde 2)", disabled=True)
-
-with col_studio:
-    st.markdown('<p class="pi-col-title">Studio</p>', unsafe_allow_html=True)
-    for label in ("Angebotspräsentation", "Interne Bid Note", "Quellenkarte",
-                  "Anforderungs-Check", "Zugriffslog"):
-        st.button(label, key=f"studio_{label}", disabled=True, width="stretch")
-    st.markdown('<div class="pi-empty">Ergebnisse erscheinen hier, sobald das Studio angebunden ist.</div>',
+    infos = call(tools.list_bundles, default=[]) or []
+    st.markdown(f'<p class="kb-meta">{len(selected)} von {len(infos)} Bundles mit deinem Agenten verbunden</p>',
                 unsafe_allow_html=True)
+    groups: dict[str, list] = {}
+    for i in infos:
+        groups.setdefault(i["kind"], []).append(i)
+    for kind, items in groups.items():
+        st.markdown(f'<p class="kb-col-title">{KIND_LABEL.get(kind, kind.title())}</p>', unsafe_allow_html=True)
+        for i in items:
+            with st.container(border=True):
+                lv = i["your_access"]
+                access_txt = ("vollständig" if len(lv) == 3 else "kein Zugriff" if not lv else "nur " + ", ".join(lv))
+                # Key mit Status: sonst überschreibt ein alter Widget-Wert die Auswahl aus session.json
+                on = st.checkbox(f"**{bundle_title(i['id'])}**", value=i["connected"],
+                                 key=f"tg_{sid}_{i['id']}_{i['connected']}", disabled=not i["visible_concepts"])
+                if on != i["connected"]:
+                    set_connected(i["id"], on)
+                    st.rerun()
+                desc = i.get("description") or "Keine Beschreibung hinterlegt."
+                st.markdown(f'<div class="kb-desc">{desc[:160]}{"…" if len(desc) > 160 else ""}</div>'
+                            f'<div class="kb-meta">{i.get("team") or "Team unbekannt"} · {i["concepts"]} Konzepte · '
+                            f'Stand {i.get("updated") or "–"}<br>Für dich sichtbar: {i["visible_concepts"]} '
+                            f'({access_txt})</div>', unsafe_allow_html=True, help=i.get("access_reason"))
+
+# ---------------------------------------------------------------- Eingabe für den Agenten
+with col_in:
+    st.markdown('<p class="kb-col-title">Ausschreibung oder Situation</p>', unsafe_allow_html=True)
+    if not selected:
+        st.markdown('<div class="kb-empty">Verbinde links mindestens ein Bundle. Dein Agent nutzt nur, '
+                    'was hier verbunden ist.</div>', unsafe_allow_html=True)
+    up = st.file_uploader("Datei (.md oder .txt)", type=["md", "txt"], key=f"chat_up_{sid}")
+    text = st.text_area("Oder Text einfügen", key=f"chat_text_{sid}", height=160,
+                        placeholder="Situation, Frage oder Ausschreibungstext")
+    if st.button("Für den Agenten bereitstellen", disabled=not (up or text.strip()), key="chat_save"):
+        try:
+            UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+            raw = up.getvalue().decode("utf-8", errors="replace") if up else text
+            name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
+            target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
+            target.write_text(raw, encoding="utf-8")
+            rel = target.resolve()
+            st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
+                                                    if rel.is_relative_to(REPO_DIR) else rel.as_posix())
+        except Exception as exc:
+            st.error(f"Die Eingabe konnte nicht gespeichert werden: {exc}")
+    saved = st.session_state.get(f"chat_file_{sid}")
+    if saved:
+        st.success("Bereit. Diese Zeile in OpenCode einfügen:")
+        st.code(f"Nutze den Skill bundles-kombinieren für {saved}", language=None)
+    st.markdown('<div class="kb-meta">OpenCode im Repo-Ordner starten. Der Agent sieht nur die verbundenen '
+                'Bundles und nur, was deine Persona darf. Änderungen hier gelten sofort.</div>',
+                unsafe_allow_html=True)
+
+# ---------------------------------------------------------------- Studio
+with col_studio:
+    st.markdown('<p class="kb-col-title">Studio</p>', unsafe_allow_html=True)
+    for label in ("Angebotspräsentation", "Interne Bid Note", "Quellenkarte", "Anforderungs-Check"):
+        st.button(label, key=f"studio_{label}", disabled=True, width="stretch", help="Folgt in Runde 2")
+
+    st.markdown('<p class="kb-col-title" style="margin-top:24px">Zugriffsprotokoll</p>', unsafe_allow_html=True)
+    entries = call(access.read_log, sess.get("session_id"), default=[]) or []
+    allowed = sum(e.get("decision") == "allowed" for e in entries)
+    c1, c2, c3 = st.columns(3)
+    for col, num, label in ((c1, len(entries), "Zugriffe"), (c2, allowed, "erlaubt"),
+                            (c3, len(entries) - allowed, "verweigert")):
+        col.markdown(f"<div class='kb-num'>{num}</div><div class='kb-label'>{label}</div>", unsafe_allow_html=True)
+    if entries:
+        only_denied = st.toggle("Nur Verweigerungen", key=f"pv_denied_{sid}")
+        rows = [e for e in reversed(entries) if not only_denied or e.get("decision") == "denied"]
+        st.dataframe([{"Zeit": e.get("ts", "")[11:], "Aktion": e.get("action"), "Konzept": e.get("concept"),
+                       "Entscheidung": "erlaubt" if e.get("decision") == "allowed" else "verweigert",
+                       "Grund": e.get("reason")} for e in rows], hide_index=True, width="stretch", height=260)
+        st.download_button("Protokoll exportieren (JSON)", json.dumps(entries, ensure_ascii=False, indent=1),
+                           file_name=f"access-log-{sid}-{datetime.now():%H%M}.json", mime="application/json")
+    else:
+        st.markdown('<div class="kb-empty">Noch keine Zugriffe. Jede Suche und jedes Öffnen – von dir oder '
+                    'deinem Agenten – erscheint hier mit Entscheidung und Grund.</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="kb-meta">Sitzung {sid}</div>', unsafe_allow_html=True)

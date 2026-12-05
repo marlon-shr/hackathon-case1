@@ -1,0 +1,61 @@
+# Zugriffs-Policy – Grundlage: docs/plan.md („Zugriffsregel“)
+# Persona hinzufügen oder Regel ändern = nur diese Datei ändern. Kein Neustart nötig.
+#
+# Auswertung je Konzept: erlaubt, wenn MINDESTENS EINE passende Regel die
+# sensitivity freigibt und das Konzept nicht ausnimmt. Nichts passt -> verweigert.
+#
+# who:  all            alle 3C-Mitarbeitenden
+#       team           Persona gehört zum Team genau dieses Bundles
+#       team:<muster>  Persona hat ein Team, das auf <muster> passt
+#       no_team:<m.>   Persona hat KEIN Team, das auf <muster> passt
+#       [ids]          nur diese Personas
+
+personas:
+  delphine-achterberg:
+    name: Delphine Achterberg
+    role: Bid Manager, Account-Team Ferrostahl
+    teams: [account/ferrostahl]
+  teodoro-landvik:
+    name: Teodoro Landvik
+    role: Bid Manager, Account-Team AluTech
+    teams: [account/alutech]
+  claudia-mertens:
+    name: Claudia Mertens
+    role: Lead SAP-Portfolio-Team
+    teams: [portfolio/sap]
+  new-employee:
+    name: Neue:r Mitarbeiter:in
+    role: Neu bei 3C, ohne Team-Zuordnung
+    teams: []
+
+rules:
+  # 1. Portfolios: beschreiben, was 3C verkauft – laut Aufgabe für alle 3C-Mitarbeitenden offen.
+  - bundles: "portfolio/*"
+    who: all
+    levels: all
+    reason: Portfolios sind für alle 3C-Mitarbeitenden offen
+
+  # 2. Eigenes Account: das Team braucht alles, auch Vertrauliches, um ein Angebot zu bauen.
+  - bundles: "account/*"
+    who: team
+    levels: all
+    reason: eigenes Account-Team sieht sein Account vollständig
+
+  # 3. Fremdes Account für Account-Teams: allgemeiner Kontext (Prozesse, Systeme, Glossar)
+  #    ist für Vergleiche und Methodik nützlich. Nie confidential (Konkurrenzschutz).
+  #    Ohne Personen- und Kontaktdaten: Zweckbindung (DSGVO) – die Daten wurden für die
+  #    Betreuung des jeweiligen Kunden erhoben, nicht für dessen Konkurrenten.
+  - bundles: "account/*"
+    who: "team:account/*"
+    levels: [public, internal]
+    exclude_types: [Stakeholder, Stakeholder Assessment, Customer Contacts, Account Team]
+    exclude_paths: ["people/*"]
+    reason: fremdes Account – allgemeiner Kontext, nie vertraulich
+    exclude_reason: Personen- und Kontaktdaten nur für das eigene Account-Team (Zweckbindung)
+
+  # 4. Ohne Account-Team (neue Mitarbeitende, Portfolio-Teams): nur öffentliche Account-Infos.
+  #    Wer an einem Angebot mitarbeitet, wird dem Account-Team zugeordnet (= Datenänderung oben).
+  - bundles: "account/*"
+    who: "no_team:account/*"
+    levels: [public]
+    reason: ohne Account-Zuordnung nur öffentliche Kundeninfos
