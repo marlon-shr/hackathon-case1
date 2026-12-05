@@ -23,12 +23,14 @@
     "read": {
       "*": "allow",
       "*bundles/*": "deny",
-      "*bundles\\*": "deny"
+      "*bundles\\*": "deny",
+      "*.state/*": "deny",
+      "*.state\\*": "deny"
     },
     "edit": {
-      "*": "allow",
-      "*bundles/*": "deny",
-      "*bundles\\*": "deny"
+      "*": "deny",
+      "*solution/ausgaben/*": "allow",
+      "*solution\\ausgaben\\*": "allow"
     },
     "glob": "deny",
     "grep": "deny",

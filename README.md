@@ -12,7 +12,7 @@ opencode                        # Agent: nutzt die Bundles über MCP und den Ski
 ```
 Alles im **Repo-Ordner** und mit aktivierter `.venv` starten. `opencode.json` ruft den MCP-Server mit `python` auf, und so zeigt `python` auf jedem Rechner auf die richtige Umgebung.
 
-Ausschreibung oder Situation: in der Oberfläche einfügen oder hochladen, dann die angezeigte Zeile in OpenCode einfügen. Der Agent sieht nur verbundene Bundles und nur, was die Persona darf. `opencode.json` sperrt außerdem das direkte Lesen von `bundles/` sowie Shell, Glob und Grep, und als Skill ist nur `bundles-kombinieren` erlaubt.
+Ausschreibung oder Situation: in der Oberfläche einfügen oder hochladen, dann die angezeigte Zeile in OpenCode einfügen. Der Agent sieht nur verbundene Bundles und nur, was die Persona darf. `opencode.json` sperrt außerdem für den Agenten: Lesen von `bundles/` und `solution/.state/` (Sitzung, Zugriffslog), Shell, Glob, Grep und Schreiben außerhalb von `solution/ausgaben/`. So kann er auch auf Anweisung weder Policy noch Persona ändern. Als Skill ist nur `bundles-kombinieren` erlaubt.
 
 Bundle registrieren (Betreiber, keine Codeänderung): `cd solution && python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
 Prüfen: `python -m kb.cli list` · `python -m kb.cli search "clean core" --persona <persona-id>`

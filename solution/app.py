@@ -7,6 +7,7 @@ Alle Inhalte kommen über kb.tools, also mit denselben Rechten und demselben Log
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -33,7 +34,7 @@ if css.exists():
     st.markdown(f"<style>{css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 KIND_LABEL = {"account": "Kunden", "portfolio": "Portfolios"}
-UPLOAD_DIR = session.STATE_DIR / "eingaben"
+UPLOAD_DIR = SOLUTION_DIR / "eingaben"  # nicht in .state: das darf der Agent nicht lesen
 UID_RE = re.compile(r"\*\*(.+?)\*\* `([^`]+:[^`]+)`(?: · ([^·\n]*))?")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
 
@@ -46,6 +47,19 @@ def call(fn, *args, default=None, **kwargs):
         st.error("Das hat nicht geklappt. Bitte noch einmal versuchen.")
         st.caption(f"{getattr(fn, '__name__', 'Aufruf')}: {type(exc).__name__}: {exc}")
         return default
+
+
+def esc(value) -> str:
+    """Text aus Bundles/Policy vor dem Einbau in HTML entschärfen."""
+    return html.escape(str(value or ""))
+
+
+def masked(entry: dict) -> str:
+    """Verweigerte Konzepte nur mit Bundle zeigen: auch ein Pfad kann Vertrauliches verraten."""
+    uid = str(entry.get("concept") or "")
+    if entry.get("decision") == "allowed":
+        return uid
+    return (uid.split(":", 1)[0] + ":…") if ":" in uid else "…"
 
 
 def bundle_title(bid: str) -> str:
@@ -141,9 +155,9 @@ with head_r:
     sess = session.load()
     if sess.get("persona") in personas:
         me = personas[sess["persona"]]
-        st.markdown(f'<div class="kb-who">Angemeldet als: <b>{me.get("name")}</b> · '
-                    f'{persona_label(me).split(" · ", 1)[1]}<br><span class="kb-meta">{me.get("role", "")}'
-                    f'</span></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="kb-who">Angemeldet als: <b>{esc(me.get("name"))}</b> · '
+                    f'{esc(persona_label(me).split(" · ", 1)[1])}<br><span class="kb-meta">'
+                    f'{esc(me.get("role"))}</span></div>', unsafe_allow_html=True)
 
 if platform.errors:
     st.warning("Hinweise aus der Registry: " + "; ".join(platform.errors))
@@ -179,7 +193,7 @@ with col_src:
                     c1, c2 = st.columns([4, 2], vertical_alignment="center")
                     c1.markdown(f"**{bundle_title(s['bundle'])}**  \n"
                                 f"<span class='kb-meta'>{s['hits']} passende Inhalte · z. B. "
-                                f"{' · '.join(s['examples'][:2])}</span>", unsafe_allow_html=True)
+                                f"{esc(' · '.join(s['examples'][:2]))}</span>", unsafe_allow_html=True)
                     if s["connected"]:
                         c2.markdown("<span class='kb-pill'>verbunden</span>", unsafe_allow_html=True)
                     else:
@@ -218,9 +232,9 @@ with col_src:
                     set_connected(i["id"], on)
                     st.rerun()
                 desc = i.get("description") or "Keine Beschreibung hinterlegt."
-                st.markdown(f'<div class="kb-desc">{desc[:160]}{"…" if len(desc) > 160 else ""}</div>'
-                            f'<div class="kb-meta">{i.get("team") or "Team unbekannt"} · {i["concepts"]} Konzepte · '
-                            f'Stand {i.get("updated") or "–"}<br>Für dich sichtbar: {i["visible_concepts"]} '
+                st.markdown(f'<div class="kb-desc">{esc(desc[:160])}{"…" if len(desc) > 160 else ""}</div>'
+                            f'<div class="kb-meta">{esc(i.get("team") or "Team unbekannt")} · {i["concepts"]} Konzepte · '
+                            f'Stand {esc(i.get("updated") or "–")}<br>Für dich sichtbar: {i["visible_concepts"]} '
                             f'({access_txt})</div>', unsafe_allow_html=True, help=i.get("access_reason"))
 
 # ---------------------------------------------------------------- Eingabe für den Agenten
@@ -268,10 +282,10 @@ with col_studio:
     if entries:
         only_denied = st.toggle("Nur Verweigerungen", key=f"pv_denied_{sid}")
         rows = [e for e in reversed(entries) if not only_denied or e.get("decision") == "denied"]
-        st.dataframe([{"Zeit": e.get("ts", "")[11:], "Aktion": e.get("action"), "Konzept": e.get("concept"),
+        st.dataframe([{"Zeit": e.get("ts", "")[11:], "Aktion": e.get("action"), "Konzept": masked(e),
                        "Entscheidung": "erlaubt" if e.get("decision") == "allowed" else "verweigert",
                        "Grund": e.get("reason")} for e in rows], hide_index=True, width="stretch", height=260)
-        st.download_button("Protokoll exportieren (JSON)", json.dumps(entries, ensure_ascii=False, indent=1),
+        st.download_button("Protokoll exportieren (JSON)", json.dumps([dict(e, concept=masked(e)) for e in entries], ensure_ascii=False, indent=1),
                            file_name=f"access-log-{sid}-{datetime.now():%H%M}.json", mime="application/json")
     else:
         st.markdown('<div class="kb-empty">Noch keine Zugriffe. Jede Suche und jedes Öffnen – von dir oder '

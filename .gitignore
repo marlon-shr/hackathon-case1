@@ -34,3 +34,6 @@ solution/.state/
 # Laufzeit-Dateien der Plattform (pro Rechner verschieden)
 solution/session.json
 solution/logs/
+
+# Hochgeladene Ausschreibungen/Situationen (können Kundendaten enthalten)
+solution/eingaben/
