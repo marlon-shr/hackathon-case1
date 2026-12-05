@@ -133,5 +133,7 @@ python solution/evidence/run_t5.py --nur-pruefen                 # nur Prüfberi
 Das Skript setzt Persona und Bundles (Vorschlag der Plattform aus dem RfP-Text + eigenes Account, Gegentest mit **derselben** Auswahl), startet `opencode run`, kopiert A–D, Mitschnitt und Zugriffsprotokoll nach `evidence/T5/<persona-id>/` und schreibt den Prüfbericht `evidence/T5/README.md`: A–D vorhanden, ≥ 4 Bundles belegt, keine erfundenen oder gesperrten Quellen, R1–R11 in A genannt, nichts Vertrauliches in A, Gegentest ohne gesperrte IDs, Titel und Namen. Die Katalog-Sitzung wird danach wiederhergestellt.
 Modell bitte in README „Modelle in der Lösung“ eintragen.
 
+**T3 genauso:** `python solution/evidence/run_t3.py --model <anbieter/modell>` – stellt als Delphine 5 Fragen in je einer neuen OpenCode-Sitzung (USP-Frage, Übungssituation, „Who owns 3C.RISEPath?“, Mainframe = nicht dokumentiert, Roboter = fehlendes Bundle `portfolio/robotics`, das dafür getrennt bleibt). Prüfbericht `evidence/T3/README.md`: belegte Bundles, erfundene/gesperrte Quellen, unbekannte `3C.…`-Leistungen, Owner richtig, Lücke benannt, Bundle vorgeschlagen, Reifegrad (`maturity` ≠ `status`). Läuft ohne A–D-Ausgaben, also schon vor M1 möglich.
+
 ### Gemeinsam 15:30
 `/git-sync`, `demo-3`, dann Qualität des Angebots schärfen und README „Was die Lösung macht“ füllen.
