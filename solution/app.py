@@ -1,5 +1,5 @@
 """OpenBrain (by Cumulus Cloud Consulting) – Oberfläche mit Startseite (Chat + Studio) und vier
-Bereichen: Quellen, Wissensnetz, Angebot, Zugriffe. Navigation oben, Einstellungen hinter dem Zahnrad.
+Bereichen: Bundles, Wissensnetz, Angebot, Zugriffe. Navigation oben, Einstellungen hinter dem Zahnrad.
 
 Aufbau und Look angelehnt an NotebookLM (Panels, farbige Werkzeug-Kacheln), eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
 Persona und Bundle-Auswahl landen in .state/session.json und gelten beim nächsten
@@ -428,6 +428,17 @@ def ask(question: str) -> None:
     question = (question or "").strip()
     if not question:
         return
+    # Chatfeld ist immer bedienbar; was fehlt, wird beim Absenden als Warnung gezeigt
+    if not runner.available():
+        st.session_state["_chat_warn"] = [t("ask_no_opencode")]
+        return
+    no_bundle = not session.load().get("selected")
+    warn = ([t("warn_no_bundle")] if no_bundle else []) + \
+           ([t("warn_no_input")] if not call(session.input_file, default=None) else [])
+    if warn:
+        st.session_state["_chat_warn"] = warn
+    if no_bundle:   # ohne Bundle kann OpenBrain nichts belegen → Frage nicht abschicken
+        return
     err = chat.ask(out_dir, cid, question, run_meta(), lang())
     if err:
         st.session_state["_chat_err"] = err
@@ -596,13 +607,11 @@ def chat_panel() -> None:
         err = st.session_state.pop("_chat_err", None)
         if err:
             st.error(err)
-        blocked = t("ask_no_opencode") if not runner.available() else t("ask_need_bundle") if not selected else ""
         with st.container(key="kb-ask"):
-            st.chat_input(t("ask_ph"), key=f"chat_in_{cid}", on_submit=on_chat_submit,
-                          disabled=bool(blocked) or busy)
-        if blocked:
-            st.markdown(f'<div class="kb-empty kb-center-text">{blocked}</div>', unsafe_allow_html=True)
-        elif not turns:
+            st.chat_input(t("ask_ph"), key=f"chat_in_{cid}", on_submit=on_chat_submit, disabled=busy)
+        for w in st.session_state.pop("_chat_warn", None) or []:
+            st.warning(w, icon=":material/warning:")
+        if not turns:
             with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="kb-chips"):
                 for k in (1, 2, 3):
                     st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))
@@ -646,15 +655,15 @@ def studio_panel() -> None:
     infos = call(tools.list_bundles, default=[]) or []
     done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
     _, allowed, _ = access_numbers()
-    badge = {"sources": f"{len(selected)}/{len(infos)}", "graph": t("new_badge"), "proposal": f"{done}/{len(ARTIFACTS)}",
+    badge = {"sources": f"{len(selected)}/{len(infos)}", "proposal": f"{done}/{len(ARTIFACTS)}",
              "access": str(allowed)}
     for row in (TOOLS[:2], TOOLS[2:]):
         cols = st.columns(2, gap="small")
         for col, (v, icon, color) in zip(cols, row):
             with col, st.container(key=f"tool-{color}-{v}"):
                 st.button(t(f"nav_{v}"), key=f"tool_btn_{v}", icon=icon, on_click=go, args=(v,), width="stretch")
-                st.markdown(f'<span class="kb-badge{" new" if v == "graph" else ""}">{esc(badge[v])}</span>',
-                            unsafe_allow_html=True)
+                if v in badge:   # Wissensnetz ohne Abzeichen
+                    st.markdown(f'<span class="kb-badge">{esc(badge[v])}</span>', unsafe_allow_html=True)
 
     st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>', unsafe_allow_html=True)
     rows = [(code, label, fname, hint) for code, label, fname, hint in ARTIFACTS if (out_dir / fname).exists()]
@@ -671,7 +680,7 @@ def studio_panel() -> None:
                 artifact_view(code)
 
 
-# ---------------------------------------------------------------- Quellen
+# ---------------------------------------------------------------- Bundles
 def view_sources() -> None:
     col_find, col_list = st.columns([1, 1.25], gap="large")
     with col_find, st.container(key="kb-panel-find"):
