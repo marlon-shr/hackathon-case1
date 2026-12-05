@@ -15,6 +15,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from . import tokens
+
 REPO_DIR = Path(__file__).resolve().parents[2]
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
@@ -77,8 +79,9 @@ def model_label() -> str:
     return _model() or "Standardmodell von OpenCode"
 
 
-def start(key: str, prompt: str, out_dir: Path) -> str | None:
-    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None."""
+def start(key: str, prompt: str, out_dir: Path, meta: dict | None = None) -> str | None:
+    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None.
+    meta (persona, bundles, knowledge): damit wird der Lauf danach für die Tokenvorhersage nachgemessen."""
     if is_running(key):
         return "Es läuft bereits ein Agent für diese Persona."
     cmd = _opencode_cmd()
@@ -97,7 +100,7 @@ def start(key: str, prompt: str, out_dir: Path) -> str | None:
                                 stdin=subprocess.DEVNULL, creationflags=flags)
     except Exception as exc:
         return f"Der Agent konnte nicht gestartet werden: {exc}"
-    RUNS[key] = {"proc": proc, "log": log, "log_path": log_path, "started": time.time()}
+    RUNS[key] = {"proc": proc, "log": log, "log_path": log_path, "started": time.time(), "meta": meta}
     return None
 
 
@@ -114,13 +117,18 @@ def status(key: str) -> dict | None:
     code = run["proc"].poll()
     if code is not None and not run["log"].closed:
         run["log"].close()
+        if code == 0 and run.get("meta"):   # Tokens nachmessen (nur erfolgreiche Läufe sind repräsentativ)
+            try:
+                run["tokens"] = tokens.record("angebot", run["meta"], run["started"], time.time())
+            except Exception:
+                run["tokens"] = None
     try:
         text = run["log_path"].read_text(encoding="utf-8", errors="replace")
     except OSError:
         text = ""
     lines = [ln for ln in ANSI_RE.sub("", text).splitlines() if ln.strip()]
     return {"running": code is None, "seconds": int(time.time() - run["started"]),
-            "returncode": code, "tail": "\n".join(lines[-12:])}
+            "returncode": code, "tail": "\n".join(lines[-12:]), "tokens": run.get("tokens")}
 
 
 def stop(key: str) -> None:

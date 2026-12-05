@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- Angebot A (Kundenpräsentation) – erstellt aus vorlage-praesentation.html. Verweise [n] siehe C-quellenkarte.md (intern). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Response to RfP FS-IT-2026-117 – SAP Core Completion · 3C for Ferrostahl</title>
+<style>
+  :root { --bg:#FFFFFF; --surface:#F5F5F7; --text:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA; --accent:#0071E3;
+          --ok:#34C759; --warn:#FF9F0A; --bad:#FF3B30; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111113; --surface:#1C1C1E; --text:#F5F5F7; --muted:#A1A1A6; --line:#2C2C2E; --accent:#0A84FF;
+            --ok:#30D158; --warn:#FFD60A; --bad:#FF453A; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.55 -apple-system,"SF Pro Text",Inter,"Segoe UI",sans-serif; }
+  section { min-height:100vh; padding:72px 8vw; display:flex; flex-direction:column; justify-content:center;
+            border-bottom:1px solid var(--line); }
+  .eyebrow { color:var(--accent); font-weight:600; font-size:14px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px; }
+  h1 { font-size:clamp(36px,5vw,64px); line-height:1.05; letter-spacing:-.03em; margin:0 0 16px; }
+  h2 { font-size:clamp(28px,3.4vw,44px); line-height:1.1; letter-spacing:-.02em; margin:0 0 24px; }
+  p.lead { font-size:20px; color:var(--muted); max-width:72ch; margin:0 0 24px; }
+  ul { max-width:72ch; padding-left:20px; } li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:8px; }
+  .card { background:var(--surface); border-radius:16px; padding:24px; }
+  .num { font-size:44px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--accent); }
+  .label { color:var(--muted); font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .pill.ok { background:color-mix(in srgb,var(--ok) 18%,transparent); }
+  .pill.part { background:color-mix(in srgb,var(--warn) 22%,transparent); }
+  .pill.dev { background:color-mix(in srgb,var(--bad) 18%,transparent); }
+  sup.src { color:var(--accent); font-size:11px; margin-left:2px; }
+  .phases { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:12px; }
+  .phase { border-top:3px solid var(--accent); padding-top:12px; }
+  footer { padding:24px 8vw; color:var(--muted); font-size:12px; }
+  @media print { section { min-height:auto; page-break-after:always; border:0; } }
+</style>
+</head>
+<body>
+
+<section>
+  <p class="eyebrow">RfP FS-IT-2026-117 · Ferrostahl Group</p>
+  <h1>One database, one truth, one cut-over – with evidence at every gate.</h1>
+  <p class="lead">Response from Cumulus Cloud Consulting (3C) to Ferrostahl · Lots A, B and C · 2026-12-18</p>
+</section>
+
+<section>
+  <p class="eyebrow">Executive Summary</p>
+  <h2>A finished HANA migration of LogiCore, run under fixed prices, with a share of the fee at risk.</h2>
+  <p class="lead">We propose a fixed-price migration completion (Lot A) with milestones tied to evidence, a service-level run on HANA (Lot B) and a path decision basis (Lot C). We meet R6 to R8 as written and mark R1, R2, R4, R5, R9 and R11 as partly met with the open point named. R3 and R10 are deviations; they are shown openly with their price effect.</p>
+  <div class="grid">
+    <div class="card"><div class="num">20%</div><div class="label">of the Lot A fee at risk on R1, R3 and R4<sup class="src">[30]</sup></div></div>
+    <div class="card"><div class="num">P1 15 min</div><div class="label">response time, 24/7, on the managed cloud service levels<sup class="src">[37]</sup></div></div>
+    <div class="card"><div class="num">99.95%</div><div class="label">monthly availability target for the managed platform<sup class="src">[37]</sup></div></div>
+    <div class="card"><div class="num">3 of 5</div><div class="label">waves live without sales impact in a comparable SAP wave program (retail, ongoing)<sup class="src">[23]</sup></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Our Understanding</p>
+  <h2>LogiCore runs on Oracle today. The HANA migration is open, and the CDS views are not yet verified.</h2>
+  <ul>
+    <li>LogiCore covers order processing, picking, shipping, finance, procurement and MRP in three tiers (DEV, QAS, PRD)<sup class="src">[1]</sup></li>
+    <li>Production still runs on Oracle, including the nightly batch. The HANA migration is not complete<sup class="src">[2]</sup></li>
+    <li>Oracle database: 3.8 TB, primary/standby, with a documented undo workaround for ORA-01555<sup class="src">[3]</sup></li>
+    <li>The CDS views were built by an external consultant; their status is still being assessed. Documentation must match the real system state<sup class="src">[5][6]</sup></li>
+    <li>The SEQ-Master interface must not be disturbed: the production line runs around the clock, and SEQ-Master cannot be shut down<sup class="src">[9][10]</sup></li>
+    <li>Your transition criteria are no production downtime, strict budget adherence and an on-time cut-over<sup class="src">[13]</sup></li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Our Commitment</p>
+  <h2>We put 20% of the Lot A fee at risk on verified results, and we re-baseline once, at a single evidence-based gate, if the evidence does not hold.</h2>
+  <p class="lead">Fixed-price milestones with acceptance criteria and a structured change process are our standard for defined scope, used across more than 300 contracts. Evidence-based acceptance gates with Ferrostahl finance and IT were used in an eight-country SAP cut-over with a final cost within 1.5% of the fixed price.<sup class="src">[27][28]</sup></p>
+</section>
+
+<section>
+  <p class="eyebrow">Solution · Lot A</p>
+  <h2>HANA completion in four gated phases.</h2>
+  <div class="phases">
+    <div class="phase"><strong>Phase 1 · Baseline (first 15 working days)</strong><p>Classify all 40 CDS views and in-scope custom objects, interfaces and tables as works / repair / rebuild / retire, with automated evidence<sup class="src">[21][25]</sup></p></div>
+    <div class="phase"><strong>Phase 2 · Build &amp; test</strong><p>Remediate or rebuild per the baseline; Fiori apps for key users on the CDS views; automated regression suite for the critical processes<sup class="src">[8][22]</sup></p></div>
+    <div class="phase"><strong>Phase 3 · Rehearsals</strong><p>Three full dress rehearsals with a rehearsed rollback path and interface checks for SEQ-Master and PI/PO<sup class="src">[24][11]</sup></p></div>
+    <div class="phase"><strong>Phase 4 · Cut-over &amp; hypercare</strong><p>Production on HANA by 2027-06-30 as planned in R11; hypercare to 2027-09-30. Re-baselining once at a single evidence gate<sup class="src">[4]</sup></p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Compliance Matrix · R1–R11</p>
+  <h2>Position per requirement, with evidence.</h2>
+  <table>
+    <tr><th>ID</th><th>Requirement</th><th>Position</th><th>How we meet it</th><th>Evidence</th></tr>
+    <tr><td>R1</td><td>Verified baseline, 40 CDS views</td><td><span class="pill part">partly</span></td><td>Automated classification (retire / keep / remediate / move); 15-day baseline gate. The 95% custom-object target is to be confirmed at kick-off</td><td>Custom-code method<sup class="src">[25][26]</sup></td></tr>
+    <tr><td>R2</td><td>Automated regression tests, critical processes</td><td><span class="pill part">partly</span></td><td>Automated regression suite and release gate; coverage of at least 90% of critical variants is set out in the test plan</td><td>Test automation references<sup class="src">[22][23][40]</sup></td></tr>
+    <tr><td>R3</td><td>Cut-over: downtime max. 4 h, fallback max. 2 h</td><td><span class="pill dev">deviation</span></td><td>Three dress rehearsals: met. Our references show downtime below 30 h per wave for large ERP waves, not 4 h. Fallback within 2 h is not standard in our documented method. See deviation table</td><td>Rehearsals<sup class="src">[24][23]</sup></td></tr>
+    <tr><td>R4</td><td>SEQ-Master and IDoc flows stable</td><td><span class="pill part">partly</span></td><td>Virtualization of SEQ-Master before cut-over; no shutdown of the live system; zero-loss target to be proven in rehearsals</td><td>Requirements from your IT strategy<sup class="src">[10][11][19]</sup></td></tr>
+    <tr><td>R5</td><td>No single point of knowledge</td><td><span class="pill part">partly</span></td><td>Searchable knowledge base and onboarding playbook; teams ramped up within weeks in a comparable SAP run. Two named people per critical area: to be committed in the team plan</td><td>Run knowledge base<sup class="src">[36]</sup></td></tr>
+    <tr><td>R6</td><td>Binding fixed price, gated re-baselining</td><td><span class="pill ok">met</span></td><td>Fixed price per milestone, one evidence-based re-baselining gate, priced change requests. Deficiencies in existing documentation: see deviation table</td><td>Fixed-price references<sup class="src">[27][28][29]</sup></td></tr>
+    <tr><td>R7</td><td>At least 20% of Lot A fee at risk on R1, R3, R4</td><td><span class="pill ok">met</span></td><td>20% at risk. The outcome model is documented in a limited number of rollouts; we run it as a controlled pilot</td><td>Outcome model<sup class="src">[30]</sup></td></tr>
+    <tr><td>R8</td><td>Data protection, TISAX, no production data in public AI</td><td><span class="pill ok">met</span></td><td>Data processing agreement signed before first data access. EU-resident operations with customer-held keys are available. No production data in public AI services</td><td>DPA and sovereign operations<sup class="src">[16][37]</sup></td></tr>
+    <tr><td>R9</td><td>Smart delivery, human sign-off</td><td><span class="pill part">partly</span></td><td>Evaluation gates with named human approvers and no changes on production without review. Productivity gain: to be measured in the baseline</td><td>Evaluation harness<sup class="src">[40]</sup></td></tr>
+    <tr><td>R10</td><td>Run: P1 response 15 min, restore 2 h, availability 99.95%</td><td><span class="pill dev">deviation</span></td><td>P1 response 15 min and availability 99.95% are met on the managed-cloud service levels. Standard P1 restore is 4 h; 1 h applies only to pre-approved runbook classes. See deviation table</td><td>Service levels<sup class="src">[35][37][39]</sup></td></tr>
+    <tr><td>R11</td><td>HANA in production by 2027-06-30; hypercare to 2027-09-30</td><td><span class="pill part">partly</span></td><td>Date is achievable only if the baseline gate passes on time. Your HANA initiative runs to 2027-09; we propose to align it at kick-off</td><td>Initiative timeline<sup class="src">[4][18]</sup></td></tr>
+    <tr><td>Lot C</td><td>Path beyond HANA, decision basis</td><td><span class="pill part">partly</span></td><td>Readiness assessment with custom-code analysis and a path recommendation (Bluefield, Brownfield or Greenfield). Current LogiCore release to be confirmed</td><td>RISE path method<sup class="src">[21][26]</sup></td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">Operation · Lot B</p>
+  <h2>Run on HANA: 24/7 application management and managed platform.</h2>
+  <ul>
+    <li>Application management for incident, problem, change and release, with a single service desk for SAP<sup class="src">[34][37]</sup></li>
+    <li>P1 response 15 min, 24/7; P1 restore 4 h standard; availability target 99.95% per month on the managed platform<sup class="src">[35][37]</sup></li>
+    <li>Price model: fixed monthly service fee with agreed service levels; outcome-linked element to be aligned with R7</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Commercial Model</p>
+  <h2>Fixed price for Lot A, service fee for Lot B, phased for Lot C.</h2>
+  <ul>
+    <li>Lot A: fixed price per milestone with acceptance criteria, risk contingency and a priced change process; 20% of fee at risk on R1, R3, R4<sup class="src">[27][30]</sup></li>
+    <li>Lot B: service model with agreed service levels and availability target<sup class="src">[37]</sup></li>
+    <li>Lot C: fixed price or time and materials for the assessment<sup class="src">[21]</sup></li>
+    <li>Currency EUR, net; indexation within a 2–5% corridor; payment within 30 days<sup class="src">[31]</sup></li>
+    <li>Price per lot, phase and milestone, with the location mix: to be provided in the commercial annex after the effort estimate</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">References</p>
+  <h2>Comparable SAP and migration programs.</h2>
+  <div class="grid">
+    <div class="card"><strong>Validated S/4HANA conversion, pharma (2023–2025)</strong><p>No GxP findings after go-live; custom objects reduced from 1,900 to 640; validation effort down 30%; three full dress rehearsals.<sup class="src">[24]</sup></p></div>
+    <div class="card"><strong>Fixed-price ERP migration, automotive group (2022–2025)</strong><p>Eight country cut-overs within agreed windows; final cost within 1.5% of fixed price; change requests below 5% of contract value.<sup class="src">[28]</sup></p></div>
+    <div class="card"><strong>Fixed-price migration waves, banking group (2019–2022)</strong><p>1,900 workloads in eleven fixed-price waves; 92% of milestones accepted at first review.<sup class="src">[29]</sup></p></div>
+    <div class="card"><strong>Global SAP application management, chemicals (2019–ongoing)</strong><p>One follow-the-sun service desk for 120 SAP applications; P1 incidents down 58%.<sup class="src">[36]</sup></p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Deviations and Assumptions</p>
+  <h2>Where we do not meet a target as written.</h2>
+  <table>
+    <tr><th>Point</th><th>Deviation or assumption</th><th>Reason</th></tr>
+    <tr><td>R3 downtime</td><td>We target the planned window and will commit to the 4-hour limit only after the rehearsals confirm it</td><td>Our references show longer windows for large ERP waves; the HANA change scope is not yet verified</td></tr>
+    <tr><td>R3 fallback</td><td>Fallback to Oracle within 2 hours is a target we will test in rehearsals, not a commitment today</td><td>Not in our documented standard method</td></tr>
+    <tr><td>R10 restore</td><td>P1 restore 4 hours standard; 2 hours for covered runbook classes under a pilot</td><td>Documented standard is 4 hours; runbook automation is at an early maturity stage</td></tr>
+    <tr><td>R6 documentation</td><td>Defects in the existing migration documentation are handled in the baseline, not as change requests</td><td>Price effect to be stated in the commercial annex</td></tr>
+    <tr><td>R11 date</td><td>Production on HANA by 2027-06-30 depends on the baseline gate</td><td>Initiative timeline runs to 2027-09</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">Risks</p>
+  <h2>The five risks that matter most, and our mitigation.</h2>
+  <table>
+    <tr><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>Existing CDS and migration work is weaker than documented</td><td>Baseline gate in 15 working days; gate outcome decides between repair and rebuild<sup class="src">[5][6][21]</sup></td></tr>
+    <tr><td>Downtime at cut-over exceeds the 4-hour target</td><td>Three dress rehearsals and a rehearsed rollback path<sup class="src">[24]</sup></td></tr>
+    <tr><td>SEQ-Master and PI/PO interfaces break during the change</td><td>SEQ-Master virtualization before cut-over; interface tests in every rehearsal<sup class="src">[10][11]</sup></td></tr>
+    <tr><td>Knowledge concentrated in individuals</td><td>Knowledge base, onboarding playbook and two named people per critical area<sup class="src">[36]</sup></td></tr>
+    <tr><td>Timeline conflicts with the provider cut-over in early 2027</td><td>Joint cut-over plan and gate reviews with Ferrostahl IT and the transition office<sup class="src">[18][4]</sup></td></tr>
+  </table>
+</section>
+
+<footer>AI use: evaluation gates and human sign-off for every result used for decisions; no production data in public AI services; no experiments on production. Evidence numbers [n] refer to the internal source map (C-quellenkarte.md).</footer>
+</body>
+</html>

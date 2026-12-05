@@ -19,6 +19,7 @@ from . import preise
 UID_RE = re.compile(r"\b([a-z0-9-]+/[a-z0-9-]+):([A-Za-z0-9_./-]+[A-Za-z0-9_-])")
 REF_RE = re.compile(r"\[(\d{1,3})\]")
 ROW_NR_RE = re.compile(r"^\|\s*\[?(\d{1,3})\]?\s*\|")
+NOT_A_RE = re.compile(r"\b(?:nicht|kein|not|no)\s+(?:in\s+|für\s+|for\s+)?A\b", re.I)
 EXTERNAL_RE = re.compile(r"<(script|link|img|iframe)\b[^>]*\b(src|href)\s*=\s*[\"']?(https?:)?//", re.I)
 MONEY_RE = re.compile(r"(\d[\d.,]*\s?(€|EUR|Mio\.?|k€))|(€\s?\d)", re.I)
 
@@ -34,6 +35,8 @@ def _rows(c_text: str) -> list[dict]:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         used = cells[-1] if cells else ""
+        # Verneinung zählt nicht: „B (nicht in A)“ heißt gerade, dass die Aussage NICHT in A steht
+        used = NOT_A_RE.sub(" ", used)
         rows.append({"nr": int(m.group(1)), "line": line, "uids": UID_RE.findall(line),
                      "in_a": bool(re.search(r"\bA\b", used))})
     return rows

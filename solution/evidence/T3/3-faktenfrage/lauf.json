@@ -1,0 +1,13 @@
+{
+ "model": "openrouter/anthropic/claude-haiku-5.5",
+ "sekunden": 17,
+ "rueckgabe": 0,
+ "bundles": [
+  "account/ferrostahl",
+  "portfolio/ai",
+  "portfolio/commercial-models",
+  "portfolio/operations",
+  "portfolio/sap",
+  "portfolio/web"
+ ]
+}

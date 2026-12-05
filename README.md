@@ -10,7 +10,8 @@
 3. **Fragen im Chat.** Im Reiter „Fragen“ beantwortet der Agent Fragen zu Kunden, Leistungen, Ownern und Preismodellen. Jede Quelle lässt sich direkt öffnen, Rückfragen kennen das Gespräch.
 4. **Der Agent kombiniert die Bundles.** Unser Skill `bundles-kombinieren` sucht in allen verbundenen Bundles, verknüpft Kundenwissen mit dem Portfolio und belegt jede Aussage mit ihrer Quelle.
 5. **Ergebnis: das Angebot.** A Kundenpräsentation (HTML), B interne Bid Note, C Quellenkarte, D Denkschritte – abgelegt in `solution/ausgaben/` und im Studio der Oberfläche lesbar.
-6. **Zugriff ist immer geschützt.** Wer für einen anderen Kunden arbeitet, sieht nichts Vertrauliches und keine Personendaten. Jeder Zugriff steht mit Grund im Protokoll. Oben rechts zeigt „Was darf ich sehen?“ je Bundle, was die Rolle sehen darf, wie viel gesperrt ist und warum.
+6. **Tokenvorhersage vor dem Klick.** Unter „Quellen“ steht zur aktuellen Auswahl, was ein Angebot bzw. eine Frage voraussichtlich braucht (Tokens, Kosten, Dauer, mit Spanne), auf jeder Bundle-Karte, was dieses Bundle zusätzlich kostet, und eine Tabelle „1 … n Bundles“. Grundlage sind echte gemessene Läufe; jeder neue Lauf wird nachgemessen und verbessert die Schätzung.
+7. **Zugriff ist immer geschützt.** Wer für einen anderen Kunden arbeitet, sieht nichts Vertrauliches und keine Personendaten. Jeder Zugriff steht mit Grund im Protokoll. Oben rechts zeigt „Was darf ich sehen?“ je Bundle, was die Rolle sehen darf, wie viel gesperrt ist und warum.
 
 ```
 Oberfläche (Streamlit) ──schreibt──▶ Sitzung: Rolle + verbundene Bundles
@@ -40,6 +41,7 @@ Nützlich:
 | `solution/app.py` | Oberfläche (Katalog, Eingabe, Studio, Zugriffsprotokoll) |
 | `solution/ui/chat.py` | Chat mit dem Agenten (Fragen, Rückfragen, Quellen öffnen) |
 | `solution/ui/preise.py` | Preisprüfung: Tagessätze gegen die 3C-Spannen, Freigabestufe für den Vertragswert (Werte aus den Bundles) |
+| `solution/ui/tokens.py` | Tokenvorhersage: misst Läufe in der OpenCode-Datenbank nach, schätzt Tokens/Kosten aus dem sichtbaren Wissen der gewählten Bundles (Startwerte: `evidence/token-messungen.json`) |
 | `solution/ui/rechte.py` | „Was darf ich sehen?“: Rechte der Persona je Bundle, gesperrte Konzepte nach Grund gezählt |
 | `solution/kb/` | Plattform: Bundles laden, Suche, Zugriffsprüfung, Schwärzung, MCP-Server |
 | `solution/policy.yaml` · `registry.yaml` · `synonyme.yaml` | Rollen und Regeln · registrierte Bundles · Glossar Deutsch→Englisch für die Suche |
@@ -55,9 +57,10 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Produktcode:** komplett am 5.12.2026 vor Ort geschrieben.
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
-- **Modelle in der Lösung:** Anthropic Claude Haiku 5.5 über OpenRouter (`anthropic/claude-haiku-5.5`, Angebotslauf T5). Modell kommt aus `LLM_MODEL` in `.env`
+- **Modelle in der Lösung:** Anthropic Claude Haiku 5.5 über OpenRouter (`anthropic/claude-haiku-5.5`), aufgerufen von OpenCode, für Chat, Angebot (T5) und Skill-Fragen (T3). Modell kommt aus `LLM_MODEL` in `.env`
 - **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit, SQLite FTS5 (Python-Standardbibliothek)
 - **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt). Skill-Format und Rechte laut opencode.ai/docs
+- **Token-Messwerte:** aus OpenCodes lokaler Datenbank (`~/.local/share/opencode/opencode.db`, nur lesend); Kosten so, wie OpenRouter sie meldet. Umrechnung Zeichen → Tokens mit der Faustregel „4 Zeichen ≈ 1 Token“
 - **Design:** Aufbau mit drei Spalten (Quellen | Eingabe | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.
 - **Logo und Name „OpenBrain“:** vom Team erstellt (`assets/logo/`)
 - **Daten:** Knowledge Bundles (OKF 0.2) und Ferrostahl-RfP vom Case-Partner Capgemini, unverändert in `bundles/` und `challenge/`

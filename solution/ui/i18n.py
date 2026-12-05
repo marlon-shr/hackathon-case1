@@ -135,6 +135,33 @@ T: dict[str, tuple[str, str]] = {
     "no_desc": ("Keine Beschreibung hinterlegt.", "No description available."),
     "team_unknown": ("Team unbekannt", "Team unknown"),
     "card_meta": ("{n} Konzepte · Stand {date} · {acc}", "{n} concepts · updated {date} · {acc}"),
+    # Tokenvorhersage (ui/tokens.py)
+    "fc_title": ("Tokenvorhersage", "Token forecast"),
+    "fc_none": ("Noch keine Messwerte – nach dem ersten Lauf steht hier eine Vorhersage.",
+                "No measurements yet – a forecast appears here after the first run."),
+    "fc_pick": ("Wähle Bundles, dann steht hier, was ein Lauf damit braucht.",
+                "Pick bundles to see what a run will need."),
+    "fc_offer": ("Angebot", "Proposal"),
+    "fc_question": ("Frage", "Question"),
+    "fc_line": ("≈ <b>{tok}</b> Tokens · {lo}–{hi} · ≈ {usd}{dur}", "≈ <b>{tok}</b> tokens · {lo}–{hi} · ≈ {usd}{dur}"),
+    "fc_dur": (" · ≈ {m} min", " · ≈ {m} min"),
+    "fc_basis": ("{n} Bundles · {kn} Tokens sichtbares Wissen für deine Persona",
+                 "{n} bundles · {kn} tokens of knowledge visible to your persona"),
+    "fc_help": ("Schätzung aus {n} gemessenen Läufen (OpenCode-Datenbank, Kosten laut OpenRouter). Verarbeitete "
+                "Tokens = Eingabe + Ausgabe + Cache; der Großteil ist günstiges Cache-Lesen. Jeder neue Lauf "
+                "wird nachgemessen und verbessert die Vorhersage.",
+                "Estimate from {n} measured runs (OpenCode database, cost from OpenRouter). Processed tokens = "
+                "input + output + cache; most of it is cheap cache reads. Every new run is measured and "
+                "improves the forecast."),
+    "fc_other_model": (" Gemessen mit anderem Modell als dem aktuellen.", " Measured with a different model than the current one."),
+    "fc_table": ("Wie viel brauchen wie viele Bundles?", "How much do how many bundles need?"),
+    "fc_col_n": ("Bundles", "Bundles"),
+    "fc_table_note": ("Mit der durchschnittlichen sichtbaren Größe deiner Bundles gerechnet; die Zeile deiner "
+                      "aktuellen Auswahl ist hervorgehoben.",
+                      "Based on the average visible size of your bundles; the row of your current selection "
+                      "is highlighted."),
+    "fc_card": ("+≈ {tok} Tokens je Angebot", "+≈ {tok} tokens per proposal"),
+    "fc_measured": ("Gemessen: {tok} Tokens · {usd} (Vorhersage: {pred})", "Measured: {tok} tokens · {usd} (forecast: {pred})"),
     # Konzept-Ansicht
     "read_concept": ("Konzept lesen", "Read concept"),
     "back": ("Zurück", "Back"),
