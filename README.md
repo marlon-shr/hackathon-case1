@@ -3,7 +3,12 @@
 > **Case:** _(am Tag eintragen)_ · **Ein Satz:** _(Problem und Lösung in einem Satz)_
 
 ## Starten
-_(am Tag eintragen: Installation und Startbefehl, z. B. `pip install -r requirements.txt` und `python main.py`)_
+```bash
+cd solution
+pip install -r requirements.txt
+streamlit run app.py
+```
+Die Oberfläche liest die Personas aus `solution/config/policy.yaml` und schreibt die Auswahl (Persona, Bundles) nach `solution/session.json`. Diese Datei liest der MCP-Server bei jedem Aufruf. Solange `solution/core/api.py` fehlt, läuft die Oberfläche gegen die Attrappe `core/api_stub.py`. Ein Hinweis darauf steht dann oben in der App.
 
 ## Was die Lösung macht
 _(am Tag eintragen: Kern-Workflow in 3–5 Schritten)_
@@ -15,8 +20,9 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
 - **Modelle in der Lösung:** _(z. B. über OpenRouter: anbieter/modell)_
-- **Bibliotheken:** _(am Tag ergänzen)_
-- **Daten:** _(vom Case-Partner bereitgestellt / selbst erzeugt)_
+- **Bibliotheken:** Streamlit (Oberfläche, Apache 2.0), PyYAML (Policy und Frontmatter lesen, MIT)
+- **Design:** Aufbau mit drei Spalten (Quellen | Chat | Studio), inspiriert von Google NotebookLM. Eigene Umsetzung, kein Code und keine Assets übernommen.
+- **Daten:** Knowledge Bundles und RfP vom Case-Partner (`bundles/`, `challenge/`), unverändert. Format: Google Open Knowledge Format (OKF) 0.2
 
 ---
 

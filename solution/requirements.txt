@@ -1,0 +1,2 @@
+streamlit>=1.48
+PyYAML>=6.0
