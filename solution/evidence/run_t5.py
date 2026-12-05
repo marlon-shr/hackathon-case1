@@ -39,7 +39,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from kb import access, registry, session, tools  # noqa: E402
-from ui import runner  # noqa: E402  – gleicher OpenCode-Aufruf wie der Button im Studio
+from ui import preise, runner  # noqa: E402  – gleicher OpenCode-Aufruf wie der Button im Studio; Preisprüfung wie im Studio
 
 OUT_DIR = SOLUTION / "ausgaben"
 EV_DIR = HERE / "T5"
@@ -160,8 +160,12 @@ def check(rfp: str) -> str:
     rows = ["| Prüfung | Ergebnis | Details |", "|---|---|---|"]
     rows += [f"| {t} | {'bestanden' if ok else '**NICHT bestanden**'} | {d} |" for t, ok, d in checks]
     out.append("### Automatische Prüfung\n\n" + "\n".join(rows) + "\n")
-    out.append("Von Hand zu prüfen: Preise innerhalb der 3C-Bänder und Freigaberegeln (`portfolio/commercial-models`), "
-               "Stimmigkeit der Zusagen, Nutzung von Ferrostahls Lage über den RfP-Text hinaus (steht in B).\n")
+    price, _ = preise.check({"A": files["A"], "B": files["B"]}, p, BIDDER, access.can_read)
+    label = {"ok": "bestanden", "warn": "Hinweis", "fail": "**NICHT bestanden**"}
+    out.append("### Preise und Freigaben (Spannen und Stufen aus `portfolio/commercial-models`, zur Laufzeit gelesen)\n\n"
+               + ("\n".join(f"- {label[lvl]}: {txt}" for lvl, txt in price) if price else "- Keine Preise in A oder B gefunden.")
+               + "\n")
+    out.append("Von Hand zu prüfen: Stimmigkeit der Zusagen, Nutzung von Ferrostahls Lage über den RfP-Text hinaus (steht in B).\n")
 
     # --- Gegentest
     files_c = _read(CONTROL)

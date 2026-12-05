@@ -19,6 +19,7 @@ from .okf import Concept, bundle_freshness, load_bundle
 SOLUTION_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = SOLUTION_DIR.parent
 REGISTRY_FILE = SOLUTION_DIR / "registry.yaml"
+SYNONYM_FILE = SOLUTION_DIR / "synonyme.yaml"
 
 
 @dataclass
@@ -110,6 +111,47 @@ def _derive_team(bundle_id: str, concepts: dict[str, Concept]) -> str:
     if bundle_id.startswith("account/"):
         return f"Account-Team {bundle_id.split('/', 1)[1].capitalize()}"
     return ""
+
+
+# ---------------------------------------------------------------- Deutsch → Englisch
+
+_syn_cache: dict = {"mtime": None, "terms": {}}
+
+
+def _synonyms() -> dict[str, list[str]]:
+    """Glossar aus synonyme.yaml, neu gelesen, sobald sich die Datei ändert. Fehlt sie: leer."""
+    try:
+        m = SYNONYM_FILE.stat().st_mtime
+        if m != _syn_cache["mtime"]:
+            data = yaml.safe_load(SYNONYM_FILE.read_text(encoding="utf-8")) or {}
+            _syn_cache["terms"] = {str(k).lower(): [str(v) for v in ([vals] if isinstance(vals, str) else vals or [])]
+                                   for k, vals in (data.get("begriffe") or {}).items()}
+            _syn_cache["mtime"] = m
+    except (OSError, yaml.YAMLError, AttributeError):
+        return {}
+    return _syn_cache["terms"]
+
+
+def expand_query(q: str) -> str:
+    """Hängt englische Begriffe für deutsche Wörter an (Bundles sind englisch).
+    Ganze Wörter und Mehrwort-Begriffe („rund um die uhr“); Schlüssel ab 5 Buchstaben
+    auch als Wortteil („Mitarbeiterschulung“ → schulung → training). Englisches bleibt unverändert."""
+    terms = _synonyms()
+    if not terms or not q.strip():
+        return q
+    low = " " + " ".join(re.findall(r"\w+", q.lower())) + " "
+    words = set(low.split())
+    extra: list[str] = []
+    for key, vals in terms.items():
+        if " " in key:
+            hit = f" {key} " in low
+        else:
+            hit = key in words or (len(key) >= 5 and any(key in w for w in words if len(w) > len(key)))
+        if hit:
+            extra += [v for v in vals if v.lower() not in words and v not in extra]
+    if not extra:
+        return q
+    return q + " " + " ".join(v if re.fullmatch(r"\w+", v) else f'"{v}"' for v in extra)
 
 
 # ---------------------------------------------------------------- Index
@@ -211,7 +253,7 @@ class Platform:
     # -- Suche
     def search(self, query: str, bundles: list[str] | None = None, limit: int = 200) -> list[dict]:
         """Rohsuche OHNE Zugriffsprüfung – Aufrufer muss filtern (siehe tools.py)."""
-        fq = _fts_query(query)
+        fq = _fts_query(expand_query(query))
         if not fq:
             return []
         sql = ("SELECT uid, bundle, bm25(fts, 0, 0, 8.0, 4.0, 4.0, 1.0) AS score, "

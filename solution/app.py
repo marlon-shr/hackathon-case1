@@ -1,4 +1,5 @@
-"""OpenBrain (by Cumulus Cloud Consulting) – Oberfläche: eine Seite, drei Spalten (Quellen | Eingabe | Studio).
+"""OpenBrain (by Cumulus Cloud Consulting) – Oberfläche mit Startseite (Chat mit dem Agenten) und drei
+Bereichen: Quellen, Angebot, Zugriffe. Navigation oben, Einstellungen hinter dem Zahnrad.
 
 Prinzip wie NotebookLM, eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
 Persona und Bundle-Auswahl landen in .state/session.json und gelten beim nächsten
@@ -27,7 +28,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import check, runner  # noqa: E402
+    from ui import chat, check, rechte, runner  # noqa: E402
     from ui.i18n import LANG_KEY, lang, t  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
@@ -141,6 +142,10 @@ sess = session.load()
 def on_persona_change() -> None:
     """Wechsel = neue session_id, leere Auswahl, leerer Chat."""
     pick = st.session_state.get("persona_pick")
+    if pick and chat.any_running():
+        st.session_state["persona_pick"] = session.load().get("persona")
+        st.toast(t("wait_for_answer"))
+        return
     if pick:
         session.start(pick)
         for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_"))]:
@@ -195,13 +200,15 @@ def open_view(uid: str) -> None:
 
 
 # ---------------------------------------------------------------- Marke (Logo aus assets/logo, eine Quelle für alles)
+def b64(name: str) -> str:
+    try:
+        return base64.b64encode((LOGO_DIR / name).read_bytes()).decode("ascii")
+    except OSError:
+        return ""
+
+
 def logo_html(height: int) -> str:
     """Logo: helle oder dunkle Variante je nach gewähltem Theme."""
-    def b64(name: str) -> str:
-        try:
-            return base64.b64encode((LOGO_DIR / name).read_bytes()).decode("ascii")
-        except OSError:
-            return ""
     img = b64("openbrain-logo-dark-web.png" if IS_DARK else "openbrain-logo-transparent-web.png")
     if not img:
         return f'<div class="kb-brand" style="font-size:{height // 2}px">OpenBrain</div>'
@@ -209,9 +216,17 @@ def logo_html(height: int) -> str:
             f'alt="OpenBrain by Cumulus Cloud Consulting" style="height:{height}px"></div>')
 
 
+MARK = LOGO_DIR / "openbrain-mark-256.png"
+BOT_AVATAR = str(MARK) if MARK.exists() else ":material/neurology:"
+
+
 def login(pid: str) -> None:
     st.session_state["persona_pick"] = pid
     on_persona_change()
+
+
+def go(view: str) -> None:
+    st.session_state["view"] = view
 
 
 if not personas:
@@ -220,7 +235,7 @@ if not personas:
 if platform.errors:
     st.warning(t("registry_hints") + "; ".join(platform.errors))
 
-# ---------------------------------------------------------------- Startseite (noch keine Persona)
+# ---------------------------------------------------------------- Anmeldeseite (noch keine Persona)
 if sess.get("persona") not in personas:
     with st.container(horizontal=True, horizontal_alignment="right"):
         settings()
@@ -240,10 +255,14 @@ if sess.get("persona") not in personas:
                 st.button(t("login"), key=f"login_{pid}", on_click=login, args=(pid,), width="stretch")
     st.stop()
 
-# ---------------------------------------------------------------- Kopfzeile
-head_l, head_r = st.columns([3, 2], vertical_alignment="center")
+# ---------------------------------------------------------------- Kopfzeile: Logo | Navigation | Persona + Zahnrad
+VIEWS = ["home", "sources", "proposal", "access"]
+head_l, head_m, head_r = st.columns([1, 1.3, 1], vertical_alignment="center")
 with head_l:
-    st.markdown(logo_html(44), unsafe_allow_html=True)
+    st.markdown(logo_html(40), unsafe_allow_html=True)
+with head_m, st.container(horizontal=True, horizontal_alignment="center", key="kb-nav-wrap"):
+    st.segmented_control("Navigation", VIEWS, format_func=lambda v: t(f"nav_{v}"), default="home", required=True,
+                         key="view", bind="query-params", label_visibility="collapsed")
 with head_r, st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center",
                           gap="small", key="kb-head-right"):
     ids = list(personas)
@@ -251,91 +270,242 @@ with head_r, st.container(horizontal=True, horizontal_alignment="right", vertica
     me = personas.get(current or "", {})
     st.selectbox(t("signed_in_as"), ids, index=ids.index(current) if current else None, key="persona_pick",
                  format_func=lambda pid: persona_label(personas[pid]), placeholder=t("pick_persona"),
-                 on_change=on_persona_change, label_visibility="collapsed", width=340,
+                 on_change=on_persona_change, label_visibility="collapsed", width=270,
                  help=f'{t("signed_in_as")}: {me.get("name", "")} · {me.get("role", "")}' if me else None,
-                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)))
+                 disabled=any(runner.is_running(k) for k in list(runner.RUNS)) or chat.any_running())
+    if current:
+        with st.popover("", icon=":material/visibility:", help=t("what_can_i_see"), key="kb-rechte"):
+            st.markdown(f'<p class="kb-pop-title">{t("what_can_i_see")}</p>', unsafe_allow_html=True)
+            try:
+                rechte.render(platform, current, me)
+            except Exception as exc:  # darf die Kopfzeile nie mitreißen
+                st.error(f"{type(exc).__name__}: {exc}")
     settings()
 sess = session.load()
+view = st.session_state.get("view") or "home"
+view = view if view in VIEWS else "home"
 
 sid = sess.get("session_id") or "-"
 selected = sess.get("selected", [])
-st.markdown('<div class="kb-divider"></div>', unsafe_allow_html=True)
-col_src, col_in, col_studio = st.columns([1.2, 1.5, 1.1], gap="large")
-
-# ---------------------------------------------------------------- Quellen
-with col_src:
-    st.markdown(f'<p class="kb-col-title">{t("sources")}</p>', unsafe_allow_html=True)
-    topic = st.text_input(t("topic"), key=f"q_topic_{sid}", label_visibility="collapsed",
-                          placeholder=t("topic_ph"))
-    if topic.strip():
-        with st.spinner(t("searching")):
-            sugg = call(tools.suggest_bundles, topic, default=[]) or []
-        if not sugg:
-            st.markdown(f'<div class="kb-empty">{t("no_match")}</div>', unsafe_allow_html=True)
-        else:
-            open_ids = [s["bundle"] for s in sugg if not s["connected"]]
-            if open_ids:
-                st.button(t("connect_all", n=len(open_ids)) if len(open_ids) > 1 else t("connect_one"), width="stretch",
-                          on_click=session.set_selected, args=(selected + open_ids,))
-            for s in sugg:
-                # gleiche Karte wie bei den Bundles: ganze Fläche klickbar, Häkchen = verbunden
-                with st.container(key=f"card-on-sg-{key_of(s['bundle'])}"):
-                    st.checkbox(f"**{bundle_title(s['bundle'])}**", value=s["connected"],
-                                key=f"sg_{sid}_{s['bundle']}_{s['connected']}", on_change=set_connected,
-                                args=(s["bundle"], not s["connected"]))
-                    st.markdown(f"<div class='kb-meta'>{t('hits_meta', n=s['hits'], ex=esc(' · '.join(s['examples'][:2])))}"
-                                f"</div>", unsafe_allow_html=True)
-        if selected:
-            hits = parse_items(call(tools.search, topic, None, 6, default="") or "")
-            if hits:
-                with st.expander(f'{t("hits_title")} ({len(hits)})', key=f"exp_hits_{sid}"):
-                    for n, (title, uid, typ) in enumerate(hits):
-                        if st.button(title, key=f"hit_{n}_{uid}", width="stretch", type="tertiary",
-                                     help=f"{uid} · {typ}"):
-                            open_view(uid)
-
-    infos = call(tools.list_bundles, default=[]) or []
-    st.markdown(f'<p class="kb-col-title">{t("bundles_title")}</p>'
-                f'<p class="kb-count">{t("count", n=len(selected), total=len(infos))}</p>', unsafe_allow_html=True)
-    groups: dict[str, list] = {}
-    for i in infos:
-        groups.setdefault(i["kind"], []).append(i)
-    for g, (kind, items) in enumerate(groups.items()):
-        label = t(f"kind_{kind}")
-        label = label if not label.startswith("kind_") else kind.title()
-        n_on = sum(i["connected"] for i in items)
-        # Ausklappbar; Zustand bleibt per key erhalten, auch wenn sich die Zahl im Titel ändert
-        group = st.expander(f'{label} · {t("group_meta", n=n_on, total=len(items))}', expanded=g == 0,
-                            key=f"exp_group_{kind}")
-        for i in items:
-            # ganze Karte ist klickbar (CSS legt das Checkbox-Label über die Karte)
-            with group, st.container(key=f"card-{'on' if i['visible_concepts'] else 'off'}-{key_of(i['id'])}"):
-                lv = i["your_access"]
-                access_txt = (t("all_visible") if len(lv) == 3 else t("no_access") if not lv
-                              else t("partly_visible", n=i["visible_concepts"], lv=", ".join(lv)))
-                # Key mit Status: sonst überschreibt ein alter Widget-Wert die Auswahl aus session.json
-                on = st.checkbox(f"**{bundle_title(i['id'])}**", value=i["connected"],
-                                 key=f"tg_{sid}_{i['id']}_{i['connected']}", disabled=not i["visible_concepts"])
-                if on != i["connected"]:
-                    set_connected(i["id"], on)
-                    st.rerun()
-                desc = i.get("description") or t("no_desc")
-                tip = t("card_tip", team=i.get("team") or t("team_unknown"), date=fmt_date(i.get("updated")))
-                st.markdown(f'<div class="kb-desc" title="{esc(i.get("access_reason"))}">{esc(desc)}</div>'
-                            f'<div class="kb-meta" title="{esc(tip)}">'
-                            f'{t("card_meta_short", n=i["concepts"], acc=access_txt)}</div>', unsafe_allow_html=True)
-
-    with st.expander(t("more_options"), key="exp_more_src"):
-        cid = st.text_input(t("open_by_id"), key=f"pv_id_{sid}", placeholder=t("id_ph"))
-        if st.button(t("open"), disabled=not cid.strip(), key="pv_open"):
-            open_view(cid.strip())
-
-# ---------------------------------------------------------------- Eingabe für den Agenten
+me = personas[sess["persona"]]
 out_dir = OUT_ROOT / safe_name(sess["persona"])
 out_rel = out_dir.relative_to(REPO_DIR).as_posix()
 run_key = out_rel
+ARTIFACTS = [(code, t(f"art_{code}"), fname, t(f"art_{code}_h")) for code, fname in
+             (("A", "A-praesentation.html"), ("B", "B-bid-note.md"), ("C", "C-quellenkarte.md"),
+              ("D", "D-denkschritte.md"))]
+st.markdown('<div class="kb-divider"></div>', unsafe_allow_html=True)
 
 
+def access_numbers() -> tuple[list[dict], int, list[str]]:
+    entries = call(access.read_log, sess.get("session_id"), default=[]) or []
+    allowed = sum(e.get("decision") == "allowed" for e in entries)
+    used = sorted({str(e.get("concept", "")).split(":", 1)[0] for e in entries
+                   if e.get("decision") == "allowed" and ":" in str(e.get("concept", ""))})
+    return entries, allowed, used
+
+
+# ---------------------------------------------------------------- Start: Chat mit dem Agenten + Kacheln
+def step_text(step: dict) -> str:
+    """Werkzeugaufruf des Agenten als verständlicher Satz."""
+    inp = step.get("input") or {}
+    arg = inp.get("query") or inp.get("concept_id") or inp.get("topic") or inp.get("bundle") or ""
+    label = t(f"step_{step.get('tool')}")
+    label = step.get("tool", "") if label.startswith("step_") else label
+    text = f"{esc(label)} <b>{esc(arg)}</b>" if arg else esc(label)
+    if step.get("denied"):
+        text += f' <span class="kb-flag fail">{t("step_denied")}</span>'
+    return text
+
+
+def ask(question: str) -> None:
+    """Callback: Frage an OpenCode schicken (nur aus Klick/Absenden, nie aus einem Rerun)."""
+    question = (question or "").strip()
+    if not question or chat.is_busy(sid):
+        return
+    err = chat.ask(sid, question, me.get("name", ""), out_dir, lang())
+    if err:
+        st.session_state["_chat_err"] = err
+
+
+def on_chat_submit() -> None:
+    ask(st.session_state.get(f"chat_in_{sid}") or "")
+
+
+def render_answer(n: int, msg: dict) -> None:
+    with st.chat_message("assistant", avatar=BOT_AVATAR):
+        if msg.get("error"):
+            st.markdown(f'<div class="kb-answer-err">{t("chat_error")}</div>', unsafe_allow_html=True)
+            st.caption(str(msg["error"])[:400])
+            return
+        st.markdown(MD_LINK_RE.sub(r"\1", msg["text"]))
+        if msg.get("sources"):
+            with st.container(horizontal=True, gap="small", key=f"kb-src-{n}"):
+                for k, uid in enumerate(msg["sources"][:10]):
+                    if st.button(uid.split(":", 1)[-1].split("/")[-1].replace("-", " "), key=f"src_{n}_{k}",
+                                 help=uid, icon=":material/description:"):
+                        open_view(uid)
+        steps = msg.get("steps") or []
+        if steps:
+            with st.expander(t("steps_title", n=len(steps), s=msg.get("seconds", 0)), key=f"exp_steps_{sid}_{n}"):
+                st.markdown("".join(f'<div class="kb-step done">{step_text(s)}</div>' for s in steps),
+                            unsafe_allow_html=True)
+
+
+@st.fragment(run_every=1.5)
+def chat_live() -> None:
+    """Laufende Frage: Denk-Animation und die Schritte des Agenten, live."""
+    live = chat.poll(sid)
+    if not live:
+        return
+    if live["done"]:
+        st.rerun(scope="app")
+    with st.chat_message("assistant", avatar=BOT_AVATAR):
+        steps = live["steps"][-5:]
+        st.markdown(f'<div class="kb-thinking"><span class="kb-dots"><i></i><i></i><i></i></span>'
+                    f'{t("thinking")} · {live["seconds"]} s</div>'
+                    + "".join(f'<div class="kb-step">{step_text(s)}</div>' for s in steps),
+                    unsafe_allow_html=True)
+        st.button(t("stop"), key="chat_stop", on_click=chat.stop, args=(sid,), type="tertiary",
+                  icon=":material/stop_circle:")
+
+
+def view_home() -> None:
+    messages = chat.history(sid)
+    busy = chat.is_busy(sid)
+    _, mid, _ = st.columns([1, 3.2, 1])
+    with mid:
+        if not messages and not busy:
+            st.markdown(f'<div class="kb-greet"><img src="data:image/png;base64,{b64("openbrain-mark-256.png")}" '
+                        f'alt=""><h1>{t("hello", name=esc(me.get("name", "").split()[0]))}</h1>'
+                        f'<p>{t("hello_sub")}</p></div>', unsafe_allow_html=True)
+        else:
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
+                          on_click=chat.reset, args=(sid,), disabled=busy)
+        with st.container(key="kb-chat"):
+            for n, msg in enumerate(messages):
+                if msg["role"] == "user":
+                    with st.container(key=f"kb-user-{n}"):
+                        st.markdown(f'<div class="kb-bubble">{esc(msg["text"])}</div>', unsafe_allow_html=True)
+                else:
+                    render_answer(n, msg)
+            chat_live()
+
+        err = st.session_state.pop("_chat_err", None)
+        if err:
+            st.error(err)
+        blocked = t("ask_no_opencode") if not runner.available() else t("ask_need_bundle") if not selected else ""
+        with st.container(key="kb-ask"):
+            st.chat_input(t("ask_ph"), key=f"chat_in_{sid}", on_submit=on_chat_submit,
+                          disabled=bool(blocked) or busy)
+        if blocked:
+            st.markdown(f'<div class="kb-empty kb-center-text">{blocked}</div>', unsafe_allow_html=True)
+        elif not messages and not busy:
+            with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="kb-chips"):
+                for k in (1, 2, 3):
+                    st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))
+        # Was gerade verbunden ist – der Agent sieht nur das
+        names = " · ".join(bundle_title(b) for b in selected) or t("none_connected")
+        with st.container(horizontal=True, horizontal_alignment="center", vertical_alignment="center",
+                          gap="small", key="kb-connected"):
+            st.markdown(f'<span class="kb-meta">{t("connected_now")} <b>{esc(names)}</b></span>',
+                        unsafe_allow_html=True)
+            st.button(t("change_sources"), key="go_sources_inline", type="tertiary", on_click=go, args=("sources",))
+        if runner.available() and selected:
+            st.markdown(f'<div class="kb-meta kb-center-text">{t("chat_cost", model=esc(runner.model_label()))}</div>',
+                        unsafe_allow_html=True)
+
+    # Drei Kacheln: ganze Kachel ist ein (unsichtbarer) Button, der den Bereich öffnet
+    infos = call(tools.list_bundles, default=[]) or []
+    done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
+    entries, allowed, _ = access_numbers()
+    tiles = [("sources", t("tile_sources"), len(selected), t("tile_sources_l", total=len(infos))),
+             ("proposal", t("tile_proposal"), done, t("tile_proposal_l")),
+             ("access", t("tile_access"), allowed, t("tile_access_l", d=len(entries) - allowed))]
+    _, *cols, _ = st.columns([0.6, 1, 1, 1, 0.6], gap="medium")
+    for col, (v, title, num, label) in zip(cols, tiles):
+        with col, st.container(key=f"tile-{v}"):
+            st.markdown(f'<div class="kb-tile"><span>{title}</span><div class="kb-num">{num}</div>'
+                        f'<div class="kb-label">{label}</div><em>{t("tile_open")} →</em></div>',
+                        unsafe_allow_html=True)
+            st.button(title, key=f"tile_btn_{v}", on_click=go, args=(v,), width="stretch")
+
+
+# ---------------------------------------------------------------- Quellen
+def view_sources() -> None:
+    col_find, col_list = st.columns([1, 1.25], gap="large")
+    with col_find:
+        st.markdown(f'<p class="kb-col-title">{t("sources")}</p>', unsafe_allow_html=True)
+        topic = st.text_input(t("topic"), key=f"q_topic_{sid}", label_visibility="collapsed",
+                              placeholder=t("topic_ph"))
+        if topic.strip():
+            with st.spinner(t("searching")):
+                sugg = call(tools.suggest_bundles, topic, default=[]) or []
+            if not sugg:
+                st.markdown(f'<div class="kb-empty">{t("no_match")}</div>', unsafe_allow_html=True)
+            else:
+                open_ids = [s["bundle"] for s in sugg if not s["connected"]]
+                if open_ids:
+                    st.button(t("connect_all", n=len(open_ids)) if len(open_ids) > 1 else t("connect_one"),
+                              width="stretch", on_click=session.set_selected, args=(selected + open_ids,))
+                for s in sugg:
+                    # gleiche Karte wie bei den Bundles: ganze Fläche klickbar, Häkchen = verbunden
+                    with st.container(key=f"card-on-sg-{key_of(s['bundle'])}"):
+                        st.checkbox(f"**{bundle_title(s['bundle'])}**", value=s["connected"],
+                                    key=f"sg_{sid}_{s['bundle']}_{s['connected']}", on_change=set_connected,
+                                    args=(s["bundle"], not s["connected"]))
+                        st.markdown(f"<div class='kb-meta'>{t('hits_meta', n=s['hits'], ex=esc(' · '.join(s['examples'][:2])))}"
+                                    f"</div>", unsafe_allow_html=True)
+            if selected:
+                hits = parse_items(call(tools.search, topic, None, 6, default="") or "")
+                if hits:
+                    with st.expander(f'{t("hits_title")} ({len(hits)})', key=f"exp_hits_{sid}"):
+                        for n, (title, uid, typ) in enumerate(hits):
+                            if st.button(title, key=f"hit_{n}_{uid}", width="stretch", type="tertiary",
+                                         help=f"{uid} · {typ}"):
+                                open_view(uid)
+        else:
+            st.markdown(f'<div class="kb-empty">{t("step1_p")}</div>', unsafe_allow_html=True)
+        with st.expander(t("more_options"), key="exp_more_src"):
+            cid = st.text_input(t("open_by_id"), key=f"pv_id_{sid}", placeholder=t("id_ph"))
+            if st.button(t("open"), disabled=not cid.strip(), key="pv_open"):
+                open_view(cid.strip())
+
+    with col_list:
+        infos = call(tools.list_bundles, default=[]) or []
+        st.markdown(f'<p class="kb-col-title">{t("bundles_title")}</p>'
+                    f'<p class="kb-count">{t("count", n=len(selected), total=len(infos))}</p>', unsafe_allow_html=True)
+        groups: dict[str, list] = {}
+        for i in infos:
+            groups.setdefault(i["kind"], []).append(i)
+        for g, (kind, items) in enumerate(groups.items()):
+            label = t(f"kind_{kind}")
+            label = label if not label.startswith("kind_") else kind.title()
+            n_on = sum(i["connected"] for i in items)
+            # Ausklappbar; Zustand bleibt per key erhalten, auch wenn sich die Zahl im Titel ändert
+            group = st.expander(f'{label} · {t("group_meta", n=n_on, total=len(items))}', expanded=g == 0,
+                                key=f"exp_group_{kind}")
+            for i in items:
+                # ganze Karte ist klickbar (CSS legt das Checkbox-Label über die Karte)
+                with group, st.container(key=f"card-{'on' if i['visible_concepts'] else 'off'}-{key_of(i['id'])}"):
+                    lv = i["your_access"]
+                    access_txt = (t("all_visible") if len(lv) == 3 else t("no_access") if not lv
+                                  else t("partly_visible", n=i["visible_concepts"], lv=", ".join(lv)))
+                    # Key mit Status: sonst überschreibt ein alter Widget-Wert die Auswahl aus session.json
+                    on = st.checkbox(f"**{bundle_title(i['id'])}**", value=i["connected"],
+                                     key=f"tg_{sid}_{i['id']}_{i['connected']}", disabled=not i["visible_concepts"])
+                    if on != i["connected"]:
+                        set_connected(i["id"], on)
+                        st.rerun()
+                    desc = i.get("description") or t("no_desc")
+                    tip = t("card_tip", team=i.get("team") or t("team_unknown"), date=fmt_date(i.get("updated")))
+                    st.markdown(f'<div class="kb-desc" title="{esc(i.get("access_reason"))}">{esc(desc)}</div>'
+                                f'<div class="kb-meta" title="{esc(tip)}">'
+                                f'{t("card_meta_short", n=i["concepts"], acc=access_txt)}</div>', unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- Angebot: Eingabe + Studio
 @st.fragment(run_every=3)
 def run_status() -> None:
     """Fortschritt eines Agent-Laufs; lädt die Seite neu, sobald er fertig ist."""
@@ -356,55 +526,6 @@ def run_status() -> None:
     if not stat["running"] and not st.session_state.get(flag):
         st.session_state[flag] = True
         st.rerun(scope="app")  # Studio zeigt die neuen Dateien
-
-
-with col_in:
-    st.markdown(f'<p class="kb-col-title">{t("input_title")}</p>', unsafe_allow_html=True)
-    if not selected:
-        st.markdown(f'<div class="kb-empty">{t("need_bundle")}</div>', unsafe_allow_html=True)
-    tab_text, tab_file = st.tabs([t("tab_text"), t("tab_file")], key=f"tabs_in_{sid}")
-    with tab_text:
-        text = st.text_area(t("text_label"), key=f"chat_text_{sid}", height=200, placeholder=t("text_ph"),
-                            label_visibility="collapsed")
-    with tab_file:
-        up = st.file_uploader(t("file_label"), type=["md", "txt"], key=f"chat_up_{sid}",
-                              label_visibility="collapsed")
-    if st.button(t("provide"), disabled=not (up or text.strip()), key="chat_save"):
-        try:
-            UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-            raw = up.getvalue().decode("utf-8", errors="replace") if up else text
-            name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
-            target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
-            target.write_text(raw, encoding="utf-8")
-            rel = target.resolve()
-            st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
-                                                    if rel.is_relative_to(REPO_DIR) else rel.as_posix())
-        except Exception as exc:
-            st.error(t("save_failed", err=exc))
-    saved = st.session_state.get(f"chat_file_{sid}")
-    if saved:
-        prompt = t("prompt", file=saved, out=out_rel)
-        if runner.available():
-            running = runner.is_running(run_key)
-            if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
-                         help=t("start_help", model=runner.model_label())):
-                err = runner.start(run_key, prompt, out_dir)
-                if err:
-                    st.error(err)
-                else:
-                    st.toast(t("agent_started"))
-            st.caption(t("model_caption", model=runner.model_label()))
-        with st.expander(t("manual_start"), key="exp_manual"):
-            st.markdown(f'<div class="kb-meta">{t("paste_yourself")}</div>', unsafe_allow_html=True)
-            st.code(prompt, language=None)
-    run_status()
-    st.markdown(f'<div class="kb-meta">{t("input_footer")}</div>', unsafe_allow_html=True)
-
-
-# ---------------------------------------------------------------- Studio
-ARTIFACTS = [(code, t(f"art_{code}"), fname, t(f"art_{code}_h")) for code, fname in
-             (("A", "A-praesentation.html"), ("B", "B-bid-note.md"), ("C", "C-quellenkarte.md"),
-              ("D", "D-denkschritte.md"))]
 
 
 @st.dialog(t("result"), width="large")
@@ -428,59 +549,111 @@ def artifact_view(code: str) -> None:
         st.markdown(content)
 
 
-with col_studio:
-    st.markdown(f'<p class="kb-col-title">{t("studio")}</p>', unsafe_allow_html=True)
-    any_file = False
-    for code, label, fname, hint in ARTIFACTS:
-        path = out_dir / fname
-        exists = path.exists()
-        any_file |= exists
-        when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
-        with st.container(key=f"art-{code}-{'on' if exists else 'off'}"):
-            c1, c2 = st.columns([4, 2], vertical_alignment="center")
-            c1.markdown(f'<div class="kb-art"><span class="kb-art-code">{code}</span><div><b>{label}</b><br>'
-                        f'<span class="kb-meta">{hint}<br>{t("created_at", t=when) if exists else t("still_open")}</span>'
-                        f'</div></div>', unsafe_allow_html=True)
-            if exists and c2.button(t("open"), key=f"studio_{code}", type="tertiary", width="stretch"):
-                artifact_view(code)
-    if not any_file:
-        st.markdown(f'<div class="kb-empty">{t("no_results")}</div>', unsafe_allow_html=True)
-    else:
-        result = call(check.run, out_dir, platform, sess["persona"], access.can_read, lang(), default=None)
-        if result:
-            label = {lvl: t(f"flag_{lvl}") for lvl in ("ok", "warn", "fail")}
-            n = {lvl: sum(f[0] == lvl for f in result["findings"]) for lvl in label}
-            # Fehler sind sofort sichtbar, sonst bleibt die Prüfung zugeklappt
-            with st.expander(t("check_summary", **n), expanded=bool(n["fail"]), key="exp_check"):
-                st.markdown("".join(f'<div class="kb-check"><span class="kb-flag {lvl}">{label[lvl]}</span>'
-                                    f'{esc(text)}</div>' for lvl, text in result["findings"]), unsafe_allow_html=True)
-                if result["stats"]:
-                    st.markdown('<div class="kb-meta">' + " · ".join(f"{v} {esc(k)}" for k, v in result["stats"].items())
-                                + "</div>", unsafe_allow_html=True)
+def view_proposal() -> None:
+    col_in, col_studio = st.columns([1.3, 1], gap="large")
+    with col_in:
+        st.markdown(f'<p class="kb-col-title">{t("input_title")}</p>', unsafe_allow_html=True)
+        if not selected:
+            st.markdown(f'<div class="kb-empty">{t("need_bundle")}</div>', unsafe_allow_html=True)
+        tab_text, tab_file = st.tabs([t("tab_text"), t("tab_file")], key=f"tabs_in_{sid}")
+        with tab_text:
+            text = st.text_area(t("text_label"), key=f"chat_text_{sid}", height=220, placeholder=t("text_ph"),
+                                label_visibility="collapsed")
+        with tab_file:
+            up = st.file_uploader(t("file_label"), type=["md", "txt"], key=f"chat_up_{sid}",
+                                  label_visibility="collapsed")
+        if st.button(t("provide"), disabled=not (up or text.strip()), key="chat_save"):
+            try:
+                UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+                raw = up.getvalue().decode("utf-8", errors="replace") if up else text
+                name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
+                target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
+                target.write_text(raw, encoding="utf-8")
+                rel = target.resolve()
+                st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
+                                                        if rel.is_relative_to(REPO_DIR) else rel.as_posix())
+            except Exception as exc:
+                st.error(t("save_failed", err=exc))
+        saved = st.session_state.get(f"chat_file_{sid}")
+        if saved:
+            prompt = t("prompt", file=saved, out=out_rel)
+            if runner.available():
+                running = runner.is_running(run_key)
+                if st.button(t("start_agent"), type="primary", disabled=running or not selected, key="run_start",
+                             help=t("start_help", model=runner.model_label())):
+                    err = runner.start(run_key, prompt, out_dir)
+                    if err:
+                        st.error(err)
+                    else:
+                        st.toast(t("agent_started"))
+                st.caption(t("model_caption", model=runner.model_label()))
+            with st.expander(t("manual_start"), key="exp_manual"):
+                st.markdown(f'<div class="kb-meta">{t("paste_yourself")}</div>', unsafe_allow_html=True)
+                st.code(prompt, language=None)
+        run_status()
+        st.markdown(f'<div class="kb-meta">{t("input_footer")}</div>', unsafe_allow_html=True)
 
-    entries = call(access.read_log, sess.get("session_id"), default=[]) or []
-    allowed = sum(e.get("decision") == "allowed" for e in entries)
-    used = sorted({str(e.get("concept", "")).split(":", 1)[0] for e in entries
-                   if e.get("decision") == "allowed" and ":" in str(e.get("concept", ""))})
-    st.markdown(f'<p class="kb-col-title">{t("access_title")}</p>',
-                unsafe_allow_html=True)
-    c1, c2, c3 = st.columns(3)
-    for col, num, label in ((c1, len(used), t("used_bundles")), (c2, allowed, t("allowed")),
-                            (c3, len(entries) - allowed, t("denied"))):
-        col.markdown(f"<div class='kb-num'>{num}</div><div class='kb-label'>{label}</div>", unsafe_allow_html=True)
-    if used:
-        st.markdown(" ".join(f"<span class='kb-pill muted'>{esc(b)}</span>" for b in used), unsafe_allow_html=True)
-    if entries:
-        with st.expander(t("access_log"), key="exp_log"):
+    with col_studio:
+        st.markdown(f'<p class="kb-col-title">{t("studio")}</p>', unsafe_allow_html=True)
+        any_file = False
+        for code, label, fname, hint in ARTIFACTS:
+            path = out_dir / fname
+            exists = path.exists()
+            any_file |= exists
+            when = f"{datetime.fromtimestamp(path.stat().st_mtime):%H:%M}" if exists else ""
+            with st.container(key=f"art-{code}-{'on' if exists else 'off'}"):
+                c1, c2 = st.columns([4, 2], vertical_alignment="center")
+                c1.markdown(f'<div class="kb-art"><span class="kb-art-code">{code}</span><div><b>{label}</b><br>'
+                            f'<span class="kb-meta">{hint}<br>{t("created_at", t=when) if exists else t("still_open")}</span>'
+                            f'</div></div>', unsafe_allow_html=True)
+                if exists and c2.button(t("open"), key=f"studio_{code}", type="tertiary", width="stretch"):
+                    artifact_view(code)
+        if not any_file:
+            st.markdown(f'<div class="kb-empty">{t("no_results")}</div>', unsafe_allow_html=True)
+        else:
+            result = call(check.run, out_dir, platform, sess["persona"], access.can_read, lang(), default=None)
+            if result:
+                label = {lvl: t(f"flag_{lvl}") for lvl in ("ok", "warn", "fail")}
+                n = {lvl: sum(f[0] == lvl for f in result["findings"]) for lvl in label}
+                # Fehler sind sofort sichtbar, sonst bleibt die Prüfung zugeklappt
+                with st.expander(t("check_summary", **n), expanded=bool(n["fail"]), key="exp_check"):
+                    st.markdown("".join(f'<div class="kb-check"><span class="kb-flag {lvl}">{label[lvl]}</span>'
+                                        f'{esc(text)}</div>' for lvl, text in result["findings"]), unsafe_allow_html=True)
+                    if result["stats"]:
+                        st.markdown('<div class="kb-meta">' + " · ".join(f"{v} {esc(k)}" for k, v in result["stats"].items())
+                                    + "</div>", unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- Zugriffe
+def view_access() -> None:
+    entries, allowed, used = access_numbers()
+    _, mid, _ = st.columns([0.5, 3, 0.5])
+    with mid:
+        st.markdown(f'<p class="kb-col-title">{t("access_title")}</p>'
+                    f'<p class="kb-meta">{t("access_hint")}</p>', unsafe_allow_html=True)
+        cols = st.columns(3)
+        for col, num, label in ((cols[0], len(used), t("used_bundles")), (cols[1], allowed, t("allowed")),
+                                (cols[2], len(entries) - allowed, t("denied"))):
+            with col, st.container(key=f"stat-{label}"):
+                st.markdown(f"<div class='kb-num'>{num}</div><div class='kb-label'>{label}</div>",
+                            unsafe_allow_html=True)
+        if used:
+            st.markdown(" ".join(f"<span class='kb-pill muted'>{esc(b)}</span>" for b in used), unsafe_allow_html=True)
+        if entries:
             only_denied = st.toggle(t("only_denied"), key=f"pv_denied_{sid}")
             rows = [e for e in reversed(entries) if not only_denied or e.get("decision") == "denied"]
             st.dataframe([{t("col_time"): e.get("ts", "")[11:], t("col_action"): e.get("action"),
                            t("col_concept"): masked(e),
                            t("col_decision"): t("allowed") if e.get("decision") == "allowed" else t("denied"),
-                           t("col_reason"): e.get("reason")} for e in rows], hide_index=True, width="stretch", height=260)
+                           t("col_reason"): e.get("reason")} for e in rows], hide_index=True, width="stretch",
+                         height=420)
             st.download_button(t("export_log"),
                                json.dumps([dict(e, concept=masked(e)) for e in entries], ensure_ascii=False, indent=1),
                                file_name=f"access-log-{sid}-{datetime.now():%H%M}.json", mime="application/json")
-    else:
-        st.markdown(f'<div class="kb-empty">{t("no_access_yet")}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="kb-meta">{t("session", sid=sid)}</div>', unsafe_allow_html=True)
+        else:
+            st.markdown(f'<div class="kb-empty">{t("no_access_yet")}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="kb-meta">{t("session", sid=sid)}</div>', unsafe_allow_html=True)
+
+
+with st.container(key=f"kb-view-{view}"):
+    {"home": view_home, "sources": view_sources, "proposal": view_proposal, "access": view_access}[view]()

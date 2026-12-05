@@ -47,6 +47,11 @@ def is_busy(sid: str) -> bool:
     return _chat(sid)["pending"] is not None
 
 
+def any_running() -> bool:
+    """Läuft gerade irgendeine Chat-Antwort? Dann ist der Persona-Wechsel gesperrt (sonst fremde Rechte)."""
+    return any(c["pending"] is not None for c in CHATS.values())
+
+
 def reset(sid: str) -> None:
     runner.stop(_key(sid))
     CHATS.pop(sid, None)

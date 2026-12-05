@@ -7,9 +7,10 @@
 ## Was die Lösung macht
 1. **Anmelden und Bundles wählen.** Im Katalog die eigene Rolle wählen (z. B. Bid Managerin Ferrostahl), ein Thema eintippen. Die Plattform schlägt passende Bundles vor, ein Klick verbindet sie.
 2. **Ausschreibung einfügen.** Text oder Datei in die Oberfläche geben. Sie zeigt eine Zeile, die man in den Agenten (OpenCode) kopiert.
-3. **Der Agent kombiniert die Bundles.** Unser Skill `bundles-kombinieren` sucht in allen verbundenen Bundles, verknüpft Kundenwissen mit dem Portfolio und belegt jede Aussage mit ihrer Quelle.
-4. **Ergebnis: das Angebot.** A Kundenpräsentation (HTML), B interne Bid Note, C Quellenkarte, D Denkschritte – abgelegt in `solution/ausgaben/` und im Studio der Oberfläche lesbar.
-5. **Zugriff ist immer geschützt.** Wer für einen anderen Kunden arbeitet, sieht nichts Vertrauliches und keine Personendaten. Jeder Zugriff steht mit Grund im Protokoll.
+3. **Fragen im Chat.** Im Reiter „Fragen“ beantwortet der Agent Fragen zu Kunden, Leistungen, Ownern und Preismodellen. Jede Quelle lässt sich direkt öffnen, Rückfragen kennen das Gespräch.
+4. **Der Agent kombiniert die Bundles.** Unser Skill `bundles-kombinieren` sucht in allen verbundenen Bundles, verknüpft Kundenwissen mit dem Portfolio und belegt jede Aussage mit ihrer Quelle.
+5. **Ergebnis: das Angebot.** A Kundenpräsentation (HTML), B interne Bid Note, C Quellenkarte, D Denkschritte – abgelegt in `solution/ausgaben/` und im Studio der Oberfläche lesbar.
+6. **Zugriff ist immer geschützt.** Wer für einen anderen Kunden arbeitet, sieht nichts Vertrauliches und keine Personendaten. Jeder Zugriff steht mit Grund im Protokoll. Oben rechts zeigt „Was darf ich sehen?“ je Bundle, was die Rolle sehen darf, wie viel gesperrt ist und warum.
 
 ```
 Oberfläche (Streamlit) ──schreibt──▶ Sitzung: Rolle + verbundene Bundles
@@ -37,8 +38,11 @@ Nützlich:
 | | |
 |---|---|
 | `solution/app.py` | Oberfläche (Katalog, Eingabe, Studio, Zugriffsprotokoll) |
+| `solution/ui/chat.py` | Chat mit dem Agenten (Fragen, Rückfragen, Quellen öffnen) |
+| `solution/ui/preise.py` | Preisprüfung: Tagessätze gegen die 3C-Spannen, Freigabestufe für den Vertragswert (Werte aus den Bundles) |
+| `solution/ui/rechte.py` | „Was darf ich sehen?“: Rechte der Persona je Bundle, gesperrte Konzepte nach Grund gezählt |
 | `solution/kb/` | Plattform: Bundles laden, Suche, Zugriffsprüfung, Schwärzung, MCP-Server |
-| `solution/policy.yaml` · `registry.yaml` | Rollen und Regeln · registrierte Bundles |
+| `solution/policy.yaml` · `registry.yaml` · `synonyme.yaml` | Rollen und Regeln · registrierte Bundles · Glossar Deutsch→Englisch für die Suche |
 | `solution/.opencode/skills/` | Skill `bundles-kombinieren` |
 | `solution/evidence/T1–T5` | Nachweise je Aufgabe, aus echten Läufen erzeugt |
 | `solution/evidence/T4/zugriffsregel.md` | Zugriffsregel auf einer Seite |

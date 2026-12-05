@@ -139,6 +139,11 @@ T: dict[str, tuple[str, str]] = {
     "links_in": ("Wird verlinkt von", "Linked from"),
     # Eingabe
     "input_title": ("Ausschreibung oder Situation", "Tender or situation"),
+    "tab_questions": ("Fragen", "Questions"),
+    "tab_offer": ("Angebot", "Offer"),
+    "chat_unavailable": ("Der Chat ist gerade nicht verfügbar: {err}", "The chat is currently unavailable: {err}"),
+    "what_can_i_see": ("Was darf ich sehen?", "What may I see?"),
+    "wait_for_answer": ("Erst die laufende Antwort abwarten oder abbrechen.", "Wait for or cancel the running answer first."),
     "need_bundle": ("Verbinde links mindestens ein Bundle. Dein Agent nutzt nur, was hier verbunden ist.",
                     "Connect at least one bundle on the left. Your agent only uses what is connected here."),
     "file_label": ("Datei (.md oder .txt)", "File (.md or .txt)"),

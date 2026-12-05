@@ -31,17 +31,23 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
 .st-key-kb-head-right { flex-wrap: nowrap; }
 
 /* ---------- Zahnrad: runder Icon-Button, öffnet die Einstellungen */
+.st-key-kb-rechte button,
 .st-key-kb-settings button {
   width: 40px; height: 40px; min-height: 40px; padding: 0 !important; border-radius: 999px !important;
   border: none !important; background: var(--surface) !important; color: var(--muted) !important;
   transition: color 180ms var(--ease), background-color 180ms var(--ease), transform 120ms var(--ease); }
+.st-key-kb-rechte button:hover,
 .st-key-kb-settings button:hover { color: var(--accent) !important;
   background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
+.st-key-kb-rechte button:active,
 .st-key-kb-settings button:active { transform: scale(0.94); }
+.st-key-kb-rechte button [data-testid="stIconMaterial"],
 .st-key-kb-settings button [data-testid="stIconMaterial"] { font-size: 1.25rem; transition: transform 240ms var(--ease); }
 .st-key-kb-settings button:hover [data-testid="stIconMaterial"] { transform: rotate(30deg); }
 /* Pfeil nach unten am Popover-Button ausblenden: das Zahnrad allein reicht */
+.st-key-kb-rechte button > div > div[aria-hidden="true"],
 .st-key-kb-settings button > div > div[aria-hidden="true"] { display: none; }
+.st-key-kb-rechte button > div,
 .st-key-kb-settings button > div { justify-content: center; }
 /* Inhalt des Menüs: Titel, zwei Zeilen „Beschriftung links, Schalter rechts" */
 .kb-pop-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
@@ -208,3 +214,111 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 [data-baseweb="tab"][aria-selected="false"] p { color: var(--muted); }
 [data-baseweb="tab"]:hover p { color: var(--accent); }
 [data-baseweb="tab-border"] { background: var(--line); }
+
+/* ---------- Navigation oben: vier Segmente, ein gleitender Knopf (wie die Schalter) */
+.st-key-view [role="radiogroup"] {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0;
+  width: 400px !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
+.st-key-view [role="radiogroup"]::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(25% - 1.5px);
+  border-radius: 999px; background: var(--thumb); box-shadow: var(--thumb-shadow);
+  transition: transform 260ms var(--ease); }
+.st-key-view [role="radiogroup"]:has(button:nth-child(2)[aria-checked="true"])::before { transform: translateX(100%); }
+.st-key-view [role="radiogroup"]:has(button:nth-child(3)[aria-checked="true"])::before { transform: translateX(200%); }
+.st-key-view [role="radiogroup"]:has(button:nth-child(4)[aria-checked="true"])::before { transform: translateX(300%); }
+.st-key-view button {
+  position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 12px;
+  border: none !important; border-radius: 999px !important; background: transparent !important; box-shadow: none;
+  color: var(--muted) !important; transition: color 180ms var(--ease), transform 120ms var(--ease); }
+.st-key-view button p { font-size: 0.875rem; font-weight: 500; }
+.st-key-view button:hover, .st-key-view button[aria-checked="true"] { color: var(--text) !important; }
+.st-key-view button[aria-checked="true"] p { font-weight: 600; }
+.st-key-view button:active { transform: scale(0.96); }
+/* Bereich wechselt: Inhalt blendet sanft ein */
+[class*="st-key-kb-view-"] { animation: kb-in 320ms var(--ease) both; }
+
+/* ---------- Startseite: Begrüßung */
+.kb-greet { text-align: center; margin: 7vh auto 32px; max-width: 640px; animation: kb-in 420ms var(--ease) both; }
+.kb-greet img { width: 64px; height: 64px; margin-bottom: 24px; animation: kb-rise 600ms var(--ease) both; }
+.kb-greet h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 12px; }
+.kb-greet p { color: var(--muted); font-size: 1.05rem; line-height: 1.55; margin: 0 auto; max-width: 56ch; }
+.kb-center-text { text-align: center; margin: 8px auto 0; }
+
+/* ---------- Chat-Eingabe: große Pille, weicher Fokusring */
+.st-key-kb-ask [data-testid="stChatInput"] { border: none !important; border-radius: 26px; background: var(--surface);
+  box-shadow: var(--card-edge); transition: box-shadow 180ms var(--ease); }
+.st-key-kb-ask [data-testid="stChatInput"]:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), var(--card-edge-hover); }
+.st-key-kb-ask [data-testid="stChatInput"] > div { border: none !important; background: transparent !important; }
+.st-key-kb-ask textarea { font-size: 1rem !important; }
+.st-key-kb-ask [data-testid="stChatInputSubmitButton"] { border-radius: 999px; }
+.st-key-kb-ask [data-testid="stChatInputSubmitButton"]:not(:disabled) { background: var(--accent) !important; color: #FFFFFF !important; }
+
+/* Beispielfragen als ruhige Pillen */
+.st-key-kb-chips { margin-top: 8px; flex-wrap: wrap; }
+.st-key-kb-chips button { border: none !important; background: var(--surface) !important; border-radius: 999px !important;
+  min-height: 32px; padding: 4px 14px; color: var(--muted) !important;
+  transition: color 180ms var(--ease), background-color 180ms var(--ease), transform 120ms var(--ease); }
+.st-key-kb-chips button p { font-size: 0.85rem; }
+.st-key-kb-chips button:hover { color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
+.st-key-kb-chips button:active { transform: scale(0.97); }
+.st-key-kb-connected { margin-top: 8px; }
+.st-key-kb-connected .kb-meta b { color: var(--text); font-weight: 600; }
+
+/* ---------- Chat-Verlauf */
+.st-key-kb-chat { gap: 16px; margin-bottom: 16px; }
+[class*="st-key-kb-user-"] { display: flex; align-items: flex-end; animation: kb-in 300ms var(--ease) both; }
+.kb-bubble { margin-left: auto; max-width: 80%; width: fit-content; padding: 10px 16px; border-radius: 20px 20px 6px 20px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 0.95rem; line-height: 1.5;
+  white-space: pre-wrap; }
+.st-key-kb-chat [data-testid="stChatMessage"] { background: transparent; padding: 0; gap: 12px;
+  animation: kb-in 360ms var(--ease) both; }
+.st-key-kb-chat [data-testid="stChatMessage"] img { border-radius: 10px; }
+.st-key-kb-chat [data-testid="stChatMessageContent"] { font-size: 0.95rem; line-height: 1.6; max-width: 68ch; }
+.kb-answer-err { color: var(--bad); font-weight: 600; }
+
+/* Denk-Anzeige: drei Punkte, Avatar „atmet", Schritte erscheinen nacheinander */
+.kb-thinking { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 4px 0 8px; }
+.kb-dots { display: inline-flex; gap: 4px; }
+.kb-dots i { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); animation: kb-dot 1.2s var(--ease) infinite; }
+.kb-dots i:nth-child(2) { animation-delay: 150ms; }
+.kb-dots i:nth-child(3) { animation-delay: 300ms; }
+.st-key-kb-chat [data-testid="stChatMessage"]:has(.kb-thinking) img { animation: kb-breathe 1.8s ease-in-out infinite; }
+.kb-step { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 0.85rem; line-height: 1.5;
+  margin: 2px 0; animation: kb-in 300ms var(--ease) both; }
+.kb-step::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 999px; transform: translateY(-1px);
+  background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.kb-step.done::before { background: var(--accent); }
+.kb-step b { color: var(--text); font-weight: 500; }
+
+/* Quellen unter der Antwort: kleine Pillen, öffnen das Konzept rechts */
+[class*="st-key-kb-src-"] { flex-wrap: wrap; margin-top: 4px; }
+[class*="st-key-kb-src-"] button { border: none !important; background: var(--surface) !important; border-radius: 999px !important;
+  min-height: 28px; padding: 2px 12px; transition: color 180ms var(--ease), background-color 180ms var(--ease), transform 120ms var(--ease); }
+[class*="st-key-kb-src-"] button p { font-size: 0.8rem; }
+[class*="st-key-kb-src-"] button:hover { color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
+[class*="st-key-kb-src-"] button:active { transform: scale(0.97); }
+
+/* ---------- Kacheln: ganze Fläche klickbar (echter Button in Kachelgröße, unsichtbar darüber) */
+[class*="st-key-tile-"] { position: relative; margin-top: 40px; border-radius: 18px; padding: 24px;
+  background: var(--surface); transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+  animation: kb-in 420ms var(--ease) 120ms both; }
+[class*="st-key-tile-"]:hover { transform: translateY(-2px); box-shadow: var(--card-edge-hover); }
+[class*="st-key-tile-"]:active { transform: scale(0.98); transition-duration: 120ms; }
+[class*="st-key-tile-"]:has(button:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+[class*="st-key-tile-"] [data-testid="stElementContainer"]:has(.stButton) { position: absolute; inset: 0; z-index: 2; margin: 0; }
+[class*="st-key-tile-"] .stButton, [class*="st-key-tile-"] .stButton button { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.kb-tile span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.kb-tile .kb-num { margin-top: 8px; color: var(--text); }
+.kb-tile em { display: block; margin-top: 16px; font-style: normal; font-size: 0.85rem; font-weight: 500; color: var(--accent);
+  transition: transform 180ms var(--ease); }
+[class*="st-key-tile-"]:hover .kb-tile em { transform: translateX(4px); }
+
+/* ---------- Zugriffe: Kennzahlen als ruhige Karten */
+[class*="st-key-stat-"] { background: var(--surface); border-radius: 16px; padding: 20px 24px; }
+
+@keyframes kb-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+@keyframes kb-breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); } }
+@keyframes kb-rise { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .st-key-view [role="radiogroup"] { width: 100% !important; } }
