@@ -20,6 +20,13 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
            background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-right: 6px; }
 .kb-pill.muted { background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; opacity: 0.8; }
 
+/* Prüfung im Studio: Status als kleine Marke, Text ruhig */
+.kb-check { font-size: 0.85rem; line-height: 1.45; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+.kb-flag { flex: none; font-size: 0.7rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+.kb-flag.ok { background: color-mix(in srgb, #34C759 20%, transparent); }
+.kb-flag.warn { background: color-mix(in srgb, #FF9F0A 24%, transparent); }
+.kb-flag.fail { background: color-mix(in srgb, #FF3B30 22%, transparent); }
+
 /* Karten: nur Container mit Klick-Inhalt heben sich leicht an */
 div[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 16px;
   transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }

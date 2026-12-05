@@ -24,7 +24,7 @@ st.set_page_config(page_title="Proposal Intelligence", layout="wide", initial_si
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import runner  # noqa: E402
+    from ui import check, runner  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
     st.error("Die Bundles konnten nicht geladen werden.")
@@ -364,6 +364,16 @@ with col_studio:
     if not any_file:
         st.markdown('<div class="kb-empty">Noch keine Ergebnisse für diese Persona. Ausschreibung '
                     'bereitstellen und den Agenten starten.</div>', unsafe_allow_html=True)
+    else:
+        st.markdown('<p class="kb-col-title" style="margin-top:16px">Prüfung</p>', unsafe_allow_html=True)
+        result = call(check.run, out_dir, platform, sess["persona"], access.can_read, default=None)
+        if result:
+            label = {"ok": "OK", "warn": "Hinweis", "fail": "Fehler"}
+            st.markdown("".join(f'<div class="kb-check"><span class="kb-flag {lvl}">{label[lvl]}</span>'
+                                f'{esc(text)}</div>' for lvl, text in result["findings"]), unsafe_allow_html=True)
+            if result["stats"]:
+                st.markdown('<div class="kb-meta">' + " · ".join(f"{v} {esc(k)}" for k, v in result["stats"].items())
+                            + "</div>", unsafe_allow_html=True)
 
     entries = call(access.read_log, sess.get("session_id"), default=[]) or []
     allowed = sum(e.get("decision") == "allowed" for e in entries)

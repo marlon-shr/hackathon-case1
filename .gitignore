@@ -37,3 +37,6 @@ solution/logs/
 
 # Hochgeladene Ausschreibungen/Situationen (können Kundendaten enthalten)
 solution/eingaben/
+
+# Verlauf von Agent-Läufen aus der Oberfläche
+solution/ausgaben/*/lauf.log
