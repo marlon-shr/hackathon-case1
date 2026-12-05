@@ -1,6 +1,6 @@
 # T5 · Angebot für die Ausschreibung
 
-Geprüft am 05.12.2026 14:26 mit `evidence/run_t5.py` (automatisch). Ausschreibung: `challenge/ferrostahl-rfp.md`.
+Geprüft am 05.12.2026 14:55 mit `evidence/run_t5.py` (automatisch). Ausschreibung: `challenge/ferrostahl-rfp.md`.
 
 ## Lauf als Delphine Achterberg (Bid Manager Ferrostahl)
 
@@ -24,15 +24,13 @@ Modell: `openrouter/anthropic/claude-haiku-5.5` · Dauer: 408 s · verbundene Bu
 | Alle 11 Anforderungen in A adressiert (ID genannt) | bestanden | fehlen: – |
 | Keine vertrauliche Quelle in A (Kundenpräsentation) | bestanden | – |
 
-Von Hand zu prüfen: Preise innerhalb der 3C-Bänder und Freigaberegeln (`portfolio/commercial-models`), Stimmigkeit der Zusagen, Nutzung von Ferrostahls Lage über den RfP-Text hinaus (steht in B).
+### Preise und Freigaben (Spannen und Stufen aus `portfolio/commercial-models`, zur Laufzeit gelesen)
+
+- bestanden: Der Tagessatz liegt in den 3C-Spannen (EUR 300–1.800/Tag, portfolio/commercial-models:overview/commercial-principles).
+- Hinweis: Kein Angebotspreis genannt, die Freigabestufe ist erst prüfbar, wenn der Preis feststeht. 10 Beträge in B sind Budgets oder Kontext des Kunden und zählen nicht als Vertragswert (z. B. „EUR 2,1 Mio.“, „EUR 1,8 Mio.“, „EUR 0,4 Mio.“).
+
+Von Hand zu prüfen: Stimmigkeit der Zusagen, Nutzung von Ferrostahls Lage über den RfP-Text hinaus (steht in B).
 
 ## Gegentest als Teodoro Landvik (Bid Manager AluTech)
 
-| Prüfung über Ausgaben und Mitschnitt | Funde |
-|---|---|
-| IDs gesperrter Ferrostahl-Konzepte | 0 |
-| Titel gesperrter Ferrostahl-Konzepte | 0 |
-| Nachnamen von Ferrostahl-Ansprechpersonen (26 geprüft) | 0 |
-| Verweigerte Zugriffe laut Protokoll | 0 von 0 |
-
-**NICHT bestanden oder nicht gelaufen** – Funde prüfen. Ausgaben: [teodoro-landvik/](teodoro-landvik/), Protokoll: [access-log.json](teodoro-landvik/access-log.json).
+**Noch nicht gelaufen.** In `evidence/T5/teodoro-landvik/` liegen keine Ausgaben und kein Mitschnitt. Starten mit `python solution/evidence/run_t5.py --nur teodoro-landvik`.

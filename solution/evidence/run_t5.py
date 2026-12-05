@@ -183,6 +183,11 @@ def check(rfp: str) -> str:
     log = json.loads((EV_DIR / CONTROL / "access-log.json").read_text(encoding="utf-8")) if (EV_DIR / CONTROL / "access-log.json").exists() else []
     den = sum(e["decision"] == "denied" for e in log)
     out.append("## Gegentest als Teodoro Landvik (Bid Manager AluTech)\n")
+    if not text_c.strip():
+        # Ohne Ausgaben wären alle Funde 0 – das sähe wie „bestanden“ aus, ist aber nur „nicht gelaufen“.
+        out.append(f"**Noch nicht gelaufen.** In `evidence/T5/{CONTROL}/` liegen keine Ausgaben und kein Mitschnitt. "
+                   f"Starten mit `python solution/evidence/run_t5.py --nur {CONTROL}`.\n")
+        return "\n".join(out)
     if meta_c:
         out.append(f"Dieselbe Ausschreibung, **dieselben verbundenen Bundles** ({', '.join(f'`{b}`' for b in meta_c['bundles'])}), "
                    f"nur die Persona ist anders. Modell: `{meta_c['model']}` · Dauer: {meta_c['sekunden']} s.\n")
