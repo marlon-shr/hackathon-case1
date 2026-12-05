@@ -330,7 +330,6 @@ with head_r, st.container(horizontal=True, horizontal_alignment="right", vertica
     with st.popover(persona_label(me) if me else t("pick_persona"), icon=":material/person:", width=270,
                     key="kb-persona-menu", disabled=busy_any,
                     help=f'{t("signed_in_as")}: {me.get("name", "")} · {me.get("role", "")}' if me else None):
-        st.markdown(f'<p class="kb-pop-title">{t("signed_in_as")}</p>', unsafe_allow_html=True)
         for pid in ids:
             st.button(persona_label(personas[pid]), key=f"pick_{pid}", width="stretch",
                       type="primary" if pid == current else "tertiary", disabled=pid == current,
@@ -433,10 +432,12 @@ def ask(question: str) -> None:
         st.session_state["_chat_warn"] = [t("ask_no_opencode")]
         return
     no_bundle = not session.load().get("selected")
-    warn = ([t("warn_no_bundle")] if no_bundle else []) + \
-           ([t("warn_no_input")] if not call(session.input_file, default=None) else [])
+    no_input = not call(session.input_file, default=None)
+    # genau eine Meldung, die nur nennt, was wirklich fehlt
+    warn = ("warn_no_both" if no_bundle and no_input else "warn_no_bundle" if no_bundle
+            else "warn_no_input" if no_input else "")
     if warn:
-        st.session_state["_chat_warn"] = warn
+        st.session_state["_chat_warn"] = [t(warn)]
     if no_bundle:   # ohne Bundle kann OpenBrain nichts belegen → Frage nicht abschicken
         return
     err = chat.ask(out_dir, cid, question, run_meta(), lang())
@@ -551,7 +552,6 @@ def chat_history_menu(busy: bool) -> None:
     """Popover „Frühere Chats“: nur Chats der angemeldeten Persona, öffnen und löschen."""
     items = call(chat.history, out_dir, default=[]) or []
     with st.popover(t("hist_title"), icon=":material/history:", key="kb-chat-hist", help=t("hist_note")):
-        st.markdown(f'<p class="kb-pop-title">{t("hist_title")}</p>', unsafe_allow_html=True)
         if busy:
             st.caption(t("wait_for_answer"))
         if not items:

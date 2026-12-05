@@ -41,6 +41,10 @@ T: dict[str, tuple[str, str]] = {
     "ask_ph": ("Frag OpenBrain …", "Ask OpenBrain …"),
     "ask_need_bundle": ("Verbinde zuerst mindestens ein Bundle, dann kann OpenBrain antworten.",
                         "Connect at least one bundle first, then OpenBrain can answer."),
+    "warn_no_both": ("Noch keine Bundles verbunden und keine Ausschreibung hochgeladen – verbinde zuerst "
+                     "mindestens ein Bundle unter „Bundles ändern“.",
+                     "No bundles connected and no tender uploaded yet – connect at least one bundle via "
+                     "“Change bundles” first."),
     "warn_no_bundle": ("Noch keine Bundles verbunden – verbinde zuerst mindestens ein Bundle unter „Bundles ändern“.",
                        "No bundles connected yet – connect at least one bundle via “Change bundles” first."),
     "warn_no_input": ("Noch keine Ausschreibung hochgeladen – die Antwort kennt die Ausschreibung nicht.",
