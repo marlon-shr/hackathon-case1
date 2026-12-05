@@ -178,14 +178,13 @@ function create(root) {
       const lit = (focus < 0 || n.i === focus || near.has(n.i)) && match(n);
       const r = radius(n) * Math.max(Math.min(S.k, 1.8), 0.7);
       ctx.globalAlpha = lit ? 1 : 0.18;
-      if (n.i === sel) {   // Ring mit Luft: Hintergrundfläche verdeckt die Kanten zwischen Punkt und Ring
-        ctx.globalAlpha = 1; ctx.fillStyle = T.halo;
-        ctx.beginPath(); ctx.arc(x, y, r + 8, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = T.accent; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(x, y, r + 7, 0, Math.PI * 2); ctx.stroke();
-      }
+      if (n.i === sel) ctx.globalAlpha = 1;
       ctx.fillStyle = T.colors[n.bundle] || T.node;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      if (n.i === sel) {   // Ring direkt am Punkt anliegend
+        ctx.strokeStyle = T.accent; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, r + 1, 0, Math.PI * 2); ctx.stroke();
+      }
       const show = n.hub || n.i === focus || n.i === sel || (near && near.has(n.i) && near.size < 40)
         || (q && match(n)) || S.k > 2.2;
       if (show && lit) labels.push([n, x, y, r]);
@@ -193,7 +192,7 @@ function create(root) {
     ctx.globalAlpha = 1;
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     for (const [n, x, y, r0] of labels) {
-      const r = n.i === sel ? r0 + 9 : r0;   // Beschriftung unter den Auswahlring
+      const r = n.i === sel ? r0 + 2 : r0;   // Beschriftung unter den Auswahlring
       const strong = n.hub || n.i === focus || n.i === sel;
       ctx.font = (strong ? "600 " : "400 ") + (n.hub ? 13 : 11.5) + "px -apple-system, 'SF Pro Text', Inter, sans-serif";
       const text = n.title.length > 42 ? n.title.slice(0, 40) + "…" : n.title;
