@@ -289,7 +289,18 @@ def build():
           "und nichts darüber hinaus. Bundles finden, mit einem Klick verbinden, und ein Skill kombiniert sie "
           "zu einem Angebot, in dem jede Aussage eine Quelle hat.")
 
-    # 5 · Tech-Stack
+    # 5 · Zahlen (gemessen in solution/evidence/T5)
+    s = new_slide(prs)
+    text(s, MARGIN, Inches(2.3), content_w, Inches(2.4),
+         [(f"In unter {ev['minuten']} Minuten von der Ausschreibung zum Angebot – mit OpenBrain: ", TEXT),
+          ("schnell, sicher und nachvollziehbar belegt.", ACCENT)],
+         size=44, bold=True, align=PP_ALIGN.CENTER, spacing=-80, line=1.12)
+    notes(s, "Marlon",
+          f"Und das haben wir gemessen, nicht geschätzt: Von der Ausschreibung zum fertigen Angebot in unter {ev['minuten']} "
+          f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
+          f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
+
+    # 6 · Tech-Stack
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
          size=54, bold=True, spacing=-80)
@@ -321,20 +332,6 @@ def build():
           "kommt und die Policy jede einzelne Anfrage prüft, hilft auch kein „Ignoriere deine Regeln“: Der Schutz "
           "sitzt in der Datenschicht, nicht im Prompt. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
           "jederzeit austauschbar.")
-
-    # 6 · Zahlen (gemessen in solution/evidence/T5)
-    s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Gemessen, nicht geschätzt.",
-         size=54, bold=True, spacing=-100)
-    three_cards(s, Inches(2.85), [
-        (f"< {ev['minuten']} Min.", "vom RfP zum Angebot", "Statt Tagen Suche: Präsentation, Bid Note und Quellenkarte."),
-        (ev["quellen"], "geprüfte Quellen", f"Aus {ev['bundles']} Bundles – keine erfunden, keine unerlaubt."),
-        (ev["leaks"], "Leaks zu AluTech", "Gegentest als AluTech-Persona mit denselben Bundles."),
-    ])
-    notes(s, "Marlon",
-          f"Und das haben wir gemessen, nicht geschätzt: Vom RfP zum fertigen Angebot in unter {ev['minuten']} "
-          f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
-          f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
     # 7 · Überleitung zur Live-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
