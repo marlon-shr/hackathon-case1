@@ -248,48 +248,36 @@ def build():
           "das Gehirn von Cumulus Cloud Consulting, offen für alle, die es brauchen, "
           "und verschlossen für alle anderen.")
 
-    # 2 · Hook (drei Karten wie Folie 3)
-    s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Ferrostahl schreibt aus.",
-         size=54, bold=True, spacing=-100)
-    three_cards(s, Inches(2.85), [
-        (str(n_b), "Bundles", "Wissen aus Kunden- und Portfolio-Teams."),
-        (str(n_c), "Dateien", "Verstreut, ohne Überblick – und alle zählen fürs Angebot."),
-        (str(n_conf), "davon vertraulich", "Und AluTech, der Konkurrent, ist auch unser Kunde."),
-    ])
-    notes(s, "Jona",
-          f"Ferrostahl schreibt ein SAP-Projekt aus. Um zu gewinnen, braucht 3C sein ganzes Wissen: "
-          f"Es steckt in {n_b} Bundles mit {n_c} Dateien. {n_conf} davon sind vertraulich. "
-          f"Und das Heikle: Auch AluTech ist unser Kunde – der direkte Konkurrent von Ferrostahl. "
-          f"Was Ferrostahl uns anvertraut, darf niemals im AluTech-Team landen.")
-
-    # 3 · Problem (drei Karten statt Aufzählung)
+    # 2 · Problem (Einstieg, allgemein gehalten)
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Das Problem.",
          size=54, bold=True, spacing=-100)
     three_cards(s, Inches(2.85), [
-        ("01", "Experten fehlen.", "Das Wissen steckt in wenigen Köpfen – und die sind ausgebucht."),
-        ("02", "Die Uhr tickt.", f"{n_c} Dateien durchsuchen kostet Tage, die Frist hat sie nicht."),
-        ("03", "Ein Klick zu viel.", "Schon landen Ferrostahl-Interna beim Konkurrenten AluTech."),
+        ("01", "Wissen ist verstreut.", "Verteilt auf Teams, Ordner und ein paar Köpfe."),
+        ("02", "Zeit ist knapp.", "Jede Ausschreibung hat eine Frist – Suchen frisst sie auf."),
+        ("03", "Vertrauen ist fragil.", "Ein falscher Zugriff, und Kundengeheimnisse landen beim Wettbewerber."),
     ])
-    notes(s, "Marlon",
-          "Erstens: Experten fehlen – das Wissen über Ferrostahl steckt in wenigen Köpfen, und die sind ausgebucht. "
-          f"Zweitens: Die Uhr tickt. {n_c} Dateien durchsuchen kostet Tage. "
-          "Drittens: Ein Klick zu viel – und Ferrostahl-Interna landen bei AluTech. Das ist ein Vertrauensbruch.")
+    notes(s, "Jona",
+          "Stellt euch vor: Ein Kunde schreibt ein großes Projekt aus. Um zu gewinnen, braucht ein Beratungshaus "
+          "sein ganzes Wissen. Aber: Das Wissen ist verstreut – auf Teams, Ordner und ein paar Köpfe. "
+          "Die Zeit ist knapp – jede Ausschreibung hat eine Frist, und Suchen frisst sie auf. "
+          "Und Vertrauen ist fragil: Ein falscher Zugriff, und Geheimnisse eines Kunden landen beim "
+          f"Wettbewerber. Bei Cumulus Cloud Consulting ist das real: {n_c} Dateien in {n_b} Bundles, "
+          f"{n_conf} davon vertraulich – und mit Ferrostahl und AluTech sind zwei direkte Konkurrenten Kunden.")
 
-    # 4 · Lösung: Enthüllung mit Logo
+    # 3 · Lösung: Enthüllung mit Logo
     s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.0), content_w, Inches(0.8), "Unsere Lösung",
          size=32, color=TEXT_2, bold=True, align=PP_ALIGN.CENTER, spacing=-40)
     logo(s, LOGO_LIGHT, W / 2, Inches(3.05), Inches(1.75))
-    notes(s, "Jona",
+    notes(s, "Marlon",
           "Deshalb haben wir OpenBrain gebaut – das Gehirn von Cumulus Cloud Consulting.")
 
-    # 5 · Lösung: was, für wen
+    # 4 · Lösung: was, für wen
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.6),
-         [("Jedes Bid‑Team bekommt einen KI‑Agenten, der ", TEXT),
-          ("alles Wissen nutzt, das es sehen darf.", ACCENT)],
+         [("Angebote erstellen mit einem KI‑Agenten, der ", TEXT),
+          ("alles weiß, was er wissen darf.", ACCENT)],
          size=40, bold=True, spacing=-80, line=1.12)
     three_cards(s, Inches(3.35), [
         ("Finden", "Bundles nach Thema", "Beschreibung, Team, Größe und Aktualität auf einen Blick."),
@@ -297,11 +285,11 @@ def build():
         ("Kombinieren", "Angebot mit Quellen", "Ein Skill verbindet Account- und Portfolio-Wissen."),
     ], big_size=32)
     notes(s, "Jona",
-          "Jedes Bid-Team bekommt einen KI-Agenten, der alles Wissen nutzt, das es sehen darf – und nichts darüber "
-          "hinaus. Bundles finden, mit einem Klick verbinden, und ein Skill kombiniert sie zu einem Angebot, "
-          "in dem jede Aussage eine Quelle hat.")
+          "Mit OpenBrain erstellt ein Bid-Team Angebote mit einem KI-Agenten, der alles weiß, was er wissen darf – "
+          "und nichts darüber hinaus. Bundles finden, mit einem Klick verbinden, und ein Skill kombiniert sie "
+          "zu einem Angebot, in dem jede Aussage eine Quelle hat.")
 
-    # 6 · Architektur
+    # 5 · Architektur
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
          size=38, bold=True, spacing=-80)
@@ -334,7 +322,7 @@ def build():
           "bevor der Index antwortet. Jede Entscheidung landet im Access-Log. "
           "Deshalb hilft auch kein „Ignoriere deine Regeln“: Der Schutz sitzt in der Datenschicht, nicht im Prompt.")
 
-    # 7 · Tech-Stack
+    # 6 · Tech-Stack
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
          size=54, bold=True, spacing=-80)
@@ -365,7 +353,7 @@ def build():
           "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
           "jederzeit austauschbar.")
 
-    # 8 · Zahlen (gemessen in solution/evidence/T5)
+    # 7 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Gemessen, nicht geschätzt.",
          size=54, bold=True, spacing=-100)
@@ -379,7 +367,7 @@ def build():
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
           f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
-    # 9 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
+    # 8 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
     text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Video-Demo.",
          size=54, bold=True, spacing=-100)
@@ -393,7 +381,7 @@ def build():
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
 
-    # 10 · Schluss (nach dem Video)
+    # 9 · Schluss (nach dem Video)
     s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
