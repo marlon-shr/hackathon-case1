@@ -411,19 +411,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 .kb-panel-head em { font-style: normal; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .st-key-kb-chat-head { justify-content: space-between; }
 
-/* ---------- Banner (Hinweis oben im Studio): getönte Fläche, Pille „Ausprobieren“, Schließen */
-.st-key-kb-banner { position: relative; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-radius: 24px;
-  padding: 16px 16px 16px 16px; flex-wrap: wrap; row-gap: 12px; animation: kb-in 360ms var(--ease) both; }
-.st-key-kb-banner [data-testid="stElementContainer"]:has(.kb-banner-text) { flex: 1 1 100%; padding-right: 32px; }
-.st-key-kb-banner .st-key-banner_try { margin-left: 32px; }
-.st-key-kb-banner .st-key-banner_close { position: absolute; top: 8px; right: 8px; width: auto !important; }
-.kb-banner-text { display: flex; gap: 12px; align-items: center; }
-.kb-banner-text .kb-ms { color: var(--c-pink); }
-.kb-banner-text p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
-.st-key-banner_try button { border: none !important; border-radius: 999px !important; min-height: 32px; padding: 4px 16px;
-  background: var(--panel) !important; color: var(--text) !important; white-space: nowrap; }
-.st-key-banner_try button p { font-size: 0.85rem; font-weight: 500; }
-.st-key-banner_close button { min-height: 32px; width: 32px; padding: 0; color: var(--muted) !important; }
+/* ---------- Hinweis-Fläche (z. B. im Wissensnetz) */
 .kb-banner { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--accent) 12%, var(--panel));
   border-radius: 24px; padding: 16px; margin: 8px 0 16px; }
 .kb-banner .kb-ms { color: var(--c-blue); }

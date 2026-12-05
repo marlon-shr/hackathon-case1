@@ -495,19 +495,8 @@ ART_ICON = {"A": ("slideshow", "pink"), "B": ("description", "blue"), "C": ("acc
             "D": ("psychology", "yellow")}
 
 
-def hide_banner() -> None:
-    st.session_state["banner_off"] = True
-
-
 def studio_panel() -> None:
     st.markdown(f'<div class="kb-panel-head"><span>{t("studio")}</span></div>', unsafe_allow_html=True)
-    if not st.session_state.get("banner_off"):
-        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-banner"):
-            st.markdown(f'<div class="kb-banner-text"><span class="kb-ms">auto_awesome</span>'
-                        f'<p>{t("studio_banner")}</p></div>', unsafe_allow_html=True)
-            st.button(t("try_it"), key="banner_try", on_click=go, args=("graph",))
-            st.button("", key="banner_close", icon=":material/close:", type="tertiary", on_click=hide_banner,
-                      help=t("close"))
     infos = call(tools.list_bundles, default=[]) or []
     done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
     _, allowed, _ = access_numbers()

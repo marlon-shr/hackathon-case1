@@ -289,9 +289,6 @@ T: dict[str, tuple[str, str]] = {
     "level_internal": ("intern", "internal"),
     "level_conf": ("vertraulich", "confidential"),
     # Studio auf der Startseite (NotebookLM-Look)
-    "studio_banner": ("Neu: Das Wissensnetz zeigt alle Bundles als Netz – anklicken, lesen, bearbeiten.",
-                      "New: the knowledge graph shows every bundle as a network – click, read, edit."),
-    "try_it": ("Ausprobieren", "Try it"),
     "new_badge": ("Neu", "New"),
     "results_title": ("Ergebnisse", "Results"),
     "results_empty": ("Noch keine Ergebnisse. Im Bereich Angebot eine Ausschreibung bereitstellen.",
