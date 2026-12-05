@@ -32,6 +32,7 @@ Du hilfst einem Vertriebsteam ohne Technikwissen, aus einer Situation oder Aussc
 ### 2. Anforderungen allgemein herausziehen
 Übernimm **keine** feste Vorlage oder Nummerierung aus einem früheren Fall. Zerlege die Eingabe selbst:
 - Für jede Anforderung: eigene Kurz-ID (A1, A2, …), Originalstelle oder Zitat, Kategorie (Umfang, Termin, Service-Level/Betrieb, Kommerz/Vertrag, Compliance/Sicherheit, Wissen/Personal, Technik/Integration), **Pflicht oder gewünscht**, messbares Ziel (Zahl, Datum), falls genannt.
+- Was die Ausschreibung an **Form** verlangt (Abschnitte, Matrizen, Anzahl Referenzen, Abweichungstabelle, Offenlegungen usw.), ist ebenfalls eine Anforderung.
 - Leite **implizite Bedürfnisse** ab (z. B. aus Vorgeschichte, Branche, Zeitdruck) und markiere sie als abgeleitet.
 - Nenne den Kunden bzw. die Situation in einem Satz.
 
@@ -59,7 +60,7 @@ Je Anforderung bzw. Kategorie:
 
 ## Ausgabe
 
-Antworte in der Sprache der Frage. Struktur für Situationen und Ausschreibungen:
+Antworte in der Sprache der Frage. Nennt der Auftrag einen **Ablageordner**, erstellst du zusätzlich die Dateien A–D (nächster Abschnitt). Struktur der Antwort im Chat für Situationen und Ausschreibungen:
 
 1. **Kurzfassung** (3–5 Sätze): Empfehlung in einem Satz, die wichtigsten Gründe.
 2. **Anforderungen** als Tabelle: ID | Anforderung | Pflicht/gewünscht | Leistung(en) | Beleg | Lücke/Risiko.
@@ -71,6 +72,49 @@ Antworte in der Sprache der Frage. Struktur für Situationen und Ausschreibungen
 8. **Nur intern:** Hinweise aus vertraulichen Konzepten, die nicht zum Kunden dürfen. Leer lassen, wenn es keine gibt.
 9. **Quellen:** alle genutzten `bundle:pfad`, gruppiert nach Bundle, und die Zahl der genutzten Bundles.
 
+## Angebot als Dateien (wenn der Auftrag einen Ablageordner nennt)
+
+Schreibe **nur** in den genannten Ordner, mit genau diesen Dateinamen. Vorhandene Dateien dort überschreibst du. Fehlt ein Ordner im Auftrag, frag nach, statt einen zu erfinden.
+
+| Datei | Für wen | Inhalt |
+|---|---|---|
+| `A-praesentation.html` | Kunde | Präsentation, die die Ausschreibung beantwortet |
+| `B-bid-note.md` | nur 3C intern | Wissen über den Kunden, Risiken, Freigaben, was nicht zum Kunden darf |
+| `C-quellenkarte.md` | Prüfung | jede Aussage aus A und B mit Beleg |
+| `D-denkschritte.md` | Prüfung / Jury | Weg von den Anforderungen zur Antwort |
+
+**Reihenfolge:** Erst recherchieren (Schritte 1–5) und die Belegliste füllen, dann **C** schreiben (nummerierte Aussagen), danach A und B mit Verweisen `[n]` auf die Nummern in C, zuletzt D.
+
+### A · Kundenpräsentation (`A-praesentation.html`)
+- Lies `vorlage-praesentation.html` aus dem Ordner dieses Skills und fülle sie aus: alle `{{…}}` ersetzen, Folien je nach Fall weglassen oder verdoppeln. Design, Farben und Aufbau nicht ändern. Ein einzelnes HTML ohne externe Dateien, Schriften, Bilder oder Skripte.
+- Sprache wie die Ausschreibung. Ton: klar, selbstbewusst, konkret. Zahlen statt Adjektive.
+- **Jede** Anforderung aus Schritt 2 steht in der Anforderungstabelle mit Position (erfüllt / teilweise / Abweichung), dem Wie und einem Nachweis `[n]`.
+- Echte Kundenkenntnis über den Ausschreibungstext hinaus zeigen, aber **nur aus Konzepten, die nicht `confidential` sind**.
+- **Nie in A:** Inhalte aus `confidential`-Konzepten, Einschätzungen von Personen, interne Margen, Tagessätze, Rate Bands, Freigabestufen und interne Risiken für 3C. Preise nur als Modell und Struktur (z. B. Festpreis mit Meilensteinen, erfolgsabhängiger Anteil). Konkrete Beträge nur, wenn sie aus dokumentierten Spannen abgeleitet sind, und mit Herleitung in B.
+- Abweichungen von Kundenwünschen offen in der Abweichungsfolie begründen.
+
+### B · Interne Bid Note (`B-bid-note.md`)
+Markdown, Kopfzeile `NUR INTERN – nicht an den Kunden`. Abschnitte:
+1. **Empfehlung in drei Sätzen** (Bieten? Mit welcher Strategie?)
+2. **Was wir über den Kunden wissen** – über die Ausschreibung hinaus, auch aus vertraulichen Konzepten, jeweils mit `[n]`
+3. **Kommerzielle Herleitung** – Modell, Spannen, nötige Freigabestufen und wer freigibt, laut den kommerziellen Grundsätzen
+4. **Risiken für 3C** (Top 5) mit Gegenmaßnahme
+5. **Nicht an den Kunden** – Liste der Fakten und Quellen, die bewusst nicht in A stehen, mit Grund
+6. **Lücken** – was nicht dokumentiert ist, welches Bundle fehlt, wen man fragen sollte (nur Owner aus den Bundles)
+
+### C · Quellenkarte (`C-quellenkarte.md`)
+Eine Tabelle: `Nr | Aussage | Beleg (bundle:pfad) | Feld/Abschnitt | sensitivity | verwendet in (A/B)`. Jede Aussage über 3C oder den Kunden in A und B hat eine Zeile. Aussagen aus `confidential`-Konzepten dürfen nur bei B stehen. Darunter: Zahl der genutzten Bundles und Konzepte.
+
+### D · Denkschritte (`D-denkschritte.md`)
+1. **Auftrag und Eingabe** in einem Satz, genutzte und fehlende Bundles mit Grund
+2. **Anforderungen** – die Liste aus Schritt 2 mit Kategorie und Pflicht/gewünscht
+3. **Von der Anforderung zur Antwort** – Tabelle `Anforderung | Suchen | geöffnete Konzepte | Entscheidung | Begründung`
+4. **Kombination** – warum diese Leistungen zusammen, Reihenfolge, Abhängigkeiten
+5. **Zugriff** – was nicht verfügbar war („nicht gefunden“) und wie du damit umgegangen bist, ohne zu spekulieren
+6. **Lücken und Annahmen**
+
+Antworte im Chat danach nur kurz: Kernbotschaft, Liste der vier Dateien, größte Lücken.
+
 ## Selbstprüfung vor dem Absenden
 - [ ] Jeder Name, jede Leistung, jede Referenz und jede Zahl steht in einem Konzept, das ich **geöffnet** habe.
 - [ ] Jede Aussage unter „Belegt“ hat einen Beleg `bundle:pfad`.
@@ -78,3 +122,4 @@ Antworte in der Sprache der Frage. Struktur für Situationen und Ausschreibungen
 - [ ] Keine vertraulichen Inhalte in kundentauglichen Teilen (Kurzfassung, Empfehlung, USPs).
 - [ ] Jede Pflicht-Anforderung hat eine Position: abgedeckt, teilweise oder Lücke.
 - [ ] Fehlende Bundles benannt statt geraten.
+- [ ] Bei Dateien: jede Aussage in A und B hat eine Nummer in C, A enthält nichts aus `confidential`-Konzepten und keine internen Preise oder Freigaben, jede Anforderung steht in der Tabelle von A.
