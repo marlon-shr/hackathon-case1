@@ -1,4 +1,4 @@
-"""Baut pitch/openbrain-pitch-teil1.pptx (Pitch Teil 1, ca. 3 Min.; Teil 2 ist eine Video-Demo).
+"""Baut pitch/openbrain-pitch-teil1.pptx (Pitch Teil 1, ca. 3 Min.; Teil 2 ist eine Live-Demo).
 
 Zahlen auf den Folien werden beim Bauen aus bundles/ gezählt, nichts ist fest eingetragen.
 Noch nicht gemessene Werte stehen als Platzhalter [XX] auf den Folien.
@@ -336,9 +336,9 @@ def build():
           f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
           f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
-    # 7 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
+    # 7 · Überleitung zur Live-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
-    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Video-Demo.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Live-Demo.",
          size=54, bold=True, spacing=-100)
     three_cards(s, Inches(2.85), [
         ("01", "Bundles verbinden", "Delphine tippt ihr Thema – ein Klick, und ihr Agent kennt die passenden Bundles."),
@@ -346,18 +346,18 @@ def build():
         ("03", "Konkurrenz abwehren", "Teodoro von AluTech versucht mitzulesen. Das Access-Log zeigt, was passiert."),
     ])
     notes(s, "Jona",
-          "Genug Folien. Jetzt seht ihr OpenBrain im Video: Delphine aus dem Ferrostahl-Team baut ihr "
+          "Genug Folien. Jetzt zeigen wir euch OpenBrain live: Delphine aus dem Ferrostahl-Team baut ihr "
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
-          "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
+          "was passiert.\n\n(Danach in die Oberfläche wechseln, ca. 3 Min., beide kommentieren. Backup-Video bereithalten, siehe demo-skript.md.)")
 
-    # 8 · Schluss (nach dem Video)
+    # 8 · Schluss (nach der Demo)
     s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
          size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
     logo(s, LOGO_LIGHT, W / 2, Inches(4.3), Inches(0.75))
     notes(s, "Marlon",
-          "(Nach dem Video) OpenBrain: offenes Wissen, geschützter Zugriff. "
+          "(Nach der Demo) OpenBrain: offenes Wissen, geschützter Zugriff. "
           "Danke – wir freuen uns auf eure Fragen.")
 
     prs.save(OUT)
