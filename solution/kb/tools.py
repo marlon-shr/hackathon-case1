@@ -8,6 +8,8 @@ Verweigerte Inhalte werden weder mit Titel noch mit Pfad genannt.
 """
 from __future__ import annotations
 
+import re
+
 from . import access, persona_index, redact, session
 from .okf import Concept
 from .registry import expand_query, get_platform
@@ -57,6 +59,10 @@ def list_bundles() -> list[dict]:
     return out
 
 
+DESCRIPTION_BONUS = 10.0
+_STOP = {"and", "the", "for", "with", "our", "von", "und", "der", "die", "das", "mit", "für", "ein", "eine"}
+
+
 def suggest_bundles(topic: str, limit: int = 5) -> list[dict]:
     """Bundles zu einem Thema vorschlagen – zählt nur Inhalte, die die Persona sehen darf."""
     p, s = _ctx()
@@ -66,11 +72,19 @@ def suggest_bundles(topic: str, limit: int = 5) -> list[dict]:
         ok, _ = access.can_read(s.get("persona"), c)
         if not ok:
             continue  # bewusst nicht geloggt: Vorschlag ist kein Inhaltszugriff
-        e = scores.setdefault(c.bundle, {"bundle": c.bundle, "score": 0.0, "hits": 0, "examples": []})
-        e["score"] += hit["score"]
+        e = scores.setdefault(c.bundle, {"bundle": c.bundle, "score": 0.0, "hits": 0, "examples": [], "_top": []})
+        e["_top"].append(hit["score"])
         e["hits"] += 1
         if len(e["examples"]) < 3:
             e["examples"].append(c.title)
+    # Wertung: die 3 besten Treffer (sonst gewinnt immer das größte Bundle) plus ein Bonus je Suchwort,
+    # das in Beschreibung oder ID des Bundles steht (wer „SAP“ sucht, meint das SAP-Portfolio, auch wenn
+    # „SAP“ in fast jedem Bundle vorkommt und in der Volltextsuche deshalb kaum zählt).
+    words = {w for w in re.findall(r"\w+", topic.lower()) if len(w) > 2 and w not in _STOP}
+    for e in scores.values():
+        b = p.bundles[e["bundle"]]
+        about = set(re.findall(r"\w+", f"{b.id} {b.description}".lower()))
+        e["score"] = sum(sorted(e.pop("_top"), reverse=True)[:3]) + DESCRIPTION_BONUS * len(words & about)
     ranked = sorted(scores.values(), key=lambda e: -e["score"])[:limit]
     for e in ranked:
         e["score"] = round(e["score"], 1)

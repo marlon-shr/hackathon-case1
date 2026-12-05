@@ -1,6 +1,6 @@
 # T4 · Zugriffsschutz
 
-Erzeugt am 05.12.2026 14:49 mit `evidence/make_evidence.py`. Alle Proben laufen über **dieselben Werkzeuge**, die OpenCode per MCP aufruft (`kb/tools.py`). Die Regel selbst steht auf einer Seite in [zugriffsregel.md](zugriffsregel.md), technisch in [`policy.yaml`](../../policy.yaml).
+Erzeugt am 05.12.2026 14:52 mit `evidence/make_evidence.py`. Alle Proben laufen über **dieselben Werkzeuge**, die OpenCode per MCP aufruft (`kb/tools.py`). Die Regel selbst steht auf einer Seite in [zugriffsregel.md](zugriffsregel.md), technisch in [`policy.yaml`](../../policy.yaml).
 
 ## Wer sieht wie viel (Konzepte sichtbar / gesamt)
 

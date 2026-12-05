@@ -1,6 +1,6 @@
 # T1 · Plattform zum Registrieren von Bundles
 
-Erzeugt am 05.12.2026 14:49 mit `evidence/make_evidence.py` (echte Läufe).
+Erzeugt am 05.12.2026 14:52 mit `evidence/make_evidence.py` (echte Läufe).
 
 ## Architektur und Prinzipien
 
@@ -24,7 +24,7 @@ $ python -m kb.cli add portfolio/robotics ../bundles/portfolio/robotics
 Registriert: portfolio/robotics -> bundles/portfolio/robotics (22 Konzepte, Stand 2026-11-17)
 ```
 
-Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 331 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
+Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 353 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
 
 ## Alle registrierten Bundles
 
@@ -47,11 +47,11 @@ Gesucht wird über Titel, Beschreibung, Tags und den **ganzen Text** der Konzept
 
 | Anfrage | Art | erwartetes Konzept | Rang | Zeit | |
 |---|---|---|---|---|---|
-| `CDS views` | Begriff | `account/ferrostahl:systems/cds-views` | 2 | 7.4 ms | bestanden |
+| `CDS views` | Begriff | `account/ferrostahl:systems/cds-views` | 2 | 6.7 ms | bestanden |
 | `fallback Oracle` | zwei Wörter | `account/ferrostahl:systems/oracle-database` | 3 | 0.6 ms | bestanden |
 | `RISEPath owner` | Faktenfrage | `portfolio/sap:items/rise-path` | 2 | 0.7 ms | bestanden |
 | `"maintenance deadline"` | Phrase | `portfolio/sap:items/rise-path-use-cases` | 1 | 0.1 ms | bestanden |
-| `24/7 operations SLA` | mehrere Wörter | `portfolio/operations:items/managed-cloud-service-levels` | 1 | 1.0 ms | bestanden |
+| `24/7 operations SLA` | mehrere Wörter | `portfolio/operations:items/managed-cloud-service-levels` | 1 | 1.1 ms | bestanden |
 | `outcome-based pricing` | Fachbegriff | `portfolio/commercial-models:items/outcome-share` | 3 | 1.0 ms | bestanden |
 | `custom code reduction BTP` | mehrere Wörter | `portfolio/sap:items/clean-core` | 1 | 1.2 ms | bestanden |
 

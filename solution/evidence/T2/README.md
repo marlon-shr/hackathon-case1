@@ -1,6 +1,6 @@
 # T2 · Bundle wählen und mit dem Agenten verbinden
 
-Erzeugt am 05.12.2026 14:49 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
+Erzeugt am 05.12.2026 14:52 mit `evidence/make_evidence.py`. Der Ablauf nutzt **dieselben Werkzeuge**, die OpenCode über MCP aufruft (`kb/tools.py`).
 
 ## So verbindet ein Vertriebler ein Bundle
 
@@ -37,11 +37,11 @@ Eingabe: *„SAP HANA migration with fixed price and 24/7 operations afterwards�
 
 | Vorschlag | passende Inhalte | Beispiele |
 |---|---|---|
+| `portfolio/commercial-models` | 23 | 3C.FixedScope – Fixed Price & Milestone Contracts · Reference: Fixed-price workload migration waves for a bank · 3C.FixedScope – Typical Use Cases |
 | `account/ferrostahl` | 146 | SAP HANA Migration · Ferrostahl Account Risks · Ferrostahl Commercial Terms |
 | `portfolio/operations` | 37 | 3C.Operations Portfolio Overview · Reference: 24/7 managed detection for a European bank · Reference: Platform team as a service for an energy company |
-| `portfolio/commercial-models` | 23 | 3C.FixedScope – Fixed Price & Milestone Contracts · Reference: Fixed-price workload migration waves for a bank · 3C.FixedScope – Typical Use Cases |
+| `portfolio/sap` | 22 | 3C.InsightGrid – SAP Business Data Cloud · 3C.RISEPath – S/4HANA & RISE Transformation · 3C.RISEPath – Typical Use Cases |
 | `portfolio/web` | 16 | Reference: Headless commerce for a European retailer · 3C.Composable – Composable Commerce & DXP · Reference: Global DXP replatforming for an automotive manufacturer |
-| `portfolio/cloud` | 17 | 3C.MigrationFactory – Migration & Modernization at Scale · 3C.Cloud Portfolio Overview · Reference: VMware Exit for a Telecom Operator |
 
 ## 3 · Die Auswahl begrenzt den Agenten wirklich
 
@@ -124,7 +124,7 @@ open_concept("portfolio/sap:items/rise-path") → Nicht gefunden oder kein Zugri
 13 Einträge. Genutzte Bundles laut Log: `portfolio/operations`, `portfolio/sap`. Der Zugriff auf das getrennte Bundle ist als verweigert protokolliert:
 
 ```
-14:49:48  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
+14:52:48  open   portfolio/sap:items/rise-path            nicht gefunden / nicht verbunden
 ```
 
 ## Noch von Hand zu ergänzen
