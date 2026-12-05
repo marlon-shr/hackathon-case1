@@ -207,7 +207,7 @@ def _body_view(body: str) -> str:
     notes = [FN_DEF_RE.sub("", ln).strip() for ln in lines if FN_DEF_RE.match(ln)]
     text = "\n".join(ln for ln in lines if not FN_DEF_RE.match(ln)).rstrip()
     if notes:
-        text += f"\n\n#### {t('sources')}\n\n" + "\n".join(f"- {n}" for n in notes)
+        text += f"\n\n#### {t('chat_sources')}\n\n" + "\n".join(f"- {n}" for n in notes)
     return text
 
 
