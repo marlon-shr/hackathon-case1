@@ -333,6 +333,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), var(--card-edge-hover); }
 .st-key-kb-ask [data-testid="stChatInput"] > div { border: none !important; background: transparent !important; }
 .st-key-kb-ask textarea { font-size: 1rem !important; }
+.st-key-kb-ask textarea:focus-visible { outline: none !important; box-shadow: none !important; }   /* nur der Ring um die Pille */
 .st-key-kb-ask [data-testid="stChatInputSubmitButton"] { border-radius: 999px; }
 .st-key-kb-ask [data-testid="stChatInputSubmitButton"]:not(:disabled) { background: var(--accent) !important; color: #FFFFFF !important; }
 

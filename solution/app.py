@@ -342,22 +342,6 @@ def forecast_box() -> None:
         note = t("fc_help", n=help_n) + ("" if all(f["same_model"] for f in fc.values() if f) else t("fc_other_model"))
         st.markdown(title + f'<div class="kb-fc" title="{esc(note)}">{rows}<div class="kb-meta">'
                     f'{t("fc_basis", n=len(selected), kn=tokens.fmt(kn, lang()))}</div></div>', unsafe_allow_html=True)
-    sizes = [v for v in KNOW.values() if v > 0]
-    if sizes and samples_exist():
-        avg = sum(sizes) / len(sizes)
-        head = "".join(f"<th>{t(x)}</th>" for x in ("fc_col_n", "fc_offer", "fc_question"))
-        body = ""
-        for k in range(1, len(sizes) + 1):
-            cells = []
-            for task in tokens.TASKS:
-                f = forecast(task, int(avg * k))
-                cells.append(f"≈ {tokens.fmt(f['tokens'], lang())} · {tokens.fmt_usd(f['cost'], lang())}" if f else "–")
-            body += (f'<tr class="{"on" if k == len(selected) else ""}"><td>{k}</td>'
-                     + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
-        with st.expander(t("fc_table"), key="exp_fc_table"):
-            st.markdown(f'<table class="kb-fc-table"><tr>{head}</tr>{body}</table>'
-                        f'<div class="kb-meta">{t("fc_table_note")}</div>', unsafe_allow_html=True)
-
 
 def samples_exist() -> bool:
     try:

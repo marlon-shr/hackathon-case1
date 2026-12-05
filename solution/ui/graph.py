@@ -20,6 +20,9 @@ from ui.i18n import t
 N_COLORS = 9
 LEVEL = {"public": ("level_public", "ok"), "internal": ("level_internal", "warn"), "confidential": ("level_conf", "bad")}
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://)[^)]*\)")
+FN_REF_RE = re.compile(r"\[\^[^\]]+\](?!:)")          # Fußnotenverweis im Text
+FN_DEF_RE = re.compile(r"^\[\^[^\]]+\]:\s*", re.M)     # Fußnotendefinition am Ende
+
 
 _CSS = """
 .g-wrap { position: relative; width: 100%; border-radius: 20px; overflow: hidden; touch-action: none; }
@@ -162,6 +165,13 @@ def _head(icon: str, color: str, title: str, meta: str) -> None:
                 f'</span><div><b>{_esc(title)}</b><em>{meta}</em></div></div>', unsafe_allow_html=True)
 
 
+def _toggle(bid: str, on: bool) -> None:
+    """Bundle verbinden/trennen und sichtbar bestätigen."""
+    (session.connect if on else session.disconnect)(bid)
+    st.toast(t("g_connected" if on else "g_disconnected", name=bundle_title(bid)),
+             icon=":material/link:" if on else ":material/link_off:")
+
+
 def _bundle_detail(platform, bid: str, col: dict) -> None:
     b = platform.bundles.get(bid)
     if not b:
@@ -174,7 +184,7 @@ def _bundle_detail(platform, bid: str, col: dict) -> None:
     with st.container(horizontal=True, gap="small"):
         st.button(t("disconnect") if connected else t("connect"), key=f"g_conn_{bid}", type="secondary" if connected
                   else "primary", icon=":material/link_off:" if connected else ":material/link:",
-                  on_click=session.disconnect if connected else session.connect, args=(bid,))
+                  on_click=_toggle, args=(bid, not connected))
         st.button(t("close"), key="g_close", type="tertiary", on_click=_clear)
     st.markdown(f'<div class="kb-meta">{t("graph_connect_hint")}</div>', unsafe_allow_html=True)
 
@@ -188,6 +198,17 @@ def _read_once(uid: str, stamp: str) -> dict | None:
     c = tools.read(uid)
     st.session_state["g_read"] = (key, c)
     return c
+
+
+def _body_view(body: str) -> str:
+    """Interne Links als Text, Fußnoten als Quellenliste am Ende statt aneinanderklebender Ziffern („12345678910“)."""
+    body = FN_REF_RE.sub("", MD_LINK_RE.sub(r"\1", body))
+    lines = body.splitlines()
+    notes = [FN_DEF_RE.sub("", ln).strip() for ln in lines if FN_DEF_RE.match(ln)]
+    text = "\n".join(ln for ln in lines if not FN_DEF_RE.match(ln)).rstrip()
+    if notes:
+        text += f"\n\n#### {t('sources')}\n\n" + "\n".join(f"- {n}" for n in notes)
+    return text
 
 
 def _concept_detail(uid: str, col: dict, ask, stamp: str) -> None:
@@ -227,7 +248,7 @@ def _concept_detail(uid: str, col: dict, ask, stamp: str) -> None:
     with st.container(height=460, key="kb-detail-body", border=False):
         if meta.get("description"):
             st.markdown(f'<div class="kb-desc-full">{_esc(meta["description"])}</div>', unsafe_allow_html=True)
-        st.markdown(MD_LINK_RE.sub(r"\1", c["body"]))
+        st.markdown(_body_view(c["body"]))
     for kind, label, items in (("out", t("links_out"), c["links"]), ("in", t("links_in"), c["backlinks"])):
         if items:
             st.markdown(f'<p class="kb-col-title">{label} · {len(items)}</p>', unsafe_allow_html=True)

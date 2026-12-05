@@ -278,6 +278,8 @@ T: dict[str, tuple[str, str]] = {
     "g_concept": ("Konzept", "Concept"),
     "concepts": ("Konzepte", "concepts"),
     "disconnect": ("Trennen", "Disconnect"),
+    "g_connected": ("{name} ist verbunden – dein Agent nutzt es ab der nächsten Frage.", "{name} is connected – your agent uses it from the next question."),
+    "g_disconnected": ("{name} ist getrennt.", "{name} is disconnected."),
     "close": ("Schließen", "Close"),
     "edit": ("Bearbeiten", "Edit"),
     "save": ("Speichern", "Save"),
