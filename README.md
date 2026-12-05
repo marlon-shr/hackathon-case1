@@ -1,9 +1,16 @@
 # START Stuttgart AI Hackathon × Capgemini – Team Marlon & Jona
 
-> **Case:** _(am Tag eintragen)_ · **Ein Satz:** _(Problem und Lösung in einem Satz)_
+> **Case:** 1 · Proposal Intelligence (Capgemini) · **Ein Satz:** _(Problem und Lösung in einem Satz)_
 
 ## Starten
-_(am Tag eintragen: Installation und Startbefehl, z. B. `pip install -r requirements.txt` und `python main.py`)_
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run solution/app.py        # Bundle-Katalog (Persona wählen, Bundles verbinden)
+opencode                                         # im Repo-Ordner starten – nutzt die Bundles über MCP (opencode.json)
+```
+
+Bundle registrieren (Betreiber, keine Codeänderung): `cd solution && ../.venv/bin/python -m kb.cli add portfolio/sap ../bundles/portfolio/sap`
+Prüfen: `../.venv/bin/python -m kb.cli list` · `../.venv/bin/python -m kb.cli search "clean core" --persona delphine-achterberg`
 
 ## Was die Lösung macht
 _(am Tag eintragen: Kern-Workflow in 3–5 Schritten)_
@@ -15,8 +22,9 @@ Laut Event-Regeln werden alle externen Quellen, Modelle, Assets und bestehender 
 - **Vorbereitet (kein Produktcode):** Workflow-Anleitungen für unseren KI-Coding-Assistenten in `.claude/skills/` und `CLAUDE.md` (Ablauf, Designregeln, Pitch-Vorlage, Git-Regeln) sowie `docs/` und `pitch/`.
 - **KI-Werkzeuge beim Entwickeln:** Claude Code (Anthropic) _(+ weitere am Tag ergänzen)_
 - **Modelle in der Lösung:** _(z. B. über OpenRouter: anbieter/modell)_
-- **Bibliotheken:** _(am Tag ergänzen)_
-- **Daten:** _(vom Case-Partner bereitgestellt / selbst erzeugt)_
+- **Bibliotheken:** PyYAML, MCP Python SDK (`mcp`), Streamlit, SQLite FTS5 (Python-Standardbibliothek)
+- **Agent-Harness:** OpenCode (vom Case-Partner bereitgestellt)
+- **Daten:** Knowledge Bundles (OKF 0.2) und Ferrostahl-RfP vom Case-Partner Capgemini, unverändert in `bundles/` und `challenge/`
 
 ---
 
