@@ -1,5 +1,5 @@
 ---
-name: Bundles kombinieren
+name: bundles-kombinieren
 description: Nimmt eine Kundensituation, Frage oder Ausschreibung (Freitext oder .md/.txt-Datei) und erarbeitet über die Bundle-Werkzeuge eine belegte Empfehlung aus allen verbundenen Knowledge Bundles - passende Leistungen, Reihenfolge, Betriebs- und Preismodell, Abhängigkeiten, Risiken, USPs und Lücken. Auch für kurze Faktenfragen zu Leistungen, Ownern, Referenzen und Kunden. Nutzen bei jeder Frage, die Wissen aus den Bundles braucht.
 ---
 
@@ -84,6 +84,8 @@ Schreibe **nur** in den genannten Ordner, mit genau diesen Dateinamen. Vorhanden
 | `D-denkschritte.md` | Prüfung / Jury | Weg von den Anforderungen zur Antwort |
 
 **Reihenfolge:** Erst recherchieren (Schritte 1–5) und die Belegliste füllen, dann **C** schreiben (nummerierte Aussagen), danach A und B mit Verweisen `[n]` auf die Nummern in C, zuletzt D.
+
+**Schreib sofort, plane nicht alles im Kopf.** Sobald die Recherche reicht, rufst du für jede Datei einzeln das Schreibwerkzeug auf: C, dann A, dann B, dann D. Denk vor jeder Datei nur kurz nach (wenige Sätze), formuliere nicht alle vier Dateien vorab. Wird eine Datei zu lang, schreib sie knapper statt gar nicht.
 
 ### A · Kundenpräsentation (`A-praesentation.html`)
 - Lies `vorlage-praesentation.html` aus dem Ordner dieses Skills und fülle sie aus: alle `{{…}}` ersetzen, Folien je nach Fall weglassen oder verdoppeln. Design, Farben und Aufbau nicht ändern. Ein einzelnes HTML ohne externe Dateien, Schriften, Bilder oder Skripte.

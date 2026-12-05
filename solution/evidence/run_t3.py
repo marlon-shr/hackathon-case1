@@ -22,6 +22,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+# Windows-Konsole (cp1252) kann nicht alle Zeichen ausgeben – sonst Absturz
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 from kb import access, registry, session  # noqa: E402
 from run_t5 import BIDDER, DEFAULT_RFP, REPO, UID_RE, choose_bundles, opencode_bin, runner  # noqa: E402
