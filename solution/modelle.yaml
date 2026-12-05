@@ -1,7 +1,11 @@
-# Modelle zur Auswahl in der Oberfläche (Zahnrad → Modell). Neues Modell = neuer Eintrag, kein Code.
-# Die Oberfläche nimmt nur Werte aus dieser Liste an; „Standard“ ist immer LLM_MODEL aus .env.
+# Modelle zur Auswahl in der Oberfläche (am Chat-Eingabefeld und im Zahnrad-Menü). Neues Modell = neuer
+# Eintrag, kein Code – entweder hier oder in der Oberfläche über „Modell anbinden“ (prüft das Modell vorher
+# mit `opencode models <anbieter>`). Die Oberfläche nimmt nur Werte aus dieser Liste an; „Standard“ ist
+# immer LLM_MODEL aus .env.
 #
-#   id:   OpenRouter-Format anbieter/modell (OpenCode bekommt "openrouter/" davor)
+#   anbieter: openrouter (Standard, darf fehlen), openai, anthropic, google, mistral, deepseek, xai, groq
+#             – API-Key je Anbieter in .env (Namen in ui/runner.py PROVIDERS) oder `opencode auth login`
+#   id:   bei openrouter im Format anbieter/modell, sonst die Modell-ID des Anbieters
 #   name: Anzeigename
 #   art:  schnell (schnell/günstig) oder gruendlich (gründlich, teurer) – Text steht in ui/i18n.py
 #

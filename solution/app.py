@@ -78,7 +78,7 @@ def model_option_label(mid: str) -> str:
     if not mid:
         env = runner._env_value("LLM_MODEL")
         return t("model_default", model=env.removeprefix("openrouter/")) if env else t("model_default_none")
-    m = next((x for x in runner.models() if x["id"] == mid), None)
+    m = next((x for x in runner.models() if x["key"] == mid), None)
     if not m:
         return mid
     art = t(f"model_art_{m['art']}") if m["art"] in ("schnell", "gruendlich") else m["art"]
@@ -87,7 +87,10 @@ def model_option_label(mid: str) -> str:
 
 def on_model_change() -> None:
     """Nur Werte aus solution/modelle.yaml annehmen; gemerkt in session.json (gilt für Chat und Agent-Start)."""
-    pick = st.session_state.get("model_pick") or ""
+    choose_model(st.session_state.get("model_pick") or "")
+
+
+def choose_model(pick: str) -> None:
     try:
         ok = runner.set_chosen(pick or None)
     except Exception as exc:
@@ -102,12 +105,13 @@ def on_model_change() -> None:
 def model_setting() -> None:
     """Auswahl „Modell“: Standard aus .env + feste Liste aus solution/modelle.yaml."""
     try:
-        options = [""] + [m["id"] for m in runner.models()]
-        pick = runner.chosen() or ""
-        busy = chat.any_running() or any(runner.is_running(k) for k in list(runner.RUNS))
+        options = [""] + [m["key"] for m in runner.models()]
+        # Wert vor dem Widget setzen: das Modell kann auch am Eingabefeld gewechselt worden sein
+        st.session_state["model_pick"] = runner.chosen_key() or ""
+        busy = model_busy()
         with st.container(horizontal=True, vertical_alignment="center", key="kb-set-model"):
             st.markdown(f'<span class="kb-set-label">{t("model_label")}</span>', unsafe_allow_html=True)
-            st.selectbox(t("model_label"), options, index=options.index(pick) if pick in options else 0,
+            st.selectbox(t("model_label"), options,
                          format_func=model_option_label, key="model_pick", on_change=on_model_change,
                          label_visibility="collapsed", width=230, disabled=busy,
                          help=t("model_locked") if busy else t("model_help"))
@@ -119,6 +123,81 @@ def model_setting() -> None:
             st.error(err)
     except Exception as exc:  # Einstellungsmenü darf die Kopfzeile nie mitreißen
         st.caption(f"{t('model_label')}: {type(exc).__name__}: {exc}")
+
+
+def model_busy() -> bool:
+    """Während eine Antwort oder ein Angebot läuft, bleibt das Modell fest."""
+    return chat.any_running() or any(runner.is_running(k) for k in list(runner.RUNS))
+
+
+def model_chip() -> None:
+    """Am Eingabefeld: aktuelles Modell als Chip; Klick zeigt die Liste und „Modell anbinden …“."""
+    try:
+        busy = model_busy()
+        current = runner.chosen_key() or ""
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-model-row"):
+            with st.popover(runner.model_label(), icon=":material/neurology:", key="kb-model-chip",
+                            disabled=busy, help=t("model_locked") if busy else t("model_chip_help")):
+                st.markdown(f'<p class="kb-pop-title">{t("model_pick_title")}</p>', unsafe_allow_html=True)
+                for n, key in enumerate([""] + [m["key"] for m in runner.models()]):
+                    st.button(model_option_label(key), key=f"model_opt_{n}", width="stretch",
+                              type="primary" if key == current else "tertiary", disabled=key == current,
+                              on_click=choose_model, args=(key,))
+                st.markdown('<div class="kb-divider"></div>', unsafe_allow_html=True)
+                if st.button(t("conn_open"), key="model_connect", icon=":material/add_link:", type="tertiary",
+                             width="stretch"):
+                    connect_dialog()
+            if prob := runner.model_problem():
+                st.markdown(f'<span class="kb-meta kb-warn">{esc(t(prob[0], **prob[1]))}</span>',
+                            unsafe_allow_html=True)
+        if err := st.session_state.pop("_model_err", None):
+            st.error(err)
+    except Exception as exc:  # Chat darf nie mitgerissen werden
+        st.caption(f"{t('model_label')}: {type(exc).__name__}: {exc}")
+
+
+@st.dialog(t("conn_title"), width="medium")
+def connect_dialog() -> None:
+    """Weiteres Modell anbinden: Anbieter → API-Key (nur lokal in .env) → Modell aus OpenCodes Liste."""
+    st.markdown(f'<div class="kb-meta">{t("conn_intro")}</div>', unsafe_allow_html=True)
+    provs = list(runner.PROVIDERS)
+    prov = st.selectbox(t("conn_provider"), provs, format_func=lambda p: runner.PROVIDERS[p][0], key="conn_prov")
+    has_key = runner.provider_key_available(prov)
+    if has_key:
+        st.markdown(f'<div class="kb-meta">✓ {t("conn_key_ok")}</div>', unsafe_allow_html=True)
+    if not has_key or st.toggle(t("conn_key_replace"), key=f"conn_replace_{prov}"):
+        api_key = st.text_input(t("conn_key"), type="password", key=f"conn_key_{prov}", help=t("conn_key_help"),
+                                placeholder=runner.PROVIDERS[prov][1])
+        if st.button(t("conn_key_save"), key="conn_key_save", disabled=not api_key.strip()):
+            err = runner.save_key(prov, api_key)
+            st.session_state.pop(f"conn_key_{prov}", None)
+            if err:
+                st.error(t(err))
+            else:
+                st.success(t("conn_key_saved"))
+                has_key = True
+    if not has_key:
+        return
+    with st.spinner(t("conn_loading")):
+        ids, err = runner.provider_models(prov)
+    if err:
+        st.error(t(err))
+        return
+    known = {m["key"] for m in runner.models()}
+    ids = [i for i in ids if f"{prov}/{i}" not in known]
+    mid = st.selectbox(t("conn_model"), ids, index=None, placeholder=t("conn_model_ph"), key=f"conn_model_{prov}")
+    name = st.text_input(t("conn_name"), key="conn_name", max_chars=60)
+    art = st.segmented_control(t("conn_art"), ["schnell", "gruendlich"], format_func=lambda a: t(f"model_art_{a}"),
+                               key="conn_art")
+    st.caption(t("conn_cost_note", provider=runner.PROVIDERS[prov][0]))
+    if st.button(t("conn_add"), type="primary", key="conn_add", disabled=not mid or model_busy()):
+        err = runner.add_model(prov, mid, name, art or "")
+        if err:
+            st.error(t(err))
+            return
+        choose_model(f"{prov}/{mid}")
+        st.toast(t("conn_added", model=name.strip() or mid))
+        st.rerun()
 
 
 OUT_ROOT = SOLUTION_DIR / "ausgaben"     # einziger Ordner, in den der Agent schreiben darf
@@ -609,6 +688,7 @@ def chat_panel() -> None:
             st.error(err)
         with st.container(key="kb-ask"):
             st.chat_input(t("ask_ph"), key=f"chat_in_{cid}", on_submit=on_chat_submit, disabled=busy)
+        model_chip()
         for w in st.session_state.pop("_chat_warn", None) or []:
             st.warning(w, icon=":material/warning:")
         if not turns:
