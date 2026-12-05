@@ -308,7 +308,7 @@ function create(root) {
       S.h = d.height || 620;
       wrap.style.height = S.h + "px";
       const sig = d.sig || String((d.nodes || []).length);
-      if (sig !== S.sig) { S.sig = sig; resize(); build(d); }
+      if (sig !== S.sig) { S.sig = sig; S.focusN = undefined; resize(); build(d); }   // neue Daten: Auswahl neu übernehmen
       S.query = String(d.query || "").trim().toLowerCase();
       // Auswahl aus Python (Link im Detailbereich, erster Aufbau) nur bei neuem Zähler übernehmen:
       // eigene Klicks kennt das Netz schon, ein älterer Wert aus dem Rerun darf sie nicht überschreiben.

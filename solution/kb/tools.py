@@ -218,10 +218,11 @@ def disconnect_bundle(bundle: str) -> str:
 
 def graph() -> dict:
     """Alle Konzepte, die die Persona sehen darf, als Netz: Knoten, Kanten, Zahl der gesperrten.
+    Schreibt nichts ins Protokoll (darf gecacht werden) – das Ansehen protokolliert log_graph_view.
     Gesperrte Konzepte tauchen weder als Knoten noch als Kante auf (auch ihre Existenz bleibt verborgen)."""
     p, s = _ctx()
     persona = s.get("persona")
-    nodes, edges, hidden = [], [], 0
+    nodes, edges, hidden, links = [], set(), 0, 0
     for b in p.bundles.values():
         info = redact._hidden(p, persona, b.id)
         visible = {c.id for c in b.concepts.values() if access.can_read(persona, c)[0]}
@@ -240,11 +241,27 @@ def graph() -> dict:
         for cid in visible:
             for l in b.concepts[cid].links:
                 if l in visible and l != cid:
-                    edges.append([index[cid], index[l]])
+                    e = tuple(sorted((index[cid], index[l])))   # A→B und B→A = eine Verbindung
+                    links += e not in edges
+                    edges.add(e)
             if cid not in linked_in:   # Einstiegspunkte hängen am Bundle, sonst zerfällt das Netz
-                edges.append([hub, index[cid]])
-    access.log(s, "graph", "*", True, f"Wissensnetz: {len(nodes)} Knoten, {hidden} gesperrt nicht gezeigt")
-    return {"nodes": nodes, "edges": edges, "hidden": hidden}
+                edges.add((hub, index[cid]))
+    return {"nodes": nodes, "edges": [list(e) for e in sorted(edges)], "links": links, "hidden": hidden}
+
+
+def log_graph_view(nodes: int, hidden: int) -> None:
+    """Jedes Öffnen des Wissensnetzes protokollieren (unabhängig vom Cache der Berechnung)."""
+    _, s = _ctx()
+    access.log(s, "graph", "*", True, f"Wissensnetz: {nodes} Knoten, {hidden} gesperrt nicht gezeigt")
+
+
+def _can_edit(p, s, c: Concept) -> tuple[bool, str]:
+    """Bearbeiten nur, wenn die Policy es erlaubt UND die Persona das ganze Bundle sieht:
+    der Editor zeigt die Rohdatei, also auch Links und Titel, die sonst geschwärzt würden."""
+    ok, why = access.can_edit(s.get("persona"), c)
+    if ok and redact._hidden(p, s.get("persona"), c.bundle)["ids"]:
+        return False, "nur lesen: das Bundle enthält Konzepte, die für dich gesperrt sind"
+    return ok, why
 
 
 def read(uid: str) -> dict | None:
@@ -261,7 +278,7 @@ def read(uid: str) -> dict | None:
     visible = lambda cid: (t := p.get(c.bundle, cid)) and access.can_read(s.get("persona"), t)[0]  # noqa: E731
     rel = lambda ids: [(p.get(c.bundle, i).uid, redact.scrub(p.get(c.bundle, i).title, info))  # noqa: E731
                        for i in ids if visible(i)]
-    editable, why = access.can_edit(s.get("persona"), c)
+    editable, why = _can_edit(p, s, c)
     return {"uid": c.uid, "title": str(meta.get("title") or c.id), "bundle": c.bundle, "meta": meta, "body": body,
             "links": rel(c.links), "backlinks": rel(p.backlinks(c)), "editable": editable, "edit_reason": why}
 
@@ -274,7 +291,7 @@ def raw(uid: str) -> str | None:
     """Datei so, wie sie im Bundle liegt – nur mit Bearbeitungsrecht (das Team sieht sein Bundle ohnehin ganz)."""
     p, s = _ctx()
     c = p.get(uid)
-    if not c or not access.can_edit(s.get("persona"), c)[0]:
+    if not c or not _can_edit(p, s, c)[0]:
         return None
     return _file(p, c).read_text(encoding="utf-8", errors="replace")
 
@@ -286,12 +303,12 @@ def save(uid: str, text: str) -> str | None:
 
     import yaml
 
-    from .okf import FRONTMATTER_RE
+    from .okf import FRONTMATTER_RE, SENSITIVITY_LEVELS
     from .registry import REGISTRY_FILE
 
     p, s = _ctx()
     c = p.get(uid)
-    ok, why = access.can_edit(s.get("persona"), c) if c else (False, "nicht gefunden")
+    ok, why = _can_edit(p, s, c) if c else (False, "nicht gefunden")
     if not ok:
         access.log(s, "edit", uid, False, why)
         return f"Keine Berechtigung: {why}"
@@ -302,7 +319,10 @@ def save(uid: str, text: str) -> str | None:
         return f"Der Kopfbereich (zwischen den ---) ist kein gültiges YAML: {str(exc).splitlines()[0]}"
     if not isinstance(meta, dict):
         return "Der Kopfbereich (zwischen den ---) fehlt oder ist leer. Bitte nicht löschen."
-    old, new = c.sensitivity, str(meta.get("sensitivity", "")).strip().lower() or "confidential"
+    new = str(meta.get("sensitivity", "")).strip().lower()
+    if new not in SENSITIVITY_LEVELS:
+        return f"sensitivity muss eine dieser Stufen sein: {', '.join(SENSITIVITY_LEVELS)} (eingetragen: „{new or 'leer'}“)."
+    old = c.sensitivity
     _file(p, c).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
     note = f"{why}" + (f" · Stufe geändert: {old} → {new}" if new != old else "")
     access.log(s, "edit", uid, True, note)

@@ -85,11 +85,15 @@ def _select(uid: str) -> None:
 def _clear() -> None:
     st.session_state["g_sel"] = ""
     st.session_state["g_edit"] = False
+    st.session_state.pop("g_read", None)   # erneutes Öffnen wird wieder protokolliert
+    st.session_state["g_focus_n"] = st.session_state.get("g_focus_n", 0) + 1   # Netz hebt Markierung auf
 
 
 # ---------------------------------------------------------------- Seite
-def render(platform, persona: str, me: dict, dark: bool, stamp: str, ask=None) -> None:
+def render(platform, persona: str, me: dict, dark: bool, stamp: str, ask=None, entered: bool = False) -> None:
     data = _cached_graph(persona, stamp)
+    if entered:   # jedes Öffnen der Seite steht im Protokoll, auch wenn die Berechnung aus dem Cache kommt
+        tools.log_graph_view(len(data["nodes"]), data["hidden"])
     nodes, edges = data["nodes"], data["edges"]
     all_bundles = sorted({n["bundle"] for n in nodes})
     col = colors(list(platform.bundles))
@@ -100,7 +104,7 @@ def render(platform, persona: str, me: dict, dark: bool, stamp: str, ask=None) -
     with left, st.container(key="kb-panel-graph"):
         n_concepts = sum(not n.get("hub") for n in nodes)
         st.markdown(f'<div class="kb-panel-head"><span>{t("graph_title")}</span>'
-                    f'<em>{t("graph_meta", n=n_concepts, e=len(edges), h=data["hidden"])}</em></div>',
+                    f'<em>{t("graph_meta", n=n_concepts, e=data["links"], h=data["hidden"])}</em></div>',
                     unsafe_allow_html=True)
         with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-graph-bar"):
             query = st.text_input(t("graph_search"), key="g_query", placeholder=t("graph_search_ph"),
@@ -126,7 +130,7 @@ def render(platform, persona: str, me: dict, dark: bool, stamp: str, ask=None) -
                 data={"nodes": view_nodes, "edges": edges, "height": 620, "query": query,
                       "sig": f"{persona}|{stamp}|{','.join(picked or [])}|{len(view_nodes)}",
                       "focus": {"uid": st.session_state["g_sel"], "n": st.session_state.get("g_focus_n", 0)},
-                      "dark": dark, "colors": {b: c[6:-1] for b, c in col.items()},   # nur Variablennamen
+                      "dark": dark, "colors": {b: c[4:-1] for b, c in col.items()},   # "var(--g1)" → "--g1"
                       "labels": {k: t(f"g_{k}") for k in ("in", "out", "fit", "shake", "bundle", "concept")}})
             uid = getattr(res, "picked", None)
             if uid and uid != st.session_state["g_sel"]:
@@ -210,7 +214,7 @@ def _concept_detail(uid: str, col: dict, ask, stamp: str) -> None:
                       type="primary" if c["editable"] else "secondary",
                       help=None if c["editable"] else c["edit_reason"],
                       on_click=lambda: st.session_state.update(g_edit=True))
-            if ask:
+            if ask and c["bundle"] in session.load().get("selected", []):
                 st.button(t("graph_ask"), key="g_ask", icon=":material/chat_bubble:", type="secondary",
                           on_click=ask, args=(t("graph_ask_q", title=c["title"], uid=c["uid"]),))
         st.button(t("close"), key="g_close", type="tertiary", on_click=_clear)
@@ -224,12 +228,12 @@ def _concept_detail(uid: str, col: dict, ask, stamp: str) -> None:
         if meta.get("description"):
             st.markdown(f'<div class="kb-desc-full">{_esc(meta["description"])}</div>', unsafe_allow_html=True)
         st.markdown(MD_LINK_RE.sub(r"\1", c["body"]))
-    for label, items in ((t("links_out"), c["links"]), (t("links_in"), c["backlinks"])):
+    for kind, label, items in (("out", t("links_out"), c["links"]), ("in", t("links_in"), c["backlinks"])):
         if items:
             st.markdown(f'<p class="kb-col-title">{label} · {len(items)}</p>', unsafe_allow_html=True)
-            with st.container(horizontal=True, gap="small", key=f"kb-rel-{len(label)}"):
+            with st.container(horizontal=True, gap="small", key=f"kb-rel-{kind}"):
                 for n, (target, title) in enumerate(items[:24]):
-                    st.button(title, key=f"g_rel_{len(label)}_{n}", on_click=_select, args=(target,), help=target)
+                    st.button(title, key=f"g_rel_{kind}_{n}", on_click=_select, args=(target,), help=target)
     st.markdown(f'<div class="kb-meta">{_esc(c["uid"])}</div>', unsafe_allow_html=True)
 
 

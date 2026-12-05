@@ -148,7 +148,7 @@ def on_persona_change() -> None:
         return
     if pick:
         session.start(pick)
-        for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_", "g_"))]:
+        for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_", "g_", "_last_view"))]:
             del st.session_state[k]
         st.toast(t("session_started", name=personas[pick]["name"]))
 
@@ -447,7 +447,7 @@ def studio_panel() -> None:
     infos = call(tools.list_bundles, default=[]) or []
     done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
     _, allowed, _ = access_numbers()
-    badge = {"sources": f"{len(selected)}/{len(infos)}", "graph": t("new_badge"), "proposal": f"{done}/4",
+    badge = {"sources": f"{len(selected)}/{len(infos)}", "graph": t("new_badge"), "proposal": f"{done}/{len(ARTIFACTS)}",
              "access": str(allowed)}
     for row in (TOOLS[:2], TOOLS[2:]):
         cols = st.columns(2, gap="small")
@@ -706,7 +706,8 @@ def view_graph() -> None:
     try:
         stamp = f"{access.POLICY_FILE.stat().st_mtime}-{platform.version}"   # Policy oder Bundles geändert → neu
         graph.render(platform, sess["persona"], me, IS_DARK, stamp,
-                     ask=ask_from_graph if runner.available() and selected else None)
+                     ask=ask_from_graph if runner.available() and selected else None,
+                     entered=st.session_state.get("_last_view") != "graph")
     except Exception as exc:  # Demo darf nie mit Traceback enden
         st.error(t("call_failed"))
         st.caption(f"Wissensnetz: {type(exc).__name__}: {exc}")
@@ -715,3 +716,4 @@ def view_graph() -> None:
 with st.container(key=f"kb-view-{view}"):
     {"home": view_home, "sources": view_sources, "graph": view_graph, "proposal": view_proposal,
      "access": view_access}[view]()
+st.session_state["_last_view"] = view
