@@ -13,7 +13,7 @@ Gerechnet wird bis zum **ersten belastbaren Entwurf** (Präsentation + interne B
 | Schritt | Heute: Bid Manager | Heute: Experten (5) | Mit uns: Bid Manager | Mit uns: Experten (5) |
 |---|---|---|---|---|
 | Klären, welche Leistungen passen (Workshop) | 3 h | 5 × 3 h | 1 h: Bundles wählen, Agent starten | – |
-| Wissen zusammentragen (Rückfragen, Dokumente suchen) | 12 h | 5 × 4 h | – (Agent arbeitet, Dauer → nach Lauf eintragen) | – |
+| Wissen zusammentragen (Rückfragen, Dokumente suchen) | 12 h | 5 × 4 h | – (Agent arbeitet ca. 7 Min., gemessen im Lauf T5: 408 s) | – |
 | Erster Entwurf Präsentation und Bid Note | 16 h | – | 8 h: Entwurf überarbeiten | – |
 | Fachprüfung, Mensch zeichnet ab | – | – | 2 h | 5 × 1,5 h |
 | Belege prüfen, Vertrauliches aussortieren | 6 h | 2 h | 2 h: Stichprobe, Rest prüft das Studio | – |

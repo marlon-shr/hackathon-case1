@@ -1,19 +1,21 @@
 # T1 · Plattform zum Registrieren von Bundles
 
-Erzeugt am 05.12.2026 13:35 mit `evidence/make_evidence.py` (echte Läufe).
+Erzeugt am 05.12.2026 14:52 mit `evidence/make_evidence.py` (echte Läufe).
 
 ## Architektur und Prinzipien
 
 ```
-registry.yaml ──▶ Index (SQLite FTS5, im Speicher) ──▶ Werkzeuge (kb/tools.py) ──MCP──▶ OpenCode
-                                                          │
-                              policy.yaml + session.json ─┘  (Prüfung bei jedem Aufruf)
+registry.yaml ──▶ Index (SQLite FTS5, im Speicher) ──▶ Suchindex je Persona ──▶ Werkzeuge (kb/tools.py) ──MCP──▶ OpenCode / Chat
+                                                       (nur Sichtbares, geschwärzt)          │
+                                                        policy.yaml + session.json ──────────┘  (Prüfung bei jedem Aufruf)
 ```
 
 - **Bundle hinzufügen ist eine Datenänderung:** ein Eintrag in `registry.yaml`, per CLI oder von Hand. Kein Code wird geändert.
 - **Ein Konzept = eine Datei**, ID = Pfad ohne `.md`. `index.md` und `log.md` sind reserviert und keine Konzepte.
 - **Der Agent bekommt Werkzeuge, keine Dateien.** Suchen, Öffnen und Links laufen nur über `kb/tools.py`, und dort sitzt die Zugriffsprüfung.
-- **Ändert sich `registry.yaml`, baut der Index sich automatisch neu auf.** Ein Neustart ist nicht nötig.
+- **Jede Persona sucht in ihrem eigenen Index** (`kb/persona_index.py`): nur Konzepte, die sie sehen darf, in geschwärzter Fassung. Warum, steht in [T4](../T4/README.md).
+- **Deutsche Anfragen** werden über ein Glossar (`synonyme.yaml`) um englische Fachbegriffe ergänzt. Das Glossar ist eine Datei, Ergänzen braucht keinen Code.
+- **Ändert sich `registry.yaml`, `policy.yaml` oder `synonyme.yaml`, gilt das beim nächsten Aufruf.** Ein Neustart ist nicht nötig.
 
 ## Bundle hinzufügen
 
@@ -22,7 +24,7 @@ $ python -m kb.cli add portfolio/robotics ../bundles/portfolio/robotics
 Registriert: portfolio/robotics -> bundles/portfolio/robotics (22 Konzepte, Stand 2026-11-17)
 ```
 
-Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 325 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
+Vorher 8 Bundles, danach 9. Registrieren und Neuindizieren hat 353 ms gedauert. Beschreibung, Team und Stand werden aus dem Bundle selbst gelesen und lassen sich per `--team` und `--description` überschreiben.
 
 ## Alle registrierten Bundles
 
@@ -45,16 +47,31 @@ Gesucht wird über Titel, Beschreibung, Tags und den **ganzen Text** der Konzept
 
 | Anfrage | Art | erwartetes Konzept | Rang | Zeit | |
 |---|---|---|---|---|---|
-| `CDS views` | Begriff | `account/ferrostahl:systems/cds-views` | 2 | 1.2 ms | bestanden |
-| `fallback Oracle` | zwei Wörter | `account/ferrostahl:systems/oracle-database` | 3 | 0.5 ms | bestanden |
+| `CDS views` | Begriff | `account/ferrostahl:systems/cds-views` | 2 | 6.7 ms | bestanden |
+| `fallback Oracle` | zwei Wörter | `account/ferrostahl:systems/oracle-database` | 3 | 0.6 ms | bestanden |
 | `RISEPath owner` | Faktenfrage | `portfolio/sap:items/rise-path` | 2 | 0.7 ms | bestanden |
 | `"maintenance deadline"` | Phrase | `portfolio/sap:items/rise-path-use-cases` | 1 | 0.1 ms | bestanden |
-| `24/7 operations SLA` | mehrere Wörter | `portfolio/operations:items/managed-cloud-service-levels` | 1 | 1.0 ms | bestanden |
-| `outcome-based pricing` | Fachbegriff | `portfolio/commercial-models:items/outcome-share` | 3 | 0.9 ms | bestanden |
-| `custom code reduction BTP` | mehrere Wörter | `portfolio/sap:items/clean-core` | 1 | 1.1 ms | bestanden |
+| `24/7 operations SLA` | mehrere Wörter | `portfolio/operations:items/managed-cloud-service-levels` | 1 | 1.1 ms | bestanden |
+| `outcome-based pricing` | Fachbegriff | `portfolio/commercial-models:items/outcome-share` | 3 | 1.0 ms | bestanden |
+| `custom code reduction BTP` | mehrere Wörter | `portfolio/sap:items/clean-core` | 1 | 1.2 ms | bestanden |
 
 
 **7 von 7** erwarteten Konzepten unter den Top 3.
+
+## Deutsche Anfragen (Glossar Deutsch → Englisch)
+
+Die Bundles sind englisch, Vertrieb und Ausschreibungen oft deutsch. `synonyme.yaml` ergänzt jede Anfrage um englische Fachbegriffe (rund 130 Einträge, längere Wörter treffen auch als Wortteil). „ohne Glossar“ ist dieselbe Suche nur mit den eingetippten Wörtern.
+
+| Anfrage | ergänzt um | Treffer ohne Glossar | erwartetes Konzept | Rang mit Glossar | |
+|---|---|---|---|---|---|
+| `Rechenzentrum verlassen` | "data center" datacenter exit | 0 | `portfolio/commercial-models:references/self-fund-travel-data-center-exit` | 1 | bestanden |
+| `Festpreis Risikozuschlag` | "fixed price" "fixed scope" price pricing risk | 0 | `portfolio/commercial-models:items/fixed-scope` | 2 | bestanden |
+| `Dienstgüte Verfügbarkeit Bereitschaft` | "on-call" "24/7" availability sla | 0 | `portfolio/operations:items/managed-cloud-service-levels` | 1 | bestanden |
+| `erfolgsabhängige Vergütung` | "outcome-based" "gain share" | 0 | `portfolio/commercial-models:items/outcome-share` | 2 | bestanden |
+| `Schnittstellen EDI Lieferanten` | interface integration api | 35 | `account/ferrostahl:systems/edi-connection` | 3 | bestanden |
+
+
+**5 von 5** unter den Top 3. Grenze: `Altdokumentation Bestandsaufnahme` steht nicht im Glossar und liefert 0 Treffer. Das ist Stichwortsuche, keine Bedeutungssuche.
 
 ## Konzept per ID öffnen
 
