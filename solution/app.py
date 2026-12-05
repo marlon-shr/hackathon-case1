@@ -1,7 +1,7 @@
-"""OpenBrain (by Cumulus Cloud Consulting) – Oberfläche mit Startseite (Chat mit dem Agenten) und drei
-Bereichen: Quellen, Angebot, Zugriffe. Navigation oben, Einstellungen hinter dem Zahnrad.
+"""OpenBrain (by Cumulus Cloud Consulting) – Oberfläche mit Startseite (Chat + Studio) und vier
+Bereichen: Quellen, Wissensnetz, Angebot, Zugriffe. Navigation oben, Einstellungen hinter dem Zahnrad.
 
-Prinzip wie NotebookLM, eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
+Aufbau und Look angelehnt an NotebookLM (Panels, farbige Werkzeug-Kacheln), eigenes Design. Start (im Repo-Ordner):  streamlit run solution/app.py
 Persona und Bundle-Auswahl landen in .state/session.json und gelten beim nächsten
 Werkzeugaufruf des OpenCode-Agenten – ohne CLI, Config oder Neustart.
 Alle Inhalte kommen über kb.tools, also mit denselben Rechten und demselben Log wie der Agent.
@@ -28,7 +28,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import chat, check, rechte, runner, tokens  # noqa: E402
+    from ui import chat, check, graph, rechte, runner, tokens  # noqa: E402
     from ui.i18n import LANG_KEY, lang, t  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
@@ -148,7 +148,7 @@ def on_persona_change() -> None:
         return
     if pick:
         session.start(pick)
-        for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_"))]:
+        for k in [k for k in st.session_state if k.startswith(("chat_", "pv_", "q_", "g_", "_last_view"))]:
             del st.session_state[k]
         st.toast(t("session_started", name=personas[pick]["name"]))
 
@@ -256,8 +256,8 @@ if sess.get("persona") not in personas:
     st.stop()
 
 # ---------------------------------------------------------------- Kopfzeile: Logo | Navigation | Persona + Zahnrad
-VIEWS = ["home", "sources", "proposal", "access"]
-head_l, head_m, head_r = st.columns([1, 1.3, 1], vertical_alignment="center")
+VIEWS = ["home", "sources", "graph", "proposal", "access"]
+head_l, head_m, head_r = st.columns([1, 1.6, 1], vertical_alignment="center")
 with head_l:
     st.markdown(logo_html(40), unsafe_allow_html=True)
 with head_m, st.container(horizontal=True, horizontal_alignment="center", key="kb-nav-wrap"):
@@ -431,18 +431,28 @@ def chat_live() -> None:
 
 
 def view_home() -> None:
+    """Wie NotebookLM: links das Chat-Panel, rechts das Studio-Panel mit Werkzeug-Kacheln und Ergebnissen."""
+    col_chat, col_studio = st.columns([2.3, 1], gap="medium")
+    with col_chat, st.container(key="kb-panel-chat"):
+        chat_panel()
+    with col_studio, st.container(key="kb-panel-studio"):
+        studio_panel()
+
+
+def chat_panel() -> None:
     turns = chat.load(out_dir, sid)
     busy = any(x.get("status") == "running" for x in turns)
-    _, mid, _ = st.columns([1, 3.2, 1])
+    with st.container(horizontal=True, vertical_alignment="center", key="kb-chat-head"):
+        st.markdown(f'<div class="kb-panel-head"><span>{t("chat_title")}</span></div>', unsafe_allow_html=True)
+        if turns:
+            st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
+                      on_click=chat.reset, args=(out_dir, sid), disabled=busy)
+    _, mid, _ = st.columns([0.08, 1, 0.08])
     with mid:
         if not turns:
             st.markdown(f'<div class="kb-greet"><img src="data:image/png;base64,{b64("openbrain-mark-256.png")}" '
                         f'alt=""><h1>{t("hello", name=esc(me.get("name", "").split()[0]))}</h1>'
                         f'<p>{t("hello_sub")}</p></div>', unsafe_allow_html=True)
-        else:
-            with st.container(horizontal=True, horizontal_alignment="right"):
-                st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
-                          on_click=chat.reset, args=(out_dir, sid), disabled=busy)
         with st.container(key="kb-chat"):
             for n, turn in enumerate(turns):
                 with st.container(key=f"kb-user-{n}"):
@@ -477,26 +487,59 @@ def view_home() -> None:
             st.markdown(f'<div class="kb-meta kb-center-text">{t("chat_cost", model=esc(runner.model_label()))}'
                         f'{extra}</div>', unsafe_allow_html=True)
 
-    # Drei Kacheln: ganze Kachel ist ein (unsichtbarer) Button, der den Bereich öffnet
+
+# Werkzeug-Kacheln im Studio: Bereich, Symbol, Farbklasse (Farben stehen in style.css)
+TOOLS = [("sources", ":material/library_books:", "blue"), ("graph", ":material/hub:", "purple"),
+         ("proposal", ":material/slideshow:", "pink"), ("access", ":material/verified_user:", "green")]
+ART_ICON = {"A": ("slideshow", "pink"), "B": ("description", "blue"), "C": ("account_tree", "purple"),
+            "D": ("psychology", "yellow")}
+
+
+def hide_banner() -> None:
+    st.session_state["banner_off"] = True
+
+
+def studio_panel() -> None:
+    st.markdown(f'<div class="kb-panel-head"><span>{t("studio")}</span></div>', unsafe_allow_html=True)
+    if not st.session_state.get("banner_off"):
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="kb-banner"):
+            st.markdown(f'<div class="kb-banner-text"><span class="kb-ms">auto_awesome</span>'
+                        f'<p>{t("studio_banner")}</p></div>', unsafe_allow_html=True)
+            st.button(t("try_it"), key="banner_try", on_click=go, args=("graph",))
+            st.button("", key="banner_close", icon=":material/close:", type="tertiary", on_click=hide_banner,
+                      help=t("close"))
     infos = call(tools.list_bundles, default=[]) or []
     done = sum((out_dir / a[2]).exists() for a in ARTIFACTS)
-    entries, allowed, _ = access_numbers()
-    tiles = [("sources", t("tile_sources"), len(selected), t("tile_sources_l", total=len(infos))),
-             ("proposal", t("tile_proposal"), done, t("tile_proposal_l")),
-             ("access", t("tile_access"), allowed, t("tile_access_l", d=len(entries) - allowed))]
-    _, *cols, _ = st.columns([0.6, 1, 1, 1, 0.6], gap="medium")
-    for col, (v, title, num, label) in zip(cols, tiles):
-        with col, st.container(key=f"tile-{v}"):
-            st.markdown(f'<div class="kb-tile"><span>{title}</span><div class="kb-num">{num}</div>'
-                        f'<div class="kb-label">{label}</div><em>{t("tile_open")} →</em></div>',
-                        unsafe_allow_html=True)
-            st.button(title, key=f"tile_btn_{v}", on_click=go, args=(v,), width="stretch")
+    _, allowed, _ = access_numbers()
+    badge = {"sources": f"{len(selected)}/{len(infos)}", "graph": t("new_badge"), "proposal": f"{done}/{len(ARTIFACTS)}",
+             "access": str(allowed)}
+    for row in (TOOLS[:2], TOOLS[2:]):
+        cols = st.columns(2, gap="small")
+        for col, (v, icon, color) in zip(cols, row):
+            with col, st.container(key=f"tool-{color}-{v}"):
+                st.button(t(f"nav_{v}"), key=f"tool_btn_{v}", icon=icon, on_click=go, args=(v,), width="stretch")
+                st.markdown(f'<span class="kb-badge{" new" if v == "graph" else ""}">{esc(badge[v])}</span>',
+                            unsafe_allow_html=True)
+
+    st.markdown(f'<p class="kb-col-title">{t("results_title")}</p>', unsafe_allow_html=True)
+    rows = [(code, label, fname, hint) for code, label, fname, hint in ARTIFACTS if (out_dir / fname).exists()]
+    if not rows:
+        st.markdown(f'<div class="kb-empty">{t("results_empty")}</div>', unsafe_allow_html=True)
+    for code, label, fname, hint in rows:
+        icon, color = ART_ICON[code]
+        when = datetime.fromtimestamp((out_dir / fname).stat().st_mtime)
+        with st.container(key=f"res-{code}"):
+            st.markdown(f'<div class="kb-row"><span class="kb-row-ic {color}"><span class="kb-ms">{icon}</span></span>'
+                        f'<div><b>{esc(label)}</b><em>{esc(hint)} · {t("created_at", t=f"{when:%d.%m. %H:%M}")}</em>'
+                        f'</div><span class="kb-ms kb-kebab">more_vert</span></div>', unsafe_allow_html=True)
+            if st.button(label, key=f"res_btn_{code}"):
+                artifact_view(code)
 
 
 # ---------------------------------------------------------------- Quellen
 def view_sources() -> None:
     col_find, col_list = st.columns([1, 1.25], gap="large")
-    with col_find:
+    with col_find, st.container(key="kb-panel-find"):
         st.markdown(f'<p class="kb-col-title">{t("sources")}</p>', unsafe_allow_html=True)
         topic = st.text_input(t("topic"), key=f"q_topic_{sid}", label_visibility="collapsed",
                               placeholder=t("topic_ph"))
@@ -533,7 +576,7 @@ def view_sources() -> None:
             if st.button(t("open"), disabled=not cid.strip(), key="pv_open"):
                 open_view(cid.strip())
 
-    with col_list:
+    with col_list, st.container(key="kb-panel-list"):
         infos = call(tools.list_bundles, default=[]) or []
         st.markdown(f'<p class="kb-col-title">{t("bundles_title")}</p>'
                     f'<p class="kb-count">{t("count", n=len(selected), total=len(infos))}</p>', unsafe_allow_html=True)
@@ -623,7 +666,7 @@ def artifact_view(code: str) -> None:
 
 def view_proposal() -> None:
     col_in, col_studio = st.columns([1.3, 1], gap="large")
-    with col_in:
+    with col_in, st.container(key="kb-panel-input"):
         st.markdown(f'<p class="kb-col-title">{t("input_title")}</p>', unsafe_allow_html=True)
         if not selected:
             st.markdown(f'<div class="kb-empty">{t("need_bundle")}</div>', unsafe_allow_html=True)
@@ -670,7 +713,7 @@ def view_proposal() -> None:
         run_status()
         st.markdown(f'<div class="kb-meta">{t("input_footer")}</div>', unsafe_allow_html=True)
 
-    with col_studio:
+    with col_studio, st.container(key="kb-panel-results"):
         st.markdown(f'<p class="kb-col-title">{t("studio")}</p>', unsafe_allow_html=True)
         any_file = False
         for code, label, fname, hint in ARTIFACTS:
@@ -704,8 +747,8 @@ def view_proposal() -> None:
 # ---------------------------------------------------------------- Zugriffe
 def view_access() -> None:
     entries, allowed, used = access_numbers()
-    _, mid, _ = st.columns([0.5, 3, 0.5])
-    with mid:
+    _, mid, _ = st.columns([0.3, 3, 0.3])
+    with mid, st.container(key="kb-panel-access"):
         st.markdown(f'<p class="kb-col-title">{t("access_title")}</p>'
                     f'<p class="kb-meta">{t("access_hint")}</p>', unsafe_allow_html=True)
         cols = st.columns(3)
@@ -732,5 +775,25 @@ def view_access() -> None:
         st.markdown(f'<div class="kb-meta">{t("session", sid=sid)}</div>', unsafe_allow_html=True)
 
 
+# ---------------------------------------------------------------- Wissensnetz
+def ask_from_graph(question: str) -> None:
+    """Frage aus der Detailansicht des Netzes stellen und zum Chat wechseln."""
+    ask(question)
+    go("home")
+
+
+def view_graph() -> None:
+    try:
+        stamp = f"{access.POLICY_FILE.stat().st_mtime}-{platform.version}"   # Policy oder Bundles geändert → neu
+        graph.render(platform, sess["persona"], me, IS_DARK, stamp,
+                     ask=ask_from_graph if runner.available() and selected else None,
+                     entered=st.session_state.get("_last_view") != "graph")
+    except Exception as exc:  # Demo darf nie mit Traceback enden
+        st.error(t("call_failed"))
+        st.caption(f"Wissensnetz: {type(exc).__name__}: {exc}")
+
+
 with st.container(key=f"kb-view-{view}"):
-    {"home": view_home, "sources": view_sources, "proposal": view_proposal, "access": view_access}[view]()
+    {"home": view_home, "sources": view_sources, "graph": view_graph, "proposal": view_proposal,
+     "access": view_access}[view]()
+st.session_state["_last_view"] = view

@@ -112,6 +112,19 @@ def can_read(persona_id: str | None, concept) -> tuple[bool, str]:
     return False, f"{concept.sensitivity} in {concept.bundle} nicht erlaubt"
 
 
+def can_edit(persona_id: str | None, concept) -> tuple[bool, str]:
+    """Darf die Persona dieses Konzept ändern? Regeln aus policy.yaml → edit (Standard: nur lesen)."""
+    ok, why = can_read(persona_id, concept)
+    if not ok:
+        return False, why
+    p = personas().get(persona_id or "") or {}
+    for rule in policy().get("edit", []) or []:
+        if fnmatch.fnmatch(concept.bundle, str(rule.get("bundles", ""))) and \
+                _who_matches(rule.get("who", "team"), persona_id, p.get("teams") or [], concept.bundle):
+            return True, rule.get("reason", "")
+    return False, f"nur lesen: {concept.bundle} wird von einem anderen Team gepflegt"
+
+
 def log(session: dict, action: str, uid: str, allowed: bool, reason: str = "", query: str = ""):
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     entry = {

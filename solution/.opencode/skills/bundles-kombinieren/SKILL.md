@@ -94,12 +94,14 @@ Schreibe **nur** in den genannten Ordner, mit genau diesen Dateinamen. Vorhanden
 - Echte Kundenkenntnis über den Ausschreibungstext hinaus zeigen, aber **nur aus Konzepten, die nicht `confidential` sind**.
 - **Nie in A:** Inhalte aus `confidential`-Konzepten, Einschätzungen von Personen, interne Margen, Tagessätze, Rate Bands, Freigabestufen und interne Risiken für 3C. Preise nur als Modell und Struktur (z. B. Festpreis mit Meilensteinen, erfolgsabhängiger Anteil). Konkrete Beträge nur, wenn sie aus dokumentierten Spannen abgeleitet sind, und mit Herleitung in B.
 - Abweichungen von Kundenwünschen offen in der Abweichungsfolie begründen.
+- **Folie „Warum 3C“ (Differenzierung):** 2–3 Unterschiede. Jeder nennt eine konkrete Methode, Plattform, ein Asset oder eine Referenz **mit Namen** aus den Bundles und verbindet Wissen aus **mindestens zwei Bundles** (z. B. Portfolio-Leistung + Kundenlage). Jeder sagt, welches Problem aus der Lage des Kunden er löst, möglichst mit Zahl. Verboten sind Allgemeinplätze wie „langjährige Erfahrung“, „ganzheitlich“, „partnerschaftlich“, „End-to-End“. Prüfe jeden Satz: Könnte ein Wettbewerber ihn unverändert schreiben? Dann streichen oder konkretisieren.
+- **Folie „Unsere Zusage“:** 2–3 Zusagen, jede mit Zahl, Messgröße, Frist und Folge bei Verfehlen. Mutig heißt: **besser als die Mindestforderung** der Ausschreibung (schneller, weniger Ausfall, mehr Automatisierung, geringeres Risiko) – aber nie besser als das, was ein Konzept als Fähigkeit, Service-Level oder Referenzergebnis belegt. Leite die Zahl aus dem Beleg ab und schreib die Herleitung in B. Die Folge bei Verfehlen ist ein Mechanismus im Vertragsmodell (z. B. erfolgsabhängiger Anteil, Nachbesserung ohne Mehrkosten), ohne interne Beträge, Margen oder Freigabestufen; braucht sie eine Freigabe, nenne die Freigabe in B. Nenne die Voraussetzungen auf Kundenseite. Lässt sich keine Zusage belegen, schreib eine kleinere statt einer erfundenen und vermerke die Lücke in B.
 
 ### B · Interne Bid Note (`B-bid-note.md`)
 Markdown, Kopfzeile `NUR INTERN – nicht an den Kunden`. Abschnitte:
 1. **Empfehlung in drei Sätzen** (Bieten? Mit welcher Strategie?)
 2. **Was wir über den Kunden wissen** – über die Ausschreibung hinaus, auch aus vertraulichen Konzepten, jeweils mit `[n]`
-3. **Kommerzielle Herleitung** – Modell, Spannen, nötige Freigabestufen und wer freigibt, laut den kommerziellen Grundsätzen
+3. **Kommerzielle Herleitung** – Modell, Spannen, nötige Freigabestufen und wer freigibt, laut den kommerziellen Grundsätzen; dazu je Zusage aus A: aus welchem Beleg die Zahl folgt, welcher Puffer bleibt und welche Freigabe die Folge bei Verfehlen braucht
 4. **Risiken für 3C** (Top 5) mit Gegenmaßnahme
 5. **Nicht an den Kunden** – Liste der Fakten und Quellen, die bewusst nicht in A stehen, mit Grund
 6. **Lücken** – was nicht dokumentiert ist, welches Bundle fehlt, wen man fragen sollte (nur Owner aus den Bundles)

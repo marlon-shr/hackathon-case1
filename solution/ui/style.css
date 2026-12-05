@@ -1,10 +1,16 @@
-/* Zentrale Styles (Apple-Look, Skill apple-design). Einzige Stelle für Design-Werte der Oberfläche.
+/* Zentrale Styles (Apple-Look nach Skill apple-design, Aufbau und Farben angelehnt an NotebookLM:
+   Panels mit großem Radius auf dunklerer Seite, Werkzeug-Kacheln mit farbigen Symbolen). Einzige Stelle für Design-Werte der Oberfläche.
    Grundfarben kommen aus .streamlit/config.toml, hier nur Tokens für eigene Elemente.
    Dunkel gilt, wenn das gewählte Theme dunkel ist: app.py setzt dann den Marker .kb-theme-dark. */
 :root {
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --accent: #0966E8; --surface: #F5F5F7; --muted: #6E6E73; --line: #E5E5EA; --text: #1D1D1F;
-  --thumb: #FFFFFF; --bg-card: #FFFFFF; --thumb-shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.08);
+  --accent: #0966E8; --surface: #E9EEF6; --muted: #5F6368; --line: #DADCE0; --text: #1F1F1F;
+  --panel: #FFFFFF; --thumb: #FFFFFF; --bg-card: #FFFFFF;
+  /* Symbolfarben der Werkzeuge (nur für Symbole, nie für Flächen oder Text) */
+  --c-blue: #1A73E8; --c-pink: #D01884; --c-green: #188038; --c-purple: #8430CE; --c-yellow: #B06000;
+  /* Wissensnetz: eine Farbe je Bundle (Orientierung im Netz) und Linienfarbe */
+  --g1: #1A73E8; --g2: #D01884; --g3: #188038; --g4: #8430CE; --g5: #B06000; --g6: #007B83; --g7: #E8710A;
+  --g8: #C5221F; --g9: #5F8F00; --g-edge: rgba(32,33,36,0.12); --thumb-shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.08);
   --ok: #34C759; --warn: #FF9F0A; --bad: #FF3B30;
   --card-edge: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
   --card-edge-hover: 0 2px 4px rgba(0,0,0,.05), 0 10px 28px rgba(0,0,0,.08);
@@ -14,8 +20,11 @@
   --ring: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 :root:has(.kb-theme-dark) {
-  --accent: #0A84FF; --surface: #1C1C1E; --muted: #A1A1A6; --line: #2C2C2E; --text: #F5F5F7;
-  --thumb: #3A3A3C; --bg-card: #111113; --thumb-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+  --accent: #0A84FF; --surface: #282A2C; --muted: #A8ABAF; --line: #3C4043; --text: #E3E3E3;
+  --panel: #1E1F20; --thumb: #3C4043; --bg-card: #1E1F20;
+  --c-blue: #8AB4F8; --c-pink: #F28BB0; --c-green: #81C995; --c-purple: #C58AF9; --c-yellow: #FDD663;
+  --g1: #8AB4F8; --g2: #F28BB0; --g3: #81C995; --g4: #C58AF9; --g5: #FDD663; --g6: #78D9EC; --g7: #FCAD70;
+  --g8: #F6AEA9; --g9: #A8DAB5; --g-edge: rgba(255,255,255,0.10); --thumb-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
   --ok: #30D158; --warn: #FFD60A; --bad: #FF453A;
   /* im Dunkeln keine Schatten, sondern feine helle Innenkante */
   --card-edge: inset 0 0 0 1px rgba(255,255,255,.06);
@@ -290,14 +299,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 /* ---------- Navigation oben: vier Segmente, ein gleitender Knopf (wie die Schalter) */
 .st-key-view [role="radiogroup"] {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0;
-  width: 400px !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
+  width: 560px !important; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--surface); }
 .st-key-view [role="radiogroup"]::before {
-  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(25% - 1.5px);
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(20% - 1.2px);
   border-radius: 999px; background: var(--thumb); box-shadow: var(--thumb-shadow);
   transition: transform 260ms var(--ease); }
 .st-key-view [role="radiogroup"]:has(button:nth-child(2)[aria-checked="true"])::before { transform: translateX(100%); }
 .st-key-view [role="radiogroup"]:has(button:nth-child(3)[aria-checked="true"])::before { transform: translateX(200%); }
 .st-key-view [role="radiogroup"]:has(button:nth-child(4)[aria-checked="true"])::before { transform: translateX(300%); }
+.st-key-view [role="radiogroup"]:has(button:nth-child(5)[aria-checked="true"])::before { transform: translateX(400%); }
 .st-key-view button {
   position: relative; z-index: 1; margin: 0 !important; min-height: 32px; padding: 0 12px;
   border: none !important; border-radius: 999px !important; background: transparent !important; box-shadow: none;
@@ -310,7 +320,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 [class*="st-key-kb-view-"] { animation: kb-in 320ms var(--ease) both; }
 
 /* ---------- Startseite: Begrüßung */
-.kb-greet { text-align: center; margin: 7vh auto 32px; max-width: 640px; animation: kb-in 420ms var(--ease) both; }
+.kb-greet { text-align: center; margin: 5vh auto 32px; max-width: 640px; animation: kb-in 420ms var(--ease) both; }
 .kb-greet img { width: 64px; height: 64px; margin-bottom: 24px; animation: kb-rise 600ms var(--ease) both; }
 .kb-greet h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 12px; }
 .kb-greet p { color: var(--muted); font-size: 1.05rem; line-height: 1.55; margin: 0 auto; max-width: 56ch; }
@@ -372,26 +382,126 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 [class*="st-key-kb-src-"] button:hover { color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
 [class*="st-key-kb-src-"] button:active { transform: scale(0.97); }
 
-/* ---------- Kacheln: ganze Fläche klickbar (echter Button in Kachelgröße, unsichtbar darüber) */
-[class*="st-key-tile-"] { position: relative; margin-top: 40px; border-radius: 18px; padding: 24px;
-  background: var(--surface); transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
-  animation: kb-in 420ms var(--ease) 120ms both; }
-[class*="st-key-tile-"]:hover { transform: translateY(-2px); box-shadow: var(--card-edge-hover); }
-[class*="st-key-tile-"]:active { transform: scale(0.98); transition-duration: 120ms; }
-[class*="st-key-tile-"]:has(button:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
-[class*="st-key-tile-"] [data-testid="stElementContainer"]:has(.stButton) { position: absolute; inset: 0; z-index: 2; margin: 0; }
-[class*="st-key-tile-"] .stButton, [class*="st-key-tile-"] .stButton button { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.kb-tile span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.kb-tile .kb-num { margin-top: 8px; color: var(--text); }
-.kb-tile em { display: block; margin-top: 16px; font-style: normal; font-size: 0.85rem; font-weight: 500; color: var(--accent);
-  transition: transform 180ms var(--ease); }
-[class*="st-key-tile-"]:hover .kb-tile em { transform: translateX(4px); }
-
 /* ---------- Zugriffe: Kennzahlen als ruhige Karten */
-[class*="st-key-stat-"] { background: var(--surface); border-radius: 16px; padding: 20px 24px; }
+[class*="st-key-stat-"] { background: var(--surface); border-radius: 20px; padding: 20px 24px; }
 
 @keyframes kb-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
 @keyframes kb-breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
   50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); } }
 @keyframes kb-rise { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) { .st-key-view [role="radiogroup"] { width: 100% !important; } }
+
+/* =====================================================================================================
+   NotebookLM-Look: Panels, Studio-Kacheln, Banner, Listenzeilen, Wissensnetz
+   ===================================================================================================== */
+
+/* Symbole in eigenem HTML: dieselbe Schrift wie Streamlits :material/…: */
+.kb-ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 1.35rem;
+  line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
+  direction: ltr; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; user-select: none; }
+
+/* ---------- Panels: große Radien, eine Stufe heller als die Seite, keine Rahmen */
+[class*="st-key-kb-panel-"] { background: var(--panel); border-radius: 28px; padding: 24px;
+  animation: kb-in 360ms var(--ease) both; }
+.st-key-kb-panel-chat { min-height: 74vh; }
+.st-key-kb-panel-studio, .st-key-kb-panel-detail { min-height: 74vh; }
+[class*="st-key-kb-panel-"] .kb-col-title:first-child { margin-top: 4px; }
+.kb-panel-head { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 8px; }
+.kb-panel-head span { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
+.kb-panel-head em { font-style: normal; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.st-key-kb-chat-head { justify-content: space-between; }
+
+/* ---------- Banner (Hinweis oben im Studio): getönte Fläche, Pille „Ausprobieren“, Schließen */
+.st-key-kb-banner { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-radius: 24px;
+  padding: 8px 8px 8px 16px; flex-wrap: nowrap; animation: kb-in 360ms var(--ease) both; }
+.kb-banner-text { display: flex; gap: 12px; align-items: center; }
+.kb-banner-text .kb-ms { color: var(--c-pink); }
+.kb-banner-text p { margin: 0; font-size: 0.875rem; line-height: 1.4; }
+.st-key-banner_try button { border: none !important; border-radius: 999px !important; min-height: 32px; padding: 4px 16px;
+  background: var(--panel) !important; color: var(--text) !important; white-space: nowrap; }
+.st-key-banner_try button p { font-size: 0.85rem; font-weight: 500; }
+.st-key-banner_close button { min-height: 32px; width: 32px; padding: 0; color: var(--muted) !important; }
+.kb-banner { display: flex; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  border-radius: 24px; padding: 16px; margin: 8px 0 16px; }
+.kb-banner .kb-ms { color: var(--c-blue); }
+.kb-banner p { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+
+/* ---------- Werkzeug-Kacheln: runde Flächen, farbiges Symbol links, Zähler rechts */
+[class*="st-key-tool-"] { position: relative; animation: kb-in 380ms var(--ease) both; }
+[class*="st-key-tool-"] button { justify-content: flex-start; min-height: 64px; padding: 0 64px 0 16px !important;
+  border: none !important; border-radius: 24px !important; background: var(--surface) !important; color: var(--text) !important;
+  transition: background-color 180ms var(--ease), transform 120ms var(--ease); }
+[class*="st-key-tool-"] button > div { justify-content: flex-start; gap: 12px; }
+[class*="st-key-tool-"] button p { font-size: 0.95rem; font-weight: 500; }
+[class*="st-key-tool-"] button [data-testid="stIconMaterial"] { font-size: 1.45rem; }
+[class*="st-key-tool-"] button:hover { background: color-mix(in srgb, var(--text) 7%, var(--surface)) !important; }
+[class*="st-key-tool-"] button:active { transform: scale(0.97); }
+[class*="st-key-tool-blue"] [data-testid="stIconMaterial"] { color: var(--c-blue); }
+[class*="st-key-tool-pink"] [data-testid="stIconMaterial"] { color: var(--c-pink); }
+[class*="st-key-tool-green"] [data-testid="stIconMaterial"] { color: var(--c-green); }
+[class*="st-key-tool-purple"] [data-testid="stIconMaterial"] { color: var(--c-purple); }
+[class*="st-key-tool-"] [data-testid="stElementContainer"]:has(.kb-badge) {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: auto !important; pointer-events: none; }
+.kb-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;
+  color: var(--muted); background: var(--panel); font-variant-numeric: tabular-nums; }
+.kb-badge.new { color: var(--text); background: color-mix(in srgb, var(--text) 12%, var(--surface)); }
+
+/* ---------- Listenzeilen (Ergebnisse, Detailkopf): Symbol, Titel, graue Zeile darunter */
+.kb-row { display: flex; align-items: center; gap: 16px; }
+.kb-row > div { flex: 1; min-width: 0; }
+.kb-row b { display: block; font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
+.kb-row em { display: block; font-style: normal; color: var(--muted); font-size: 0.8rem; line-height: 1.45; margin-top: 2px; }
+.kb-row-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent); }
+.kb-row-ic.blue { --c: var(--c-blue); } .kb-row-ic.pink { --c: var(--c-pink); }
+.kb-row-ic.purple { --c: var(--c-purple); } .kb-row-ic.yellow { --c: var(--c-yellow); }
+.kb-kebab { color: var(--muted); font-size: 1.2rem; }
+[class*="st-key-res-"] { position: relative; border-radius: 16px; padding: 8px 16px;
+  transition: background-color 180ms var(--ease), transform 120ms var(--ease); }
+[class*="st-key-res-"]:hover { background: var(--surface); }
+[class*="st-key-res-"]:active { transform: scale(0.985); }
+[class*="st-key-res-"] [data-testid="stElementContainer"]:has(.stButton) { position: absolute; inset: 0; z-index: 2; margin: 0; }
+[class*="st-key-res-"] .stButton, [class*="st-key-res-"] .stButton button { width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+[class*="st-key-res-"]:has(button:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* Studio im Bereich Angebot: dieselben ruhigen Zeilen statt Karten mit Schatten */
+[class*="st-key-art-"] { box-shadow: none; border-radius: 18px; }
+[class*="st-key-art-on"]:hover { transform: none; box-shadow: none; background: var(--surface); }
+.st-key-art-A-on .kb-art-code, .st-key-art-A-off .kb-art-code { color: var(--c-pink); background: color-mix(in srgb, var(--c-pink) 14%, transparent); }
+.st-key-art-B-on .kb-art-code, .st-key-art-B-off .kb-art-code { color: var(--c-blue); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
+.st-key-art-C-on .kb-art-code, .st-key-art-C-off .kb-art-code { color: var(--c-purple); background: color-mix(in srgb, var(--c-purple) 14%, transparent); }
+.st-key-art-D-on .kb-art-code, .st-key-art-D-off .kb-art-code { color: var(--c-yellow); background: color-mix(in srgb, var(--c-yellow) 14%, transparent); }
+[class*="st-key-art-off"] { background: transparent; }
+
+/* Karten auf Panels: ohne Schatten, nur eine Stufe Fläche (wie NotebookLM) */
+[class*="st-key-kb-panel-"] [class*="st-key-card-"] { box-shadow: none; background: var(--surface); }
+[class*="st-key-kb-panel-"] [data-testid="stExpander"] details { background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; }
+
+/* ---------- Wissensnetz */
+.st-key-kb-panel-graph { padding-bottom: 16px; }
+.st-key-kb-panel-graph [data-testid="stTextInput"] input { border-radius: 999px; }
+.st-key-kb-panel-graph [data-testid="stTextInput"] > div > div { border-radius: 999px; border: none; background: var(--surface); }
+.st-key-g_filter button::before { content: ""; display: inline-block; flex: none; width: 8px; height: 8px;
+  border-radius: 999px; margin-right: 6px; background: var(--muted); }
+.st-key-g_filter button { border-radius: 999px !important; }
+.st-key-kb-graph { background: color-mix(in srgb, var(--surface) 45%, var(--panel)); border-radius: 20px; }
+.kb-desc-full { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin: 0 0 12px; max-width: 72ch; }
+.st-key-kb-detail-actions { margin: 8px 0 4px; flex-wrap: wrap; }
+.st-key-kb-detail-body { margin-top: 12px; padding-right: 8px; }
+.st-key-kb-detail-body [data-testid="stMarkdownContainer"] { font-size: 0.9rem; line-height: 1.6; }
+.st-key-kb-detail-body h1 { font-size: 1.3rem; } .st-key-kb-detail-body h2 { font-size: 1.1rem; }
+.st-key-kb-detail-body h3 { font-size: 1rem; }
+[class*="st-key-kb-rel-"] { flex-wrap: wrap; }
+[class*="st-key-kb-rel-"] button { border: none !important; background: var(--surface) !important; border-radius: 999px !important;
+  min-height: 28px; padding: 2px 12px; transition: color 180ms var(--ease), background-color 180ms var(--ease), transform 120ms var(--ease); }
+[class*="st-key-kb-rel-"] button p { font-size: 0.8rem; }
+[class*="st-key-kb-rel-"] button:hover { color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 12%, transparent) !important; }
+[class*="st-key-kb-rel-"] button:active { transform: scale(0.97); }
+.st-key-kb-panel-detail textarea { font-family: ui-monospace, "SF Mono", Menlo, monospace !important; font-size: 0.82rem !important;
+  line-height: 1.55 !important; }
+.kb-flag.bad { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+
+@media (max-width: 900px) {
+  [class*="st-key-kb-panel-"] { padding: 16px; border-radius: 24px; min-height: 0 !important; }
+}

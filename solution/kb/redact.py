@@ -20,7 +20,8 @@ _cache: dict = {}
 
 def _hidden(platform, persona: str | None, bundle_id: str) -> dict:
     """Gesperrte Konzepte eines Bundles für eine Persona (gecacht je Policy-Stand)."""
-    key = (id(platform), persona, bundle_id, access._cache.get("mtime"))
+    # Stand der Bundles gehört dazu: nach einer Bearbeitung (z. B. neue Stufe) neu berechnen
+    key = (id(platform), getattr(platform, "version", 0), persona, bundle_id, access._cache.get("mtime"))
     if key in _cache:
         return _cache[key]
     b = platform.bundles[bundle_id]
