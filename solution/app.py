@@ -306,24 +306,20 @@ def access_numbers() -> tuple[list[dict], int, list[str]]:
 
 
 # ---------------------------------------------------------------- Start: Chat mit dem Agenten + Kacheln
-def step_text(step: dict) -> str:
-    """Werkzeugaufruf des Agenten als verständlicher Satz."""
-    inp = step.get("input") or {}
-    arg = inp.get("query") or inp.get("concept_id") or inp.get("topic") or inp.get("bundle") or ""
-    label = t(f"step_{step.get('tool')}")
-    label = step.get("tool", "") if label.startswith("step_") else label
-    text = f"{esc(label)} <b>{esc(arg)}</b>" if arg else esc(label)
-    if step.get("denied"):
-        text += f' <span class="kb-flag fail">{t("step_denied")}</span>'
-    return text
+def step_text(step) -> str:
+    """Werkzeugaufruf des Agenten (aus ui/chat.py: (werkzeug, eingabe, status)) als verständlicher Satz."""
+    tool, arg = step[0], step[1]
+    label = t(f"step_{tool}")
+    label = tool if label.startswith("step_") else label
+    return f"{esc(label)} <b>{esc(arg)}</b>" if arg else esc(label)
 
 
 def ask(question: str) -> None:
-    """Callback: Frage an OpenCode schicken (nur aus Klick/Absenden, nie aus einem Rerun)."""
+    """Callback: Frage an OpenCode schicken (Jonas Chat in ui/chat.py; nur aus Klick/Absenden, nie aus einem Rerun)."""
     question = (question or "").strip()
-    if not question or chat.is_busy(sid):
+    if not question:
         return
-    err = chat.ask(sid, question, me.get("name", ""), out_dir, lang())
+    err = chat.ask(out_dir, sid, question)
     if err:
         st.session_state["_chat_err"] = err
 
@@ -332,64 +328,65 @@ def on_chat_submit() -> None:
     ask(st.session_state.get(f"chat_in_{sid}") or "")
 
 
-def render_answer(n: int, msg: dict) -> None:
+def render_answer(n: int, turn: dict) -> None:
     with st.chat_message("assistant", avatar=BOT_AVATAR):
-        if msg.get("error"):
+        if turn.get("answer"):
+            st.markdown(MD_LINK_RE.sub(r"\1", turn["answer"]))
+        if turn.get("status") == "failed":
             st.markdown(f'<div class="kb-answer-err">{t("chat_error")}</div>', unsafe_allow_html=True)
-            st.caption(str(msg["error"])[:400])
-            return
-        st.markdown(MD_LINK_RE.sub(r"\1", msg["text"]))
-        if msg.get("sources"):
+            st.caption(str(turn.get("error") or "")[:400])
+        uids = chat.cited(turn.get("answer", ""))
+        if uids:
             with st.container(horizontal=True, gap="small", key=f"kb-src-{n}"):
-                for k, uid in enumerate(msg["sources"][:10]):
+                for k, uid in enumerate(uids[:10]):
                     if st.button(uid.split(":", 1)[-1].split("/")[-1].replace("-", " "), key=f"src_{n}_{k}",
                                  help=uid, icon=":material/description:"):
                         open_view(uid)
-        steps = msg.get("steps") or []
+        steps = turn.get("steps") or []
         if steps:
-            with st.expander(t("steps_title", n=len(steps), s=msg.get("seconds", 0)), key=f"exp_steps_{sid}_{n}"):
+            with st.expander(t("steps_title", n=len(steps), s=turn.get("seconds", 0)), key=f"exp_steps_{sid}_{n}"):
                 st.markdown("".join(f'<div class="kb-step done">{step_text(s)}</div>' for s in steps),
                             unsafe_allow_html=True)
 
 
 @st.fragment(run_every=1.5)
 def chat_live() -> None:
-    """Laufende Frage: Denk-Animation und die Schritte des Agenten, live."""
-    live = chat.poll(sid)
-    if not live:
-        return
-    if live["done"]:
-        st.rerun(scope="app")
-    with st.chat_message("assistant", avatar=BOT_AVATAR):
-        steps = live["steps"][-5:]
-        st.markdown(f'<div class="kb-thinking"><span class="kb-dots"><i></i><i></i><i></i></span>'
-                    f'{t("thinking")} · {live["seconds"]} s</div>'
-                    + "".join(f'<div class="kb-step">{step_text(s)}</div>' for s in steps),
-                    unsafe_allow_html=True)
-        st.button(t("stop"), key="chat_stop", on_click=chat.stop, args=(sid,), type="tertiary",
-                  icon=":material/stop_circle:")
+    """Laufende Frage: Denk-Animation, Schritte und Zwischentext des Agenten, live."""
+    turns, finished = chat.refresh(out_dir, sid)
+    if finished:
+        st.rerun(scope="app")   # fertige Antwort + Zugriffszahlen anzeigen
+    for turn in (x for x in turns if x.get("status") == "running"):
+        with st.chat_message("assistant", avatar=BOT_AVATAR):
+            steps = (turn.get("steps") or [])[-5:]
+            st.markdown(f'<div class="kb-thinking"><span class="kb-dots"><i></i><i></i><i></i></span>'
+                        f'{t("thinking")} · {turn.get("seconds", 0)} s</div>'
+                        + "".join(f'<div class="kb-step">{step_text(x)}</div>' for x in steps),
+                        unsafe_allow_html=True)
+            if turn.get("answer"):
+                st.markdown(MD_LINK_RE.sub(r"\1", turn["answer"]))
+            st.button(t("stop"), key="chat_stop", on_click=chat.stop, args=(out_dir, sid), type="tertiary",
+                      icon=":material/stop_circle:")
 
 
 def view_home() -> None:
-    messages = chat.history(sid)
-    busy = chat.is_busy(sid)
+    turns = chat.load(out_dir, sid)
+    busy = any(x.get("status") == "running" for x in turns)
     _, mid, _ = st.columns([1, 3.2, 1])
     with mid:
-        if not messages and not busy:
+        if not turns:
             st.markdown(f'<div class="kb-greet"><img src="data:image/png;base64,{b64("openbrain-mark-256.png")}" '
                         f'alt=""><h1>{t("hello", name=esc(me.get("name", "").split()[0]))}</h1>'
                         f'<p>{t("hello_sub")}</p></div>', unsafe_allow_html=True)
         else:
             with st.container(horizontal=True, horizontal_alignment="right"):
                 st.button(t("new_chat"), key="chat_new", type="tertiary", icon=":material/edit_square:",
-                          on_click=chat.reset, args=(sid,), disabled=busy)
+                          on_click=chat.reset, args=(out_dir, sid), disabled=busy)
         with st.container(key="kb-chat"):
-            for n, msg in enumerate(messages):
-                if msg["role"] == "user":
-                    with st.container(key=f"kb-user-{n}"):
-                        st.markdown(f'<div class="kb-bubble">{esc(msg["text"])}</div>', unsafe_allow_html=True)
-                else:
-                    render_answer(n, msg)
+            for n, turn in enumerate(turns):
+                with st.container(key=f"kb-user-{n}"):
+                    st.markdown(f'<div class="kb-bubble">{esc(turn.get("q"))}</div>', unsafe_allow_html=True)
+                if turn.get("status") != "running":
+                    render_answer(n, turn)
             chat_live()
 
         err = st.session_state.pop("_chat_err", None)
@@ -401,7 +398,7 @@ def view_home() -> None:
                           disabled=bool(blocked) or busy)
         if blocked:
             st.markdown(f'<div class="kb-empty kb-center-text">{blocked}</div>', unsafe_allow_html=True)
-        elif not messages and not busy:
+        elif not turns:
             with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="kb-chips"):
                 for k in (1, 2, 3):
                     st.button(t(f"chip_{k}"), key=f"chip_{k}", on_click=ask, args=(t(f"chip_{k}"),))

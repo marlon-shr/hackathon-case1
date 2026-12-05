@@ -77,20 +77,18 @@ def model_label() -> str:
     return _model() or "Standardmodell von OpenCode"
 
 
-def start(key: str, prompt: str, out_dir: Path, extra_args: list[str] | None = None,
-          log_name: str = "lauf.log") -> str | None:
-    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None.
-    extra_args: z. B. ["--format", "json", "--session", id] für den Chat; log_name: eigene Logdatei."""
+def start(key: str, prompt: str, out_dir: Path) -> str | None:
+    """Startet einen Lauf. Rückgabe: Fehlermeldung oder None."""
     if is_running(key):
         return "Es läuft bereits ein Agent für diese Persona."
     cmd = _opencode_cmd()
     if not cmd:
         return "OpenCode ist auf diesem Rechner nicht installiert (Befehl `opencode` fehlt)."
     model = _model()
-    args = cmd + ["run"] + (["-m", model] if model else []) + list(extra_args or []) + [prompt]
+    args = cmd + ["run"] + (["-m", model] if model else []) + [prompt]
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
-        log_path = out_dir / log_name
+        log_path = out_dir / "lauf.log"
         log = log_path.open("w", encoding="utf-8")
         log.write(f"Start {time.strftime('%H:%M:%S')} · Modell: {model or 'Standard'}\nAuftrag: {prompt}\n\n")
         log.flush()

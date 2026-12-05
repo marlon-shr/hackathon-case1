@@ -274,7 +274,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .st-key-kb-chat [data-testid="stChatMessage"] { background: transparent; padding: 0; gap: 12px;
   animation: kb-in 360ms var(--ease) both; }
 .st-key-kb-chat [data-testid="stChatMessage"] img { border-radius: 10px; }
-.st-key-kb-chat [data-testid="stChatMessageContent"] { font-size: 0.95rem; line-height: 1.6; max-width: 68ch; }
+.st-key-kb-chat [data-testid="stChatMessageContent"] { font-size: 0.95rem; line-height: 1.6; margin: 0 !important; }
+.st-key-kb-chat [data-testid="stChatMessageContent"] [data-testid="stMarkdownContainer"] { max-width: 68ch; }
 .kb-answer-err { color: var(--bad); font-weight: 600; }
 
 /* Denk-Anzeige: drei Punkte, Avatar „atmet", Schritte erscheinen nacheinander */
