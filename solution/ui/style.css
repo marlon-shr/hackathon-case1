@@ -422,6 +422,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:
 [class*="st-key-kb-hist-"]:hover { background: var(--tint); }
 [class*="st-key-kb-hist-on-"] { background: var(--tint-strong); }
 [class*="st-key-kb-hist-"] button p { text-align: left; }
+/* Modell-Chip unter „Frag OpenBrain“: kleine Pille, öffnet Liste + „Modell anbinden …“ */
+.st-key-kb-model-row { margin: -4px 0 4px; flex-wrap: wrap; justify-content: center; }
+.st-key-kb-model-chip button { min-height: 32px; padding: 2px 12px !important; border-radius: 999px !important;
+  border: 1px solid var(--line) !important; background: transparent !important; color: var(--muted) !important;
+  font-size: 0.85rem; transition: color 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease); }
+.st-key-kb-model-chip button:hover { color: var(--accent) !important; border-color: var(--accent) !important;
+  background: var(--tint) !important; }
+.st-key-kb-model-chip button:active { transform: scale(0.97); }
+.st-key-kb-model-chip button p { font-size: 0.85rem; }
+.kb-warn { color: #B3261E; }
 .st-key-kb-set-model { justify-content: space-between; min-width: 232px; gap: 24px; flex-wrap: nowrap; }
 
 /* ---------- Hinweis-Fläche (z. B. im Wissensnetz) */
