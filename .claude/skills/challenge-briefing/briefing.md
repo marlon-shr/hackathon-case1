@@ -86,7 +86,15 @@ Problem → Lösung (was, für wen) → Demo (wichtigster Workflow) → Impact �
 - **Was wäre für den Partner ein Erfolg?** —
 
 ## Offene Fragen an die Partner (bis 13:00 sammeln!)
-- —
+Case 1 (Details in `docs/ueberblick.md`):
+- Darf AluTech die **internal**-Inhalte von Ferrostahl sehen, oder nur **public**? Gilt „high-level“ als eigene Stufe?
+- Was dürfen Claudia Mertens (SAP-Portfolio) und die neue Person aus den Account-Bundles sehen?
+- Muss die Verbindung zu OpenCode zwingend über MCP laufen, oder reicht ein anderer Weg (Skill und lokale API)?
+- Darf der Agent sagen „dazu gibt es vertrauliche Inhalte“, oder muss er verschweigen, dass es sie gibt?
+- Sollen Preise in der Präsentation konkrete Euro-Beträge enthalten, oder genügen Modell und Spanne?
+- Wie laufen die Live-Proben ab: auf unserem Rechner, mit Persona-Wechsel in der Oberfläche?
+- Welches OpenCode-Setup und welche Modelle werden gestellt, gibt es Limits?
+- Präsentation 5 Min. (Aufgabe) oder 6 Min. (Event), Demo inklusive?
 
 ## Notizen
 - —
