@@ -30,7 +30,7 @@ def _no_session_hint(s: dict) -> str | None:
 
 
 def _visible(s: dict, c: Concept, action: str, query: str = "") -> bool:
-    ok, reason = access.can_read(s.get("persona"), c.bundle, c.sensitivity)
+    ok, reason = access.can_read(s.get("persona"), c)
     access.log(s, action, c.uid, ok, reason, query)
     return ok
 
@@ -49,7 +49,7 @@ def list_bundles() -> list[dict]:
         levels, reason = access.allowed_levels(s.get("persona"), b.id)
         info = b.info()
         info.pop("sensitivity")
-        info["visible_concepts"] = sum(1 for c in b.concepts.values() if c.sensitivity in levels)
+        info["visible_concepts"] = sum(1 for c in b.concepts.values() if access.can_read(s.get("persona"), c)[0])
         info["your_access"] = levels
         info["access_reason"] = reason
         info["connected"] = b.id in s.get("selected", [])
@@ -63,7 +63,7 @@ def suggest_bundles(topic: str, limit: int = 5) -> list[dict]:
     scores: dict[str, dict] = {}
     for hit in p.search(topic, limit=300):
         c = p.get(hit["uid"])
-        ok, _ = access.can_read(s.get("persona"), c.bundle, c.sensitivity)
+        ok, _ = access.can_read(s.get("persona"), c)
         if not ok:
             continue  # bewusst nicht geloggt: Vorschlag ist kein Inhaltszugriff
         e = scores.setdefault(c.bundle, {"bundle": c.bundle, "score": 0.0, "hits": 0, "examples": []})
@@ -169,7 +169,7 @@ def list_concepts(bundle: str, folder: str = "") -> str:
     for c in sorted(p.bundles[bundle].concepts.values(), key=lambda c: c.id):
         if folder and not c.id.startswith(folder + "/"):
             continue
-        if c.sensitivity not in levels:
+        if not access.can_read(s.get("persona"), c)[0]:
             continue  # nicht gelistet, nicht einzeln geloggt (sonst Log-Flut)
         groups.setdefault(c.id.rsplit("/", 1)[0] if "/" in c.id else ".", []).append(
             f"- {c.title} `{c.uid}` – {c.meta.get('description', '')}")

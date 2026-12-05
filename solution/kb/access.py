@@ -37,36 +37,79 @@ def personas() -> dict[str, dict]:
     return policy().get("personas", {}) or {}
 
 
-def allowed_levels(persona_id: str | None, bundle_id: str) -> tuple[list[str], str]:
-    """Erlaubte Stufen + Begründung. Vereinigung aller passenden Regeln."""
+def _who_matches(who, persona_id: str, teams: list[str], bundle_id: str) -> bool:
+    """who: all | team (eigenes Bundle) | team:<glob> (hat ein Team wie <glob>)
+    | no_team:<glob> (hat kein Team wie <glob>) | [persona-ids]"""
+    if isinstance(who, list):
+        return persona_id in who
+    who = str(who or "all")
+    if who == "all":
+        return True
+    if who == "team":
+        return bundle_id in teams
+    if who.startswith("team:"):
+        return any(fnmatch.fnmatch(t, who[5:]) for t in teams)
+    if who.startswith("no_team:"):
+        return not any(fnmatch.fnmatch(t, who[8:]) for t in teams)
+    return False  # unbekannter Wert -> Regel greift nicht (sicher)
+
+
+def _rules(persona_id: str | None, bundle_id: str) -> list[dict] | None:
+    """Alle Regeln, die für Persona + Bundle gelten. None = unbekannte Persona."""
     p = personas().get(persona_id or "")
     if not p:
-        return [], "unbekannte oder keine Persona"
+        return None
     teams = p.get("teams") or []
-    levels: set[str] = set()
-    reasons = []
+    out = []
     for rule in policy().get("rules", []) or []:
-        if not fnmatch.fnmatch(bundle_id, str(rule.get("bundles", ""))):
-            continue
-        who = rule.get("who", "all")
-        if who == "team" and bundle_id not in teams:
-            continue
-        if isinstance(who, list) and persona_id not in who:
-            continue
-        lv = rule.get("levels", [])
-        lv = ALL_LEVELS if lv == "all" else lv
-        if not set(lv) <= levels:
-            levels |= set(lv)
-            reasons.append(rule.get("reason", ""))
-    ordered = [lv for lv in ALL_LEVELS if lv in levels]
-    return ordered, " / ".join(r for r in reasons if r) or "keine passende Regel"
+        if fnmatch.fnmatch(bundle_id, str(rule.get("bundles", ""))) and \
+                _who_matches(rule.get("who", "all"), persona_id, teams, bundle_id):
+            lv = rule.get("levels", [])
+            out.append({**rule, "levels": ALL_LEVELS if lv == "all" else list(lv)})
+    return out
 
 
-def can_read(persona_id: str | None, bundle_id: str, sensitivity: str) -> tuple[bool, str]:
-    levels, reason = allowed_levels(persona_id, bundle_id)
-    if sensitivity in levels:
-        return True, reason
-    return False, f"{sensitivity} in {bundle_id} nicht erlaubt ({reason})"
+def _excluded(rule: dict, concept) -> bool:
+    ctype = str(concept.meta.get("type", ""))
+    if ctype in (rule.get("exclude_types") or []):
+        return True
+    return any(fnmatch.fnmatch(concept.id, g) for g in rule.get("exclude_paths") or [])
+
+
+def allowed_levels(persona_id: str | None, bundle_id: str) -> tuple[list[str], str]:
+    """Erlaubte Stufen je Bundle (für Katalog-Anzeige) + Begründung inkl. Ausnahmen."""
+    rules = _rules(persona_id, bundle_id)
+    if rules is None:
+        return [], "unbekannte oder keine Persona"
+    levels = {lv for r in rules for lv in r["levels"]}
+    reasons = []
+    for r in rules:
+        txt = r.get("reason", "")
+        if r.get("exclude_types"):
+            txt += f" (ohne {', '.join(r['exclude_types'])})"
+        if txt:
+            reasons.append(txt)
+    return [lv for lv in ALL_LEVELS if lv in levels], " / ".join(reasons) or "keine passende Regel"
+
+
+def can_read(persona_id: str | None, concept) -> tuple[bool, str]:
+    """Entscheidung für EIN Konzept: erlaubt, wenn mindestens eine Regel es freigibt."""
+    rules = _rules(persona_id, concept.bundle)
+    if rules is None:
+        return False, "unbekannte oder keine Persona"
+    blocked_by = None
+    for r in rules:
+        if concept.sensitivity not in r["levels"]:
+            continue
+        if _excluded(r, concept):
+            blocked_by = r
+            continue
+        return True, r.get("reason", "")
+    if blocked_by:
+        return False, f"{concept.meta.get('type', 'Konzept')} ausgenommen: {blocked_by.get('exclude_reason', 'Ausnahme der Policy')}"
+    if not rules:
+        return False, f"keine Regel für {concept.bundle}"
+    return False, f"{concept.sensitivity} in {concept.bundle} nicht erlaubt"
 
 
 def log(session: dict, action: str, uid: str, allowed: bool, reason: str = "", query: str = ""):
