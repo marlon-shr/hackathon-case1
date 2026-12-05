@@ -27,3 +27,6 @@ data/demo_cache.json
 
 # Demo-Backup-Videos
 pitch/*.mp4
+
+# Plattform-Zustand (Session, Access-Log) – Log-Export kommt nach solution/evidence/
+solution/.state/

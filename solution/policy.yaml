@@ -1,0 +1,35 @@
+# Zugriffs-Policy (ENTWURF – wird in T4 finalisiert, Begründungen siehe access-policy.md)
+# Persona hinzufügen oder Regel ändern = nur diese Datei ändern. Kein Neustart nötig.
+# Auswertung: Vereinigung aller passenden Regeln. Nichts passt -> kein Zugriff.
+
+personas:
+  delphine-achterberg:
+    name: Delphine Achterberg
+    role: Bid Manager, Account-Team Ferrostahl
+    teams: [account/ferrostahl]
+  teodoro-landvik:
+    name: Teodoro Landvik
+    role: Bid Manager, Account-Team AluTech
+    teams: [account/alutech]
+  claudia-mertens:
+    name: Claudia Mertens
+    role: Lead SAP-Portfolio-Team
+    teams: [portfolio/sap]
+  new-employee:
+    name: Neue:r Mitarbeiter:in
+    role: Neu bei 3C, ohne Team-Zuordnung
+    teams: []
+
+rules:
+  - bundles: "portfolio/*"
+    who: all
+    levels: all
+    reason: Portfolios sind für alle 3C-Mitarbeitenden offen
+  - bundles: "account/*"
+    who: team
+    levels: all
+    reason: eigenes Account-Team sieht sein Account vollständig
+  - bundles: "account/*"
+    who: all
+    levels: [public]
+    reason: fremde Accounts nur öffentlich (Konkurrenzschutz)
