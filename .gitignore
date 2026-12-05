@@ -1,0 +1,29 @@
+# Geheimnisse
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit / Editor / OS
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lokale Daten (Challenge-Daten nicht ins Repo, falls vertraulich)
+data/private/
+
+# Demo-Cache (kann vertrauliche Challenge-Daten enthalten)
+data/demo_cache.json
+
+# Claude Code lokal (z. B. OpenRouter-Key)
+.claude/settings.local.json
+
+# Demo-Backup-Videos
+pitch/*.mp4
