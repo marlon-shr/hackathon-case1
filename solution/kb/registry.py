@@ -173,6 +173,47 @@ def _fts_query(q: str) -> str:
     return " OR ".join(parts)
 
 
+def fts_row(uid: str, bundle_id: str, title: str, meta: dict, body: str) -> tuple:
+    tags = meta.get("tags") or []
+    return (uid, bundle_id, title, str(meta.get("description") or ""),
+            " ".join(map(str, tags)) if isinstance(tags, list) else str(tags), body)
+
+
+def build_fts(rows: list[tuple]) -> sqlite3.Connection:
+    """Volltextindex im Speicher: (uid, bundle, title, description, tags, body) je Konzept."""
+    db = sqlite3.connect(":memory:", check_same_thread=False)
+    db.execute(
+        "CREATE VIRTUAL TABLE fts USING fts5("
+        "uid UNINDEXED, bundle UNINDEXED, title, description, tags, body,"
+        "tokenize='porter unicode61')"
+    )
+    db.executemany("INSERT INTO fts VALUES (?,?,?,?,?,?)", rows)
+    return db
+
+
+def query_fts(db: sqlite3.Connection, lock, query: str, bundles: list[str] | None, limit: int) -> list[dict]:
+    """BM25-Suche (deutsche Begriffe werden ergänzt). bundles=None: alle, []: keine."""
+    fq = _fts_query(expand_query(query))
+    if not fq:
+        return []
+    sql = ("SELECT uid, bundle, bm25(fts, 0, 0, 8.0, 4.0, 4.0, 1.0) AS score, "
+           "snippet(fts, 5, '**', '**', ' … ', 24) FROM fts WHERE fts MATCH ?")
+    args: list = [fq]
+    if bundles is not None:
+        if not bundles:
+            return []
+        sql += f" AND bundle IN ({','.join('?' * len(bundles))})"
+        args += bundles
+    sql += " ORDER BY score LIMIT ?"
+    args.append(limit)
+    with lock:
+        try:
+            rows = db.execute(sql, args).fetchall()
+        except sqlite3.OperationalError:
+            return []
+    return [{"uid": u, "bundle": b, "score": round(-s, 3), "snippet": sn} for u, b, s, sn in rows]
+
+
 class Platform:
     """Alle registrierten Bundles + Suchindex. Thread-sicher genug für Streamlit/MCP."""
 
@@ -215,20 +256,9 @@ class Platform:
                     concepts=cmap, aliases=aliases,
                     freshness=bundle_freshness(root, concepts), warnings=warnings,
                 )
-            db = sqlite3.connect(":memory:", check_same_thread=False)
-            db.execute(
-                "CREATE VIRTUAL TABLE fts USING fts5("
-                "uid UNINDEXED, bundle UNINDEXED, title, description, tags, body,"
-                "tokenize='porter unicode61')"
-            )
-            rows = []
-            for b in bundles.values():
-                for c in b.concepts.values():
-                    tags = c.meta.get("tags") or []
-                    rows.append((c.uid, b.id, c.title, str(c.meta.get("description") or ""),
-                                 " ".join(map(str, tags)) if isinstance(tags, list) else str(tags), c.body))
-            db.executemany("INSERT INTO fts VALUES (?,?,?,?,?,?)", rows)
-            self.bundles, self.errors, self.db = bundles, errors, db
+            rows = [fts_row(c.uid, b.id, c.title, c.meta, c.body) for b in bundles.values() for c in b.concepts.values()]
+            self.bundles, self.errors, self.db = bundles, errors, build_fts(rows)
+            self.version = getattr(self, "version", 0) + 1   # Stand für abgeleitete Indizes (persona_index)
 
     # -- Zugriff auf Konzepte
     def get(self, uid_or_bundle: str, concept_id: str | None = None) -> Concept | None:
@@ -253,25 +283,7 @@ class Platform:
     # -- Suche
     def search(self, query: str, bundles: list[str] | None = None, limit: int = 200) -> list[dict]:
         """Rohsuche OHNE Zugriffsprüfung – Aufrufer muss filtern (siehe tools.py)."""
-        fq = _fts_query(expand_query(query))
-        if not fq:
-            return []
-        sql = ("SELECT uid, bundle, bm25(fts, 0, 0, 8.0, 4.0, 4.0, 1.0) AS score, "
-               "snippet(fts, 5, '**', '**', ' … ', 24) FROM fts WHERE fts MATCH ?")
-        args: list = [fq]
-        if bundles is not None:
-            if not bundles:
-                return []
-            sql += f" AND bundle IN ({','.join('?' * len(bundles))})"
-            args += bundles
-        sql += " ORDER BY score LIMIT ?"
-        args.append(limit)
-        with self._lock:
-            try:
-                rows = self.db.execute(sql, args).fetchall()
-            except sqlite3.OperationalError:
-                return []
-        return [{"uid": u, "bundle": b, "score": round(-s, 3), "snippet": sn} for u, b, s, sn in rows]
+        return query_fts(self.db, self._lock, query, bundles, limit)
 
 
 _platform: Platform | None = None

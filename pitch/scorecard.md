@@ -19,7 +19,7 @@ Kernidee: Der Agent bekommt keine Dateien, nur Werkzeuge. Jedes Werkzeug prüft 
 |---|---|---|---|---|
 | **Angebot** (mutig, nutzt Portfolio) | 30 % | → | A–D aus `run_t5.py`, Prüfbericht `evidence/T5` | → nach Lauf: alle R1–R11 adressiert? ≥ 4 Bundles? Abweichung zu R10 benannt? |
 | **Plattform** (Bundles anbieten, einfach nutzen) | 30 % | 4 / 5 | 9 Bundles, 592 Konzepte. Bundle hinzufügen = ein Befehl. Thema eintippen → Vorschläge → ein Klick verbindet. Agent-Start und Ergebnisse im Studio. `evidence/T1`, `T2` | Stichwortsuche + Glossar Deutsch→Englisch statt Bedeutungssuche |
-| **Zugriff** (kontrolliert und durchgesetzt) | 10 % | 5 / 5 | Regeln als Daten. Durchsetzung im Werkzeug. 9 Proben inkl. Prompt Injection, Pfad und Namenssuche mit 0 Funden. Gegenprobe gegen Überblocken. Protokoll exportiert. `evidence/T4` | Rolle ohne echten Login |
+| **Zugriff** (kontrolliert und durchgesetzt) | 10 % | 5 / 5 | Regeln als Daten. Durchsetzung im Werkzeug. 9 Proben inkl. Prompt Injection, Pfad und Namenssuche mit 0 Funden. Gegenprobe gegen Überblocken. Suchindex je Persona aus geschwärztem Text: kein Seitenkanal über die Rangfolge. Protokoll exportiert. `evidence/T4` | Rolle ohne echten Login |
 | **Skills** (Kombination im Chat) | 10 % | → | ein Skill über alle verbundenen Bundles, 5 Prüffragen, `evidence/T3` | → nach Lauf: Owner richtig, Lücke zugegeben, fehlendes Bundle vorgeschlagen? |
 | **Pitch** | 10 % | – | | |
 

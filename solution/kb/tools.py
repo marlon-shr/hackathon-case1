@@ -8,7 +8,7 @@ Verweigerte Inhalte werden weder mit Titel noch mit Pfad genannt.
 """
 from __future__ import annotations
 
-from . import access, redact, session
+from . import access, persona_index, redact, session
 from .okf import Concept
 from .registry import expand_query, get_platform
 
@@ -61,7 +61,7 @@ def suggest_bundles(topic: str, limit: int = 5) -> list[dict]:
     """Bundles zu einem Thema vorschlagen – zählt nur Inhalte, die die Persona sehen darf."""
     p, s = _ctx()
     scores: dict[str, dict] = {}
-    for hit in p.search(topic, limit=300):
+    for hit in persona_index.search(p, s.get("persona"), topic, limit=300):
         c = p.get(hit["uid"])
         ok, _ = access.can_read(s.get("persona"), c)
         if not ok:
@@ -93,7 +93,7 @@ def search(query: str, bundle: str | None = None, limit: int = 8) -> str:
     else:
         scope = selected
     lines, n = [], 0
-    for hit in p.search(query, bundles=scope):
+    for hit in persona_index.search(p, s.get("persona"), query, bundles=scope):
         c = p.get(hit["uid"])
         if not _visible(s, c, "search", query):
             continue

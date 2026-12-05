@@ -24,6 +24,7 @@ Standard ist **verweigern**: unbekannte Persona, fehlende oder unbekannte `sensi
 ## Durchsetzung (hält auch bei Prompt Injection)
 
 - **Die Persona kommt nie vom Agenten.** Die Oberfläche schreibt sie in `session.json`, kein Werkzeug hat einen Persona-Parameter. Ein Wechsel der Persona startet eine neue Sitzung.
+- **Jede Persona hat ihren eigenen Suchindex** (`kb/persona_index.py`): nur sichtbare Konzepte, nur geschwärzt. Gesperrter Text beeinflusst deshalb weder Treffer noch Rangfolge noch Anzahl. Vorher konnte etwa „<Name> run“ Konzepte nach oben schieben, die im geschwärzten Teil auf die Person verweisen. Der Index wird neu gebaut, sobald sich Policy oder Registry ändern (< 0,1 s).
 - **Der Filter sitzt in der Werkzeugschicht** (`kb/tools.py` → `kb/access.py`, `kb/redact.py`), vor Suche, Trefferliste, Titeln, Links und Öffnen. Konzepte werden per ID aus einem Index geholt, Dateipfade wie `../../` funktionieren nicht.
 - **OpenCode darf die Daten nicht am Werkzeug vorbei lesen.** In `opencode.json` sind Lesen von `bundles/` und `.state/` sowie Shell, Glob, Grep und List gesperrt. Schreiben ist nur in `solution/ausgaben/` erlaubt.
 - **Zugriffsprotokoll je Sitzung:** jede Suche und jedes Öffnen mit Entscheidung und Grund. Export als JSON im Katalog. Gesperrte Konzepte erscheinen dort nur mit Bundle (`account/ferrostahl:…`), weil auch ein Pfad Namen verraten kann.
