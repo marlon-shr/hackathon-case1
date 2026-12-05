@@ -50,13 +50,6 @@
               "max_tokens": 6000
             }
           }
-        },
-        "google/gemini-3.8-flash": {
-          "options": {
-            "reasoning": {
-              "max_tokens": 6000
-            }
-          }
         }
       }
     }
