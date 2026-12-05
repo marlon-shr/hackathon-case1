@@ -123,5 +123,15 @@ Bis Jonas Teil steht, nutzt Marlon eine Attrappe (`core/api_stub.py`) mit densel
 - Danach: einseitige Zugriffsregel und `evidence/T4` mit Proben als Teodoro (direkt, Titelliste, Pfad, Prompt Injection, Vergleich).
 - Danach: T5-Läufe Delphine + Gegentest Teodoro → `evidence/T5`, Antworten für `evidence/T3`.
 
+### T5-Läufe (Marlon fährt sie, OpenCode mit Key läuft bei ihm)
+Sobald M1 steht (Skill schreibt A–D nach `solution/ausgaben/<persona-id>/`):
+```bash
+python solution/evidence/run_t5.py --model <anbieter/modell>   # Delphine + Gegentest Teodoro, ~10–25 Min
+python solution/evidence/run_t5.py --nur delphine-achterberg     # nur ein Lauf
+python solution/evidence/run_t5.py --nur-pruefen                 # nur Prüfbericht neu
+```
+Das Skript setzt Persona und Bundles (Vorschlag der Plattform aus dem RfP-Text + eigenes Account, Gegentest mit **derselben** Auswahl), startet `opencode run`, kopiert A–D, Mitschnitt und Zugriffsprotokoll nach `evidence/T5/<persona-id>/` und schreibt den Prüfbericht `evidence/T5/README.md`: A–D vorhanden, ≥ 4 Bundles belegt, keine erfundenen oder gesperrten Quellen, R1–R11 in A genannt, nichts Vertrauliches in A, Gegentest ohne gesperrte IDs, Titel und Namen. Die Katalog-Sitzung wird danach wiederhergestellt.
+Modell bitte in README „Modelle in der Lösung“ eintragen.
+
 ### Gemeinsam 15:30
 `/git-sync`, `demo-3`, dann Qualität des Angebots schärfen und README „Was die Lösung macht“ füllen.
