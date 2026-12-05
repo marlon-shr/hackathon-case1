@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -25,7 +24,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 from kb import access, registry, session  # noqa: E402
-from run_t5 import BIDDER, DEFAULT_RFP, REPO, UID_RE, choose_bundles, opencode_bin  # noqa: E402
+from run_t5 import BIDDER, DEFAULT_RFP, REPO, UID_RE, choose_bundles, opencode_bin, runner  # noqa: E402
 
 EV_DIR = HERE / "T3"
 GAP_WORDS = r"not documented|no documented|isn.t documented|not in the bundles|no information|nicht dokumentiert|keine (?:angaben|informationen|belege)|nicht in den bundles|lücke|gap|missing|fehlt"
@@ -60,6 +59,7 @@ def slug(q: dict) -> str:
 def run_question(q: dict, model: str | None, timeout: int) -> None:
     s = session.load()
     prompt = f"Nutze den Skill bundles-kombinieren. {q['frage']}"
+    model = runner.model(model)
     cmd = [opencode_bin() or "opencode", "run", prompt]
     if model:
         cmd[2:2] = ["--model", model]
@@ -68,7 +68,7 @@ def run_question(q: dict, model: str | None, timeout: int) -> None:
     started = datetime.now()
     try:
         proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", timeout=timeout)
+                              errors="replace", timeout=timeout, env=runner.run_env())
         answer, code = proc.stdout + ("\n--- stderr ---\n" + proc.stderr if proc.stderr.strip() else ""), proc.returncode
     except FileNotFoundError:
         answer, code = "OpenCode nicht gefunden.", -1
@@ -162,7 +162,7 @@ def check() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model")
+    ap.add_argument("--model", help="Standard: LLM_MODEL aus .env (OpenRouter-Format reicht)")
     ap.add_argument("--nur", type=int, nargs="+", help="nur diese Fragennummern")
     ap.add_argument("--nur-pruefen", action="store_true")
     ap.add_argument("--timeout", type=int, default=900, help="Sekunden je Frage")

@@ -23,21 +23,46 @@ RUNS: dict[str, dict] = {}
 
 def _opencode_cmd() -> list[str] | None:
     found = shutil.which("opencode")
-    if not found:
+    if not found:   # Standard-Installationsort von OpenCode, falls nicht im PATH
+        for cand in (Path.home() / ".opencode" / "bin" / "opencode", Path.home() / ".opencode" / "bin" / "opencode.exe"):
+            if cand.exists():
+                return [str(cand)]
         return None
     exe = Path(found).parent / "node_modules" / "opencode-ai" / "bin" / "opencode.exe"
     return [str(exe)] if exe.exists() else [found]
 
 
-def _model() -> str | None:
-    if os.getenv("LLM_MODEL"):
-        return os.getenv("LLM_MODEL")
+def _env_value(name: str) -> str | None:
+    """Wert aus der Umgebung, sonst aus .env im Repo-Ordner."""
+    if os.getenv(name):
+        return os.getenv(name)
     env = REPO_DIR / ".env"
     if env.exists():
         for line in env.read_text(encoding="utf-8", errors="replace").splitlines():
-            if line.strip().startswith("LLM_MODEL="):
-                return line.split("=", 1)[1].strip().strip('"') or None
+            if line.strip().startswith(f"{name}="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'") or None
     return None
+
+
+def model(explicit: str | None = None) -> str | None:
+    """Modell für `opencode run -m`. LLM_MODEL steht laut Projektregel im OpenRouter-Format
+    (anbieter/modell). OpenCode braucht dafür den Anbieter davor: openrouter/anbieter/modell."""
+    m = explicit or _env_value("LLM_MODEL")
+    if m and _env_value("OPENROUTER_API_KEY") and not m.startswith(("openrouter/", "opencode/")):
+        m = f"openrouter/{m}"
+    return m
+
+
+def run_env() -> dict:
+    """Umgebung für OpenCode: OPENROUTER_API_KEY aus .env mitgeben (OpenCode liest .env nicht selbst)."""
+    env = dict(os.environ)
+    key = _env_value("OPENROUTER_API_KEY")
+    if key:
+        env["OPENROUTER_API_KEY"] = key
+    return env
+
+
+_model = model   # alter Name
 
 
 def available() -> bool:
@@ -64,7 +89,7 @@ def start(key: str, prompt: str, out_dir: Path) -> str | None:
         log.write(f"Start {time.strftime('%H:%M:%S')} · Modell: {model or 'Standard'}\nAuftrag: {prompt}\n\n")
         log.flush()
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-        proc = subprocess.Popen(args, cwd=REPO_DIR, stdout=log, stderr=subprocess.STDOUT,
+        proc = subprocess.Popen(args, cwd=REPO_DIR, stdout=log, stderr=subprocess.STDOUT, env=run_env(),
                                 stdin=subprocess.DEVNULL, creationflags=flags)
     except Exception as exc:
         return f"Der Agent konnte nicht gestartet werden: {exc}"

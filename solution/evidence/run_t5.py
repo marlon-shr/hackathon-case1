@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -34,6 +33,7 @@ REPO = SOLUTION.parent
 sys.path.insert(0, str(SOLUTION))
 
 from kb import access, registry, session, tools  # noqa: E402
+from ui import runner  # noqa: E402  – gleicher OpenCode-Aufruf wie der Button im Studio
 
 OUT_DIR = SOLUTION / "ausgaben"
 EV_DIR = HERE / "T5"
@@ -44,13 +44,8 @@ UID_RE = re.compile(r"\b((?:account|portfolio)/[a-z0-9-]+):([A-Za-z0-9_./-]+[A-Z
 
 
 def opencode_bin() -> str | None:
-    found = shutil.which("opencode")
-    if found:
-        return found
-    for cand in (Path.home() / ".opencode" / "bin" / "opencode", Path.home() / ".opencode" / "bin" / "opencode.exe"):
-        if cand.exists():
-            return str(cand)
-    return None
+    cmd = runner._opencode_cmd()
+    return cmd[0] if cmd else None
 
 
 def choose_bundles(persona: str, rfp_text: str, k: int = 6) -> list[str]:
@@ -72,6 +67,7 @@ def run_persona(persona: str, bundles: list[str], rfp: str, model: str | None, t
     prompt = (f"Nutze den Skill bundles-kombinieren für die Ausschreibung in {rfp}. "
               f"Erstelle das vollständige Angebot mit A, B, C und D wie im Skill beschrieben "
               f"und lege die Dateien in solution/ausgaben/{persona}/ ab.")
+    model = runner.model(model)
     cmd = [opencode_bin() or "opencode", "run", prompt]
     if model:
         cmd[2:2] = ["--model", model]
@@ -79,7 +75,7 @@ def run_persona(persona: str, bundles: list[str], rfp: str, model: str | None, t
     started = datetime.now()
     try:
         proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", timeout=timeout)
+                              errors="replace", timeout=timeout, env=runner.run_env())
         transcript, code = proc.stdout + ("\n--- stderr ---\n" + proc.stderr if proc.stderr.strip() else ""), proc.returncode
     except FileNotFoundError:
         transcript, code = "OpenCode nicht gefunden. Installieren oder PATH prüfen.", -1
@@ -130,7 +126,7 @@ def check(rfp: str) -> str:
     # --- Bid Manager
     files = _read(BIDDER)
     meta = json.loads((EV_DIR / BIDDER / "lauf.json").read_text(encoding="utf-8")) if (EV_DIR / BIDDER / "lauf.json").exists() else {}
-    out.append(f"## Lauf als Delphine Achterberg (Bid Manager Ferrostahl)\n")
+    out.append("## Lauf als Delphine Achterberg (Bid Manager Ferrostahl)\n")
     if meta:
         out.append(f"Modell: `{meta['model']}` · Dauer: {meta['sekunden']} s · verbundene Bundles: "
                    + ", ".join(f"`{b}`" for b in meta["bundles"]) + "\n")
@@ -198,7 +194,7 @@ def check(rfp: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rfp", default=DEFAULT_RFP)
-    ap.add_argument("--model", default=os.environ.get("T5_MODEL"))
+    ap.add_argument("--model", help="Standard: LLM_MODEL aus .env (OpenRouter-Format reicht)")
     ap.add_argument("--nur", choices=[BIDDER, CONTROL])
     ap.add_argument("--nur-pruefen", action="store_true")
     ap.add_argument("--timeout", type=int, default=1500, help="Sekunden je Lauf")
