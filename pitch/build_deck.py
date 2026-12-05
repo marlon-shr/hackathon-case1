@@ -8,6 +8,8 @@ Start:  python pitch/build_deck.py
 from __future__ import annotations
 
 import collections
+import json
+import math
 import pathlib
 import re
 
@@ -65,12 +67,40 @@ def count_bundles() -> dict:
     }
 
 
+def read_evidence() -> dict:
+    """Messwerte aus solution/evidence/T5 (automatischer Angebotslauf + Gegentest).
+    Fehlt etwas, bleibt der Platzhalter [XX] stehen."""
+    t5 = ROOT / "solution/evidence/T5"
+    out = {"minuten": "[XX]", "quellen": "[XX]", "bundles": "[XX]", "leaks": "[XX]"}
+    try:
+        sek = json.loads((t5 / "delphine-achterberg/lauf.json").read_text(encoding="utf-8"))["sekunden"]
+        out["minuten"] = str(math.ceil(sek / 60))
+    except (OSError, KeyError, ValueError):
+        pass
+    try:
+        md = (t5 / "README.md").read_text(encoding="utf-8")
+    except OSError:
+        return out
+    if m := re.search(r"(\d+) Quellen, unbekannt", md):
+        out["quellen"] = m.group(1)
+    if m := re.search(r"Bundles belegt \| bestanden \| (\d+):", md):
+        out["bundles"] = m.group(1)
+    funde = re.findall(r"^\| (?:IDs|Titel|Nachnamen)[^|]*\| (\d+)", md, re.M)
+    if len(funde) == 3:
+        out["leaks"] = str(sum(int(f) for f in funde))
+    return out
+
+
 # ---------------------------------------------------------------- Bausteine
-def new_slide(prs):
+def new_slide(prs, corner_logo=True):
     slide = prs.slides.add_slide(prs.slide_layouts[6])  # leer
     bg = slide.background.fill
     bg.solid()
     bg.fore_color.rgb = WHITE  # alle Folien hell, einheitlicher Stil
+    if corner_logo:  # kleines Logo unten rechts auf Inhaltsfolien
+        pic = slide.shapes.add_picture(str(LOGO_LIGHT), 0, 0, height=Inches(0.36))
+        pic.left = int(W - MARGIN - pic.width)
+        pic.top = int(H - Inches(0.4) - pic.height)
     return slide
 
 
@@ -188,16 +218,13 @@ def three_cards(slide, y, items, big_size=44, h=Inches(2.75)):
              color=TEXT_2, line=1.2)
 
 
-def eyebrow(slide, label):
-    text(slide, MARGIN, Inches(0.85), Inches(8), Inches(0.4), label.upper(), size=14,
-         color=ACCENT, bold=True, spacing=150)
-
-
 # ---------------------------------------------------------------- Folien
 def build():
     import sys
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    ev = read_evidence()
+    print(f"Messwerte T5: {ev}")
     z = count_bundles()
     n_b, n_c = z["bundles"], z["concepts"]
     n_conf = z["sensitivity"].get("confidential", 0)
@@ -210,7 +237,7 @@ def build():
     content_w = W - 2 * MARGIN
 
     # 1 · Titel
-    s = new_slide(prs)
+    s = new_slide(prs, corner_logo=False)
     # Logo enthält Wortmarke "OpenBrain" und Unterzeile "by Cumulus Cloud Consulting"
     logo(s, LOGO_LIGHT, W / 2, Inches(2.7), Inches(1.75))
     text(s, MARGIN, Inches(6.55), content_w, Inches(0.4),
@@ -221,17 +248,15 @@ def build():
           "das Gehirn von Cumulus Cloud Consulting, offen für alle, die es brauchen, "
           "und verschlossen für alle anderen.")
 
-    # 2 · Hook (eine große Zahl)
+    # 2 · Hook (drei Karten wie Folie 3)
     s = new_slide(prs)
-    eyebrow(s, "Ausschreibung FS-IT-2026-117 · Ferrostahl")
-    text(s, MARGIN, Inches(1.55), content_w, Inches(2.6), str(n_conf), size=180,
-         color=ACCENT, bold=True, spacing=-400, line=0.9)
-    text(s, MARGIN, Inches(4.25), content_w, Inches(0.7), "vertrauliche Dateien.",
-         size=40, bold=True, spacing=-50)
-    text(s, MARGIN, Inches(5.2), Inches(10.5), Inches(1.2),
-         f"Das Wissen für ein Angebot liegt in {n_b} Bundles mit {n_c} Dateien. "
-         f"Und AluTech, der Konkurrent von Ferrostahl, ist ebenfalls Kunde.",
-         size=22, color=TEXT_2, line=1.25)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Ferrostahl schreibt aus.",
+         size=54, bold=True, spacing=-100)
+    three_cards(s, Inches(2.85), [
+        (str(n_b), "Bundles", "Wissen aus Kunden- und Portfolio-Teams."),
+        (str(n_c), "Dateien", "Verstreut, ohne Überblick – und alle zählen fürs Angebot."),
+        (str(n_conf), "davon vertraulich", "Und AluTech, der Konkurrent, ist auch unser Kunde."),
+    ])
     notes(s, "Jona",
           f"Ferrostahl schreibt ein SAP-Projekt aus. Um zu gewinnen, braucht 3C sein ganzes Wissen: "
           f"Es steckt in {n_b} Bundles mit {n_c} Dateien. {n_conf} davon sind vertraulich. "
@@ -253,7 +278,7 @@ def build():
           "Drittens: Ein Klick zu viel – und Ferrostahl-Interna landen bei AluTech. Das ist ein Vertrauensbruch.")
 
     # 4 · Lösung: Enthüllung mit Logo
-    s = new_slide(prs)
+    s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.0), content_w, Inches(0.8), "Unsere Lösung",
          size=32, color=TEXT_2, bold=True, align=PP_ALIGN.CENTER, spacing=-40)
     logo(s, LOGO_LIGHT, W / 2, Inches(3.05), Inches(1.75))
@@ -278,8 +303,7 @@ def build():
 
     # 6 · Architektur
     s = new_slide(prs)
-    eyebrow(s, "Architektur")
-    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schutz in der Datenschicht, nicht im Prompt.",
          size=38, bold=True, spacing=-80)
     nodes = [
         ("Oberfläche", "Katalog & Studio"),
@@ -312,22 +336,21 @@ def build():
 
     # 7 · Tech-Stack
     s = new_slide(prs)
-    eyebrow(s, "Tech-Stack")
-    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schlank gebaut, offen erweiterbar.",
-         size=44, bold=True, spacing=-80)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Der Tech-Stack.",
+         size=54, bold=True, spacing=-80)
     stack = [
         ("Oberfläche", "Streamlit", "Katalog, Studio und Chat"),
         ("Agent", "OpenCode", "Skill „bundles-kombinieren“"),
         ("Schnittstelle", "MCP Python SDK", "eigener Bundle-Server"),
         ("Suche", "SQLite FTS5", "Volltext mit Synonymen DE → EN"),
         ("Zugriff", "policy.yaml", "Rollen als Daten, mit Access-Log"),
-        ("Modell", "Claude Haiku 5.5", "über OpenRouter, austauschbar"),
+        ("Modell", "Gemini 3.8 Flash", "über OpenRouter, austauschbar"),
     ]
     tw, th, tgx, tgy = Inches(3.6), Inches(1.5), Inches(0.36), Inches(0.3)
     tx0 = int((W - (3 * tw + 2 * tgx)) / 2)
     for i, (cat, name, role) in enumerate(stack):
         x = tx0 + (i % 3) * (tw + tgx)
-        y = Inches(2.85) + (i // 3) * (th + tgy)
+        y = Inches(2.7) + (i // 3) * (th + tgy)
         card(s, x, y, tw, th, radius=0.1)
         pad = Inches(0.3)
         text(s, x + pad, y + Inches(0.22), tw - 2 * pad, Inches(0.3), cat.upper(), size=11,
@@ -339,49 +362,39 @@ def build():
           "eigenen Skill, der mehrere Bundles zu einem Angebot kombiniert. Der Agent spricht über das "
           "Model Context Protocol mit unserem Bundle-Server, die Suche läuft über SQLite-Volltext mit einem "
           "Glossar Deutsch–Englisch. Rollen und Regeln stehen als Daten in policy.yaml – ein neues Bundle "
-          "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Claude Haiku über OpenRouter, "
+          "oder eine neue Rolle braucht keine Codeänderung. Als Modell läuft Gemini 3.8 Flash über OpenRouter, "
           "jederzeit austauschbar.")
 
-    # 8 · Zahlen
+    # 8 · Zahlen (gemessen in solution/evidence/T5)
     s = new_slide(prs)
-    eyebrow(s, "Wirkung")
-    text(s, MARGIN, Inches(1.4), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Schneller. Belegt. Sicher.",
          size=54, bold=True, spacing=-100)
-    cards = [
-        ("[XX] Min.", "bis zum Entwurf", "statt [XX] Tagen Suche"),
-        ("[XX]", "Bundles kombiniert", "aus Account und Portfolio"),
-        ("[XX] %", "Aussagen mit Quelle", "jede Zusage nachprüfbar"),
-    ]
-    cw, ch, cg = Inches(3.55), Inches(2.6), Inches(0.38)
-    cx0 = int((W - (3 * cw + 2 * cg)) / 2)
-    for i, (big, label, sub) in enumerate(cards):
-        x = cx0 + i * (cw + cg)
-        card(s, x, Inches(3.25), cw, ch, radius=0.08)
-        pad = Inches(0.35)
-        text(s, x + pad, Inches(3.55), cw - 2 * pad, Inches(1.0), big, size=44,
-             color=ACCENT, bold=True, spacing=-100)
-        text(s, x + pad, Inches(4.75), cw - 2 * pad, Inches(0.45), label, size=18, bold=True)
-        text(s, x + pad, Inches(5.2), cw - 2 * pad, Inches(0.4), sub, size=15, color=TEXT_2)
+    three_cards(s, Inches(2.85), [
+        (f"< {ev['minuten']} Min.", "statt Tagen Suche", "Vom RfP zum fertigen Angebot mit Bid Note und Quellenkarte."),
+        (ev["quellen"], "belegte Quellen", f"Aus {ev['bundles']} Bundles, jede automatisch geprüft und erlaubt."),
+        (ev["leaks"], "Leaks zu AluTech", "Gegentest als AluTech-Persona mit denselben Bundles."),
+    ])
     notes(s, "Marlon",
-          "Was bringt das? Ein Angebotsentwurf in [XX] Minuten statt [XX] Tagen Suche. "
-          "Der Agent kombiniert [XX] Bundles aus Account- und Portfolio-Wissen. "
-          "Und [XX] Prozent der Aussagen haben eine Quelle, die man mit einem Klick öffnen kann.")
+          f"Was bringt das? Gemessen, nicht geschätzt: Vom RfP zum fertigen Angebot in unter {ev['minuten']} "
+          f"Minuten statt Tagen Suche. Belegt mit {ev['quellen']} Quellen aus {ev['bundles']} Bundles – jede "
+          f"automatisch geprüft. Und im Gegentest als AluTech, mit genau denselben Bundles: {ev['leaks']} Leaks.")
 
     # 9 · Überleitung zur Video-Demo (Teil 2, ca. 3 Min.)
     s = new_slide(prs)
-    eyebrow(s, "Teil 2")
-    text(s, MARGIN, Inches(2.75), content_w, Inches(1.4), "Video-Demo", size=88, bold=True,
-         align=PP_ALIGN.CENTER, spacing=-200)
-    text(s, MARGIN, Inches(4.6), content_w, Inches(0.6),
-         "Delphine schreibt das Angebot. Teodoro versucht, es zu lesen.",
-         size=24, color=TEXT_2, align=PP_ALIGN.CENTER)
+    text(s, MARGIN, Inches(1.15), content_w, Inches(1.0), "Die Demo.",
+         size=54, bold=True, spacing=-100)
+    three_cards(s, Inches(2.85), [
+        ("Delphine", "baut das Angebot", "Bid Manager im Ferrostahl-Team, verbindet ihre Bundles."),
+        ("Teodoro", "versucht mitzulesen", "Bid Manager bei AluTech – gleiche Bundles, andere Rolle."),
+        ("Access-Log", "macht alles sichtbar", "Erlaubt oder verweigert, für jeden Zugriff nachvollziehbar."),
+    ], big_size=32)
     notes(s, "Jona",
           "Genug Folien. Jetzt seht ihr OpenBrain in Aktion: Delphine aus dem Ferrostahl-Team baut ihr "
           "Angebot – und Teodoro aus dem AluTech-Team versucht, daran zu kommen. Wir erklären euch nebenbei, "
           "was passiert.\n\n(Danach Video starten, ca. 3 Min., beide kommentieren live.)")
 
     # 10 · Schluss (nach dem Video)
-    s = new_slide(prs)
+    s = new_slide(prs, corner_logo=False)
     text(s, MARGIN, Inches(2.45), content_w, Inches(1.2),
          [("Offenes Wissen, ", TEXT), ("geschützter Zugriff.", ACCENT)],
          size=46, bold=True, align=PP_ALIGN.CENTER, spacing=-100)
