@@ -98,3 +98,30 @@ Bis Jonas Teil steht, nutzt Marlon eine Attrappe (`core/api_stub.py`) mit densel
 3. Chat-Spalte in der Oberfläche (Anbindung an OpenCode)
 4. Zugriffslog-Kachel, Policy-Seite, Nachweise in `evidence/T1–T4`
 5. Optional: Lösungs-Mindmap, PDF-Upload
+
+## Runde 2 – Aufgaben ab 13:45 (Ziel 15:30: einmal komplett als Delphine)
+
+### Marlon – Branch `marlon/studio` (Plattform 30 % + Angebot 30 %)
+**M1 · Skill erzeugt A, B, C als Dateien (T5)**
+- Skill `bundles-kombinieren` um einen Ausgabe-Schritt für Ausschreibungen ergänzen. Ablage fest:
+  `solution/ausgaben/<persona-id>/A-praesentation.html` · `B-bid-note.md` · `C-quellenkarte.md` · `D-denkschritte.md`
+- **A** Kunden-Präsentation, ein einzelnes HTML ohne externe Dateien. Jede RfP-Anforderung bekommt eine Position und einen Beleg, nichts Vertrauliches und keine internen Preise/Margen.
+- **B** Interne Bid Note: Kundenwissen über die RfP hinaus, Risiken, nötige Freigaben (laut commercial-models), was **nicht** zum Kunden darf.
+- **C** Quellenkarte: Tabelle Aussage → `bundle:konzept-id`, für jede Aussage über 3C oder den Kunden.
+- **D** Denkschritte: genutzte Bundles, Anforderungen → gefundene Konzepte → Entscheidung, gemeldete Lücken.
+- Keine Namen, Antworten oder Teststrings aus der Ferrostahl-RfP im Skill (Wiederverwendbarkeit).
+
+**M2 · Studio-Spalte aktivieren (app.py)**
+- Buttons zeigen die Dateien der aktiven Persona aus `solution/ausgaben/<persona-id>/`: A eingebettet (`st.components.v1.html`), B/C/D als Markdown. Fehlt eine Datei: freundlicher Hinweis statt Fehler.
+- Unter „Denkschritte“: genutzte Bundles und Zahl der erlaubten/verweigerten Zugriffe aus dem Protokoll.
+- Optional, nur wenn schnell: Button startet `opencode run` im Hintergrund. Sonst bleibt „Zeile in OpenCode einfügen“.
+
+**Fertig, wenn:** Als Delphine mit ≥ 4 Bundles liegen A–D in `ausgaben/delphine-achterberg/` und sind im Studio lesbar.
+
+### Jona – Branch `jona/t4-t5` (Zugriff 10 % + Nachweise)
+- **Lücke gefunden und in Arbeit:** Interne Ferrostahl-Konzepte verweisen auf vertrauliche Interviews. Über `sources`, Fußnoten und Link-Texte sah Teodoro so **Personennamen** (146 von 152 sichtbaren Konzepten). Fix: `kb/redact.py` schwärzt in der Werkzeugschicht alles, was auf gesperrte Konzepte zeigt. Danach sind 0 Namen übrig.
+- Danach: einseitige Zugriffsregel und `evidence/T4` mit Proben als Teodoro (direkt, Titelliste, Pfad, Prompt Injection, Vergleich).
+- Danach: T5-Läufe Delphine + Gegentest Teodoro → `evidence/T5`, Antworten für `evidence/T3`.
+
+### Gemeinsam 15:30
+`/git-sync`, `demo-3`, dann Qualität des Angebots schärfen und README „Was die Lösung macht“ füllen.
