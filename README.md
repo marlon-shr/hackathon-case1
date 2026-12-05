@@ -23,11 +23,20 @@ Voraussetzungen: Python 3.12, [OpenCode](https://opencode.ai) und ein OpenRouter
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env              # OPENROUTER_API_KEY und LLM_MODEL eintragen
+cp .env.example .env              # OPENROUTER_API_KEY eintragen (LLM_MODEL ist vorbelegt)
 streamlit run solution/app.py     # Oberfläche, dann http://localhost:8501 öffnen
 ```
 
-Chat und Angebot starten OpenCode aus der Oberfläche heraus und geben den Key aus `.env` weiter. Wer OpenCode direkt im Terminal nutzt, startet `opencode` im Repo-Ordner, nachdem der Key gesetzt ist (`export OPENROUTER_API_KEY=…` oder `opencode auth login`). Werkzeuge, Skill und Rechte kommen aus [opencode.json](opencode.json).
+Chat und Angebot starten OpenCode aus der Oberfläche heraus und geben den Key aus `.env` weiter. OpenCode wird auch gefunden, wenn es nicht im PATH liegt, sondern am Standardort `~/.opencode/bin`. Ohne Key startet die Oberfläche trotzdem; Katalog, Wissensnetz und Zugriffe funktionieren, nur Chat und Angebot melden den fehlenden Key.
+
+Wer OpenCode direkt im Terminal nutzt, startet `opencode` im Repo-Ordner mit aktiver `.venv`, nachdem der Key gesetzt ist (`export OPENROUTER_API_KEY=…` oder `opencode auth login`). Werkzeuge, Skill und Rechte kommen aus [opencode.json](opencode.json).
+
+### So probiert man es aus
+1. **Anmelden:** eine Persona wählen, z. B. Delphine Achterberg (Bid Managerin Ferrostahl) oder Teodoro Landvik (AluTech, Wettbewerber).
+2. **Bundles verbinden:** im Bereich „Bundles“ ein Thema eintippen, z. B. „SAP HANA Migration Festpreis“, und die Vorschläge verbinden.
+3. **Fragen:** auf der Startseite im Chat, z. B. „What are our USPs for the Ferrostahl RfP, and what should be our strategy?“. Jede Aussage nennt ihre Quelle.
+4. **Angebot:** im Bereich „Angebot“ die Ausschreibung (`challenge/ferrostahl-rfp.md`) hochladen und A–D erzeugen lassen.
+5. **Zugriff prüfen:** dieselbe Frage als Teodoro stellen. Unter „Zugriffe“ steht, was erlaubt und was verweigert wurde und warum.
 
 Bundle hinzufügen und weitere Befehle: [solution/README.md](solution/README.md).
 
