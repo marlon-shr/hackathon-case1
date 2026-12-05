@@ -27,7 +27,7 @@ st.set_page_config(page_title="OpenBrain", page_icon=str(_icon) if _icon.exists(
 try:
     from kb import access, session, tools  # noqa: E402
     from kb.registry import REPO_DIR, SOLUTION_DIR, get_platform  # noqa: E402
-    from ui import check, runner  # noqa: E402
+    from ui import chat, check, runner  # noqa: E402
     platform = get_platform()
 except Exception as exc:  # Demo darf nie mit Traceback enden
     st.error("Die Bundles konnten nicht geladen werden.")
@@ -326,45 +326,52 @@ def run_status() -> None:
 
 
 with col_in:
-    st.markdown('<p class="kb-col-title">Ausschreibung oder Situation</p>', unsafe_allow_html=True)
-    if not selected:
-        st.markdown('<div class="kb-empty">Verbinde links mindestens ein Bundle. Dein Agent nutzt nur, '
-                    'was hier verbunden ist.</div>', unsafe_allow_html=True)
-    up = st.file_uploader("Datei (.md oder .txt)", type=["md", "txt"], key=f"chat_up_{sid}")
-    text = st.text_area("Oder Text einfügen", key=f"chat_text_{sid}", height=160,
-                        placeholder="Situation, Frage oder Ausschreibungstext")
-    if st.button("Für den Agenten bereitstellen", disabled=not (up or text.strip()), key="chat_save"):
+    tab_chat, tab_offer = st.tabs(["Fragen", "Angebot"])
+    with tab_chat:
         try:
-            UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-            raw = up.getvalue().decode("utf-8", errors="replace") if up else text
-            name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
-            target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
-            target.write_text(raw, encoding="utf-8")
-            rel = target.resolve()
-            st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
-                                                    if rel.is_relative_to(REPO_DIR) else rel.as_posix())
-        except Exception as exc:
-            st.error(f"Die Eingabe konnte nicht gespeichert werden: {exc}")
-    saved = st.session_state.get(f"chat_file_{sid}")
-    if saved:
-        prompt = (f"Nutze den Skill bundles-kombinieren. Eingabe: {saved}. Erstelle das vollständige "
-                  f"Angebot (A, B, C, D) und lege die Dateien im Ordner {out_rel}/ ab.")
-        if runner.available():
-            running = runner.is_running(run_key)
-            if st.button("Agent starten", type="primary", disabled=running or not selected, key="run_start",
-                         help=f"Startet OpenCode mit {runner.model_label()}. Jeder Lauf kostet Guthaben."):
-                err = runner.start(run_key, prompt, out_dir)
-                if err:
-                    st.error(err)
-                else:
-                    st.toast("Agent gestartet.")
-            st.caption(f"Modell: {runner.model_label()} · jeder Lauf kostet Guthaben")
-        st.markdown('<div class="kb-meta">Oder selbst in OpenCode einfügen:</div>', unsafe_allow_html=True)
-        st.code(prompt, language=None)
-    run_status()
-    st.markdown('<div class="kb-meta">OpenCode läuft im Repo-Ordner. Der Agent sieht nur die verbundenen '
-                'Bundles und nur, was deine Persona darf. Änderungen hier gelten sofort.</div>',
-                unsafe_allow_html=True)
+            chat.render(out_dir, sid, selected, open_view)
+        except Exception as exc:  # Chat darf die Seite nie mitreißen
+            st.error(f"Der Chat ist gerade nicht verfügbar: {exc}")
+    with tab_offer:
+        st.markdown('<p class="kb-col-title">Ausschreibung oder Situation</p>', unsafe_allow_html=True)
+        if not selected:
+            st.markdown('<div class="kb-empty">Verbinde links mindestens ein Bundle. Dein Agent nutzt nur, '
+                        'was hier verbunden ist.</div>', unsafe_allow_html=True)
+        up = st.file_uploader("Datei (.md oder .txt)", type=["md", "txt"], key=f"chat_up_{sid}")
+        text = st.text_area("Oder Text einfügen", key=f"chat_text_{sid}", height=160,
+                            placeholder="Situation, Frage oder Ausschreibungstext")
+        if st.button("Für den Agenten bereitstellen", disabled=not (up or text.strip()), key="chat_save"):
+            try:
+                UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+                raw = up.getvalue().decode("utf-8", errors="replace") if up else text
+                name = re.sub(r"[^A-Za-z0-9._-]+", "-", Path(up.name).stem if up else "eingabe")[:40]
+                target = UPLOAD_DIR / f"{datetime.now():%H%M%S}-{name}.md"
+                target.write_text(raw, encoding="utf-8")
+                rel = target.resolve()
+                st.session_state[f"chat_file_{sid}"] = (rel.relative_to(REPO_DIR).as_posix()
+                                                        if rel.is_relative_to(REPO_DIR) else rel.as_posix())
+            except Exception as exc:
+                st.error(f"Die Eingabe konnte nicht gespeichert werden: {exc}")
+        saved = st.session_state.get(f"chat_file_{sid}")
+        if saved:
+            prompt = (f"Nutze den Skill bundles-kombinieren. Eingabe: {saved}. Erstelle das vollständige "
+                      f"Angebot (A, B, C, D) und lege die Dateien im Ordner {out_rel}/ ab.")
+            if runner.available():
+                running = runner.is_running(run_key)
+                if st.button("Agent starten", type="primary", disabled=running or not selected, key="run_start",
+                             help=f"Startet OpenCode mit {runner.model_label()}. Jeder Lauf kostet Guthaben."):
+                    err = runner.start(run_key, prompt, out_dir)
+                    if err:
+                        st.error(err)
+                    else:
+                        st.toast("Agent gestartet.")
+                st.caption(f"Modell: {runner.model_label()} · jeder Lauf kostet Guthaben")
+            st.markdown('<div class="kb-meta">Oder selbst in OpenCode einfügen:</div>', unsafe_allow_html=True)
+            st.code(prompt, language=None)
+        run_status()
+        st.markdown('<div class="kb-meta">OpenCode läuft im Repo-Ordner. Der Agent sieht nur die verbundenen '
+                    'Bundles und nur, was deine Persona darf. Änderungen hier gelten sofort.</div>',
+                    unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- Studio
